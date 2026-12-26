@@ -1,0 +1,44 @@
+test_legacy_and_named_zone (test_connect.TestExamples) ... ok
+test_multilingual_presets (test_connect.TestExamples) ... ok
+test_no_keyword_guessing (test_connect.TestExamples) ... ok
+test_approval_and_two_robot_round_trip (test_connect.TestHTTP) ... ok
+test_demo_voice_is_explicitly_unavailable (test_connect.TestHTTP) ... ok
+test_examples_and_pause_resume (test_connect.TestHTTP) ... ok
+test_failed_compile_invalidates_previous_plan (test_connect.TestHTTP) ... ok
+test_plan_replacement_cancel_reset_expiry (test_connect.TestHTTP) ... ok
+test_security_and_bad_inputs (test_connect.TestHTTP) ... ok
+test_astar_boundaries_and_no_route (test_mission.TestFleet) ... ok
+test_hold (test_mission.TestFleet) ... ok
+test_hold_cancels_round_trip (test_mission.TestFleet) ... ok
+test_invalid (test_mission.TestFleet) ... ok
+test_mock_sarvam (test_mission.TestFleet) ... ok
+test_none_cannot_start_or_replace_mission (test_mission.TestFleet) ... ok
+test_obstacle_changes_next_step (test_mission.TestFleet) ... ok
+test_path (test_mission.TestFleet) ... ok
+test_replan (test_mission.TestFleet) ... ok
+test_round_trip_both_robots (test_mission.TestFleet) ... ok
+test_round_trip_non_base_origins (test_mission.TestFleet) ... ok
+test_round_trip_obstacle_timing_matrix (test_mission.TestFleet) ... ok
+test_round_trip_obstacles_on_each_leg (test_mission.TestFleet) ... ok
+test_round_trip_pause_and_reset (test_mission.TestFleet) ... ok
+test_single_zone (test_mission.TestFleet) ... ok
+test_survey_and_return (test_mission.TestFleet) ... ok
+test_unreachable_then_resume (test_mission.TestFleet) ... ok
+test_http_errors_and_timeouts_are_safe_for_all_services (test_sarvam.TestSarvam) ... ok
+test_invalid_audio_responses (test_sarvam.TestSarvam) ... ok
+test_invalid_model_variants (test_sarvam.TestSarvam) ... ok
+test_invalid_requests_never_call_network (test_sarvam.TestSarvam) ... ok
+test_invalid_transcriptions (test_sarvam.TestSarvam) ... ok
+test_invalid_wire_responses_for_all_services (test_sarvam.TestSarvam) ... ok
+test_language_forwarding_for_plan_and_transcription (test_sarvam.TestSarvam) ... ok
+test_legacy_completion_without_finish_reason (test_sarvam.TestSarvam) ... ok
+test_oversized_response_rejected (test_sarvam.TestSarvam) ... ok
+test_plan_http_utf8_schema (test_sarvam.TestSarvam) ... ok
+test_speak_valid_wav_and_language (test_sarvam.TestSarvam) ... ok
+test_transcribe_multipart (test_sarvam.TestSarvam) ... ok
+test_valid_model_missions_and_prompt_contract (test_sarvam.TestSarvam) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 3.257s
+
+OK

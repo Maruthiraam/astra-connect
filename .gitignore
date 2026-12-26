@@ -1,0 +1,13 @@
+.env
+.env.*
+*.wav
+*.mp3
+*.webm
+*.ogg
+*.m4a
+*.pem
+*.key
+__pycache__/
+.venv/
+.tirion/
+.agents/

@@ -1,0 +1,105 @@
+{
+  "checked_at_utc": "2026-12-26T18:12:39.348517+00:00",
+  "scope": "Live API smoke tests; synthetic speech; simulation only; not a language accuracy benchmark.",
+  "models": [
+    "saaras:v4",
+    "sarvam-105b",
+    "bulbul:v3"
+  ],
+  "results": [
+    {
+      "check": "105b_round_trip_en-IN",
+      "passed": true,
+      "mission": "round_trip",
+      "zone": "all"
+    },
+    {
+      "check": "105b_round_trip_ta-IN",
+      "passed": true,
+      "mission": "round_trip",
+      "zone": "all"
+    },
+    {
+      "check": "105b_round_trip_hi-IN",
+      "passed": true,
+      "mission": "round_trip",
+      "zone": "all"
+    },
+    {
+      "check": "105b_round_trip_kn-IN",
+      "passed": true,
+      "mission": "round_trip",
+      "zone": "all"
+    },
+    {
+      "check": "105b_round_trip_te-IN",
+      "passed": true,
+      "mission": "round_trip",
+      "zone": "all"
+    },
+    {
+      "check": "105b_round_trip_ml-IN",
+      "passed": true,
+      "mission": "round_trip",
+      "zone": "all"
+    },
+    {
+      "check": "105b_survey",
+      "passed": true,
+      "mission": "survey",
+      "zone": "all"
+    },
+    {
+      "check": "105b_return",
+      "passed": true,
+      "mission": "return",
+      "zone": "all"
+    },
+    {
+      "check": "105b_hold",
+      "passed": true,
+      "mission": "hold",
+      "zone": "all"
+    },
+    {
+      "check": "105b_unknown_destination",
+      "passed": true,
+      "mission": "none",
+      "zone": "all"
+    },
+    {
+      "check": "105b_tamil_single_zone",
+      "passed": true,
+      "mission": "round_trip",
+      "zone": "north"
+    },
+    {
+      "check": "105b_code_mixed",
+      "passed": true,
+      "mission": "round_trip",
+      "zone": "north"
+    },
+    {
+      "check": "bulbul_tamil_wav",
+      "passed": true,
+      "audio_bytes": 203256,
+      "language": "ta-IN"
+    },
+    {
+      "check": "saaras_tamil_transcription",
+      "passed": true,
+      "transcript_characters": 88,
+      "source": "synthetic Bulbul speech"
+    },
+    {
+      "check": "speech_to_plan_to_simulated_round_trip",
+      "passed": true,
+      "fleet_status": "Completed",
+      "robot_steps": [
+        30,
+        22
+      ],
+      "injected_obstacles": 1
+    }
+  ]
+}
