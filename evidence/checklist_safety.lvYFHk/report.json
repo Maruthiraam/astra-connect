@@ -1,0 +1,110 @@
+{
+  "passed": true,
+  "pause": {
+    "seconds": 3,
+    "zero_cmd_vel": true,
+    "robots": {
+      "R1": {
+        "drift_m": 0.0009999999999998899,
+        "yaw_change_rad": 0.0009999999999998899
+      },
+      "R2": {
+        "drift_m": 0.002236067977499941,
+        "yaw_change_rad": 0.0010000000000000009
+      }
+    }
+  },
+  "physical_obstacles": [
+    {
+      "model": "dyn_obs_3_3",
+      "world_pose": [
+        3.0,
+        3.0,
+        0.36,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "cell": [
+        3,
+        3
+      ]
+    }
+  ],
+  "obstacle_consistency": {
+    "marker_namespaces": [
+      "bases",
+      "dynamic_obstacles",
+      "labels",
+      "robot_labels",
+      "robot_trails",
+      "walls",
+      "zones"
+    ],
+    "marker_keys_unique": true,
+    "robots": {
+      "r1": {
+        "gazebo_world_pose": [
+          2.89517,
+          1.28598,
+          1e-06,
+          0.0,
+          8e-06,
+          2.21997
+        ],
+        "dashboard_pose": [
+          2.895,
+          1.286
+        ],
+        "world_odom_error_m": 7.289696316661472e-05,
+        "world_dashboard_error_m": 0.00017117242768603514,
+        "world_marker_error_m": 0.0001962463268635878
+      },
+      "r2": {
+        "gazebo_world_pose": [
+          1.98404,
+          6.87702,
+          -0.0,
+          0.0,
+          4.6e-05,
+          0.398498
+        ],
+        "dashboard_pose": [
+          1.984,
+          6.877
+        ],
+        "world_odom_error_m": 0.0001492988733682969,
+        "world_dashboard_error_m": 4.472135955009017e-05,
+        "world_marker_error_m": 0.000263625578256072
+      }
+    }
+  },
+  "estop": {
+    "seconds": 5,
+    "zero_cmd_vel": true,
+    "robots": {
+      "R1": {
+        "drift_m": 0.002236067977499643,
+        "yaw_change_rad": 0.001000000000000334
+      },
+      "R2": {
+        "drift_m": 0.0009999999999998899,
+        "yaw_change_rad": 0.0
+      }
+    }
+  },
+  "estop_after_resume": {
+    "seconds": 3,
+    "zero_cmd_vel": true,
+    "robots": {
+      "R1": {
+        "drift_m": 0.0,
+        "yaw_change_rad": 0.0009999999999998899
+      },
+      "R2": {
+        "drift_m": 0.0,
+        "yaw_change_rad": 0.0010000000000000009
+      }
+    }
+  }
+}

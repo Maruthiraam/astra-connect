@@ -1,0 +1,54 @@
+{
+  "call_number": 2,
+  "prompt": "कृपया सबसे पास वाले रोबोट को केंद्र क्षेत्र में भेजें।",
+  "lang": "hi-IN",
+  "requested_source": "sarvam",
+  "http_status": 200,
+  "latency_s": 0.39,
+  "plan": {
+    "assignment": "Closest reachable Gazebo robot → center; other robot → standby.",
+    "source": "sarvam",
+    "mission": "survey",
+    "zone": "center",
+    "summary": "सर्वेक्षण मिशन: सबसे पास वाले रोबोट को केंद्र क्षेत्र में भेजा जाएगा। यह एक सिमुलेटेड निरीक्षण यात्रा है, जिसमें रोबोट केंद्र क्षेत्र का दौरा करेगा और वहां रुकेगा।"
+  },
+  "start_poses": {
+    "R1": [
+      0.974,
+      1.46
+    ],
+    "R2": [
+      1.161,
+      6.36
+    ]
+  },
+  "passed": true,
+  "moved_robot": "R1",
+  "max_disp_before_estop_m": {
+    "R1": 0.615,
+    "R2": 0.006
+  },
+  "estop_latch_check": {
+    "estop_http": 200,
+    "status_after_estop": "Held",
+    "resume_http": 200,
+    "status_after_resume_attempt": "Held",
+    "drift_over_3s_after_estop_m": {
+      "R1": 0.0,
+      "R2": 0.004
+    },
+    "last_event": "Resume blocked: EMERGENCY STOP is latched."
+  },
+  "final_reset_http": 200,
+  "final_status_after_reset": "Ready",
+  "final_poses_after_reset": {
+    "R1": [
+      1.051,
+      2.325
+    ],
+    "R2": [
+      1.159,
+      6.346
+    ]
+  }
+}

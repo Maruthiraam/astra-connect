@@ -1,13 +1,18 @@
+test_curated_multilingual_and_clarification (test_connect.TestExamples) ... ok
 test_legacy_and_named_zone (test_connect.TestExamples) ... ok
 test_multilingual_presets (test_connect.TestExamples) ... ok
 test_no_keyword_guessing (test_connect.TestExamples) ... ok
 test_approval_and_two_robot_round_trip (test_connect.TestHTTP) ... ok
 test_demo_voice_is_explicitly_unavailable (test_connect.TestHTTP) ... ok
+test_estop_favicon_and_ros_status (test_connect.TestHTTP) ... ok
 test_examples_and_pause_resume (test_connect.TestHTTP) ... ok
 test_failed_compile_invalidates_previous_plan (test_connect.TestHTTP) ... ok
 test_plan_replacement_cancel_reset_expiry (test_connect.TestHTTP) ... ok
+test_ros_authoritative_command_queue_and_estop (test_connect.TestHTTP) ... ok
+test_ros_heartbeat_truthful (test_connect.TestHTTP) ... ok
 test_security_and_bad_inputs (test_connect.TestHTTP) ... ok
 test_astar_boundaries_and_no_route (test_mission.TestFleet) ... ok
+test_estop_clears_active_mission (test_mission.TestFleet) ... ok
 test_hold (test_mission.TestFleet) ... ok
 test_hold_cancels_round_trip (test_mission.TestFleet) ... ok
 test_invalid (test_mission.TestFleet) ... ok
@@ -16,6 +21,7 @@ test_none_cannot_start_or_replace_mission (test_mission.TestFleet) ... ok
 test_obstacle_changes_next_step (test_mission.TestFleet) ... ok
 test_path (test_mission.TestFleet) ... ok
 test_replan (test_mission.TestFleet) ... ok
+test_resume_and_replan_missions (test_mission.TestFleet) ... ok
 test_round_trip_both_robots (test_mission.TestFleet) ... ok
 test_round_trip_non_base_origins (test_mission.TestFleet) ... ok
 test_round_trip_obstacle_timing_matrix (test_mission.TestFleet) ... ok
@@ -23,7 +29,9 @@ test_round_trip_obstacles_on_each_leg (test_mission.TestFleet) ... ok
 test_round_trip_pause_and_reset (test_mission.TestFleet) ... ok
 test_single_zone (test_mission.TestFleet) ... ok
 test_survey_and_return (test_mission.TestFleet) ... ok
+test_trail_and_preview_assignments (test_mission.TestFleet) ... ok
 test_unreachable_then_resume (test_mission.TestFleet) ... ok
+test_validate_new_kinds_require_zone_all (test_mission.TestFleet) ... ok
 test_http_errors_and_timeouts_are_safe_for_all_services (test_sarvam.TestSarvam) ... ok
 test_invalid_audio_responses (test_sarvam.TestSarvam) ... ok
 test_invalid_model_variants (test_sarvam.TestSarvam) ... ok
@@ -39,6 +47,21 @@ test_transcribe_multipart (test_sarvam.TestSarvam) ... ok
 test_valid_model_missions_and_prompt_contract (test_sarvam.TestSarvam) ... ok
 
 ----------------------------------------------------------------------
-Ran 39 tests in 3.257s
+Ran 47 tests in 4.777s
 
 OK
+
+=== Verified Gazebo Classic 11 Integration Results (dev/post-checkpoint2) ===
+Launch: ./start_astra.sh --demo --ros --no-gui --no-rviz --port 8780 --domain 44
+- Spawn: authoritative_source=ros2_gazebo R1=(1.001,1.0) lidar=1.47m R2=(1.001,6.0) lidar=1.47m
+- Full 2-robot round_trip with outbound+return obstacles (obs=[[3,3],[8,1]], replans=2, 89.6s):
+  R1: origin=(1.001,1.0) dest=(9.795,0.997) final=(1.001,1.199) err=0.199m dist=41.66m
+  R2: origin=(1.001,6.0) dest=(9.795,5.996) final=(1.022,6.211) err=0.212m dist=20.82m
+  status=Completed (within 0.22m arrival / 0.30m acceptance tolerance)
+- Single-robot survey north: R1=(9.796,1.005) err=0.204m R2_phase=idle R2_drift=0.004m
+- Pause/Resume: paused_status=Paused pause_drift=0.000m resumed_status=Running
+- Latched E-STOP: status_after_resume=Held drift=0.000m R1_status=Emergency stop
+
+GUI + RViz2 launch: ./start_astra.sh --demo --ros --port 8782 --domain 45 (DISPLAY=:1)
+- gzclient_running=True rviz2_running=True mode=ros2_gazebo
+- Clean SIGINT shutdown: gzclient=False gzserver=False rviz2=False

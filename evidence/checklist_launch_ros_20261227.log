@@ -1,0 +1,134 @@
+[INFO] [launch]: All log files can be found below /tmp/astra-checklist.W369py/ros-log/2026-12-27-12-38-26-257173-shri-Victus-by-HP-Gaming-Laptop-15-fb0xxx-7198
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [7247]
+[INFO] [gzclient-2]: process started with pid [7249]
+[INFO] [robot_state_publisher-3]: process started with pid [7251]
+[INFO] [static_transform_publisher-4]: process started with pid [7253]
+[INFO] [spawn_entity.py-5]: process started with pid [7255]
+[INFO] [robot_state_publisher-6]: process started with pid [7257]
+[INFO] [static_transform_publisher-7]: process started with pid [7259]
+[INFO] [spawn_entity.py-8]: process started with pid [7261]
+[INFO] [mission_navigator-9]: process started with pid [7264]
+[INFO] [dashboard_bridge-10]: process started with pid [7266]
+[INFO] [rviz2-11]: process started with pid [7268]
+[static_transform_publisher-7] [INFO] [1798355307.234335846] [map_to_r2_odom]: Spinning until stopped - publishing transform
+[static_transform_publisher-7] translation: ('0.000000', '0.000000', '0.000000')
+[static_transform_publisher-7] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+[static_transform_publisher-7] from 'map' to 'r2/odom'
+[static_transform_publisher-4] [INFO] [1798355307.234493103] [map_to_r1_odom]: Spinning until stopped - publishing transform
+[static_transform_publisher-4] translation: ('0.000000', '0.000000', '0.000000')
+[static_transform_publisher-4] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+[static_transform_publisher-4] from 'map' to 'r1/odom'
+[robot_state_publisher-3] [INFO] [1798355307.268211154] [r1.robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-3] [INFO] [1798355307.268345949] [r1.robot_state_publisher]: got segment base_link
+[robot_state_publisher-3] [INFO] [1798355307.268359184] [r1.robot_state_publisher]: got segment caster_wheel
+[robot_state_publisher-3] [INFO] [1798355307.268366057] [r1.robot_state_publisher]: got segment left_wheel
+[robot_state_publisher-3] [INFO] [1798355307.268372269] [r1.robot_state_publisher]: got segment lidar_link
+[robot_state_publisher-3] [INFO] [1798355307.268378440] [r1.robot_state_publisher]: got segment right_wheel
+[robot_state_publisher-6] [INFO] [1798355307.279918636] [r2.robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-6] [INFO] [1798355307.280071475] [r2.robot_state_publisher]: got segment base_link
+[robot_state_publisher-6] [INFO] [1798355307.280084940] [r2.robot_state_publisher]: got segment caster_wheel
+[robot_state_publisher-6] [INFO] [1798355307.280091452] [r2.robot_state_publisher]: got segment left_wheel
+[robot_state_publisher-6] [INFO] [1798355307.280097704] [r2.robot_state_publisher]: got segment lidar_link
+[robot_state_publisher-6] [INFO] [1798355307.280103455] [r2.robot_state_publisher]: got segment right_wheel
+[dashboard_bridge-10] [INFO] [1798355307.477185145] [astra_dashboard_bridge]: Dashboard bridge targeting http://127.0.0.1:8786
+[spawn_entity.py-8] [INFO] [1798355307.573145371] [spawn_r2]: Spawn Entity started
+[spawn_entity.py-8] [INFO] [1798355307.573481856] [spawn_r2]: Loading entity published on topic /r2/robot_description
+[spawn_entity.py-8] [INFO] [1798355307.575209098] [spawn_r2]: Waiting for entity xml on /r2/robot_description
+[spawn_entity.py-5] [INFO] [1798355307.578068939] [spawn_r1]: Spawn Entity started
+[spawn_entity.py-5] [INFO] [1798355307.578484134] [spawn_r1]: Loading entity published on topic /r1/robot_description
+[spawn_entity.py-5] [INFO] [1798355307.580518766] [spawn_r1]: Waiting for entity xml on /r1/robot_description
+[spawn_entity.py-8] [INFO] [1798355307.586755776] [spawn_r2]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-8] [INFO] [1798355307.587099415] [spawn_r2]: Waiting for service /spawn_entity
+[spawn_entity.py-5] [INFO] [1798355307.591378647] [spawn_r1]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-5] [INFO] [1798355307.591809491] [spawn_r1]: Waiting for service /spawn_entity
+[rviz2-11] [INFO] [1798355307.611969606] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-11] [INFO] [1798355307.612132664] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[mission_navigator-9] [INFO] [1798355307.635433141] [astra_mission_navigator]: Astra Connect ROS 2 mission navigator ready.
+[rviz2-11] [INFO] [1798355307.638440921] [rviz2]: Stereo is NOT SUPPORTED
+[spawn_entity.py-5] [INFO] [1798355308.346061459] [spawn_r1]: Calling service /spawn_entity
+[spawn_entity.py-8] [INFO] [1798355308.346091055] [spawn_r2]: Calling service /spawn_entity
+[spawn_entity.py-5] [INFO] [1798355308.580986311] [spawn_r1]: Spawn status: SpawnEntity: Successfully spawned entity [r1]
+[gzserver-1] [INFO] [1798355308.696909896] [r1.diff_drive]: Wheel pair 1 separation set to [0.290000m]
+[gzserver-1] [INFO] [1798355308.697187179] [r1.diff_drive]: Wheel pair 1 diameter set to [0.120000m]
+[gzserver-1] [INFO] [1798355308.698169444] [r1.diff_drive]: Subscribed to [/r1/cmd_vel]
+[gzserver-1] [INFO] [1798355308.699864225] [r1.diff_drive]: Advertise odometry on [/r1/odom]
+[gzserver-1] [INFO] [1798355308.701801984] [r1.diff_drive]: Publishing odom transforms between [r1/odom] and [r1/base_footprint]
+[gzserver-1] [INFO] [1798355308.711906998] [r1.joint_state_publisher]: Going to publish joint [left_wheel_joint]
+[gzserver-1] [INFO] [1798355308.711945020] [r1.joint_state_publisher]: Going to publish joint [right_wheel_joint]
+[INFO] [spawn_entity.py-5]: process has finished cleanly [pid 7255]
+[spawn_entity.py-8] [INFO] [1798355308.993401538] [spawn_r2]: Spawn status: SpawnEntity: Successfully spawned entity [r2]
+[gzserver-1] [INFO] [1798355309.000325374] [r2.diff_drive]: Wheel pair 1 separation set to [0.290000m]
+[gzserver-1] [INFO] [1798355309.000382923] [r2.diff_drive]: Wheel pair 1 diameter set to [0.120000m]
+[gzserver-1] [INFO] [1798355309.000723706] [r2.diff_drive]: Subscribed to [/r2/cmd_vel]
+[gzserver-1] [INFO] [1798355309.001100718] [r2.diff_drive]: Advertise odometry on [/r2/odom]
+[gzserver-1] [INFO] [1798355309.001803665] [r2.diff_drive]: Publishing odom transforms between [r2/odom] and [r2/base_footprint]
+[gzserver-1] [INFO] [1798355309.007967585] [r2.joint_state_publisher]: Going to publish joint [left_wheel_joint]
+[gzserver-1] [INFO] [1798355309.008009334] [r2.joint_state_publisher]: Going to publish joint [right_wheel_joint]
+[INFO] [spawn_entity.py-8]: process has finished cleanly [pid 7261]
+[rviz2-11] [INFO] [1798355318.820058491] [rviz2]: Message Filter dropping message: frame 'r1/lidar_link' at time 0.286 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[dashboard_bridge-10] [INFO] [1798355410.465330057] [astra_dashboard_bridge]: Forwarded reset command.
+[mission_navigator-9] [INFO] [1798355410.466059242] [astra_mission_navigator]: Gazebo navigator reset; dynamic obstacles cleared.
+[dashboard_bridge-10] [INFO] [1798355410.665994470] [astra_dashboard_bridge]: Forwarded mission_cmd: survey
+[mission_navigator-9] [INFO] [1798355410.667505819] [astra_mission_navigator]: Started Gazebo mission: survey (all).
+[dashboard_bridge-10] [INFO] [1798355411.265146142] [astra_dashboard_bridge]: Forwarded pause=True.
+[mission_navigator-9] [INFO] [1798355411.265403597] [astra_mission_navigator]: Gazebo mission paused.
+[dashboard_bridge-10] [INFO] [1798355412.065576521] [astra_dashboard_bridge]: Forwarded reset command.
+[mission_navigator-9] [INFO] [1798355412.066198083] [astra_mission_navigator]: Gazebo navigator reset; dynamic obstacles cleared.
+[dashboard_bridge-10] [INFO] [1798355412.465315156] [astra_dashboard_bridge]: Forwarded mission_cmd: round_trip
+[mission_navigator-9] [INFO] [1798355412.466739831] [astra_mission_navigator]: Started Gazebo mission: round_trip (all).
+[dashboard_bridge-10] [INFO] [1798355414.865596538] [astra_dashboard_bridge]: Forwarded dynamic obstacle request.
+[mission_navigator-9] [INFO] [1798355414.868594478] [astra_mission_navigator]: Dynamic obstacle spawned at (3, 3); A* replanned.
+[mission_navigator-9] [INFO] [1798355433.490145391] [astra_mission_navigator]: R2 reached destination (10.00, 6.00); returning to origin (1.60, 6.01).
+[dashboard_bridge-10] [INFO] [1798355433.865187314] [astra_dashboard_bridge]: Forwarded dynamic obstacle request.
+[mission_navigator-9] [INFO] [1798355433.866746873] [astra_mission_navigator]: Dynamic obstacle spawned at (5, 6); A* replanned.
+[mission_navigator-9] [INFO] [1798355454.715695229] [astra_mission_navigator]: R2 arrived at (1.69, 6.19) (target 1.60, 6.01, err=0.21m).
+[mission_navigator-9] [INFO] [1798355456.317150484] [astra_mission_navigator]: R1 reached destination (10.00, 1.00); returning to origin (1.61, 1.01).
+[mission_navigator-9] [INFO] [1798355497.231084740] [astra_mission_navigator]: R1 arrived at (1.71, 1.20) (target 1.61, 1.01, err=0.22m).
+[mission_navigator-9] [INFO] [1798355497.331293574] [astra_mission_navigator]: Gazebo round trip completed. R1 err=0.21m, R2 err=0.21m
+[dashboard_bridge-10] [INFO] [1798355497.665564159] [astra_dashboard_bridge]: Forwarded reset command.
+[mission_navigator-9] [INFO] [1798355497.666745264] [astra_mission_navigator]: Gazebo navigator reset; dynamic obstacles cleared.
+[dashboard_bridge-10] [INFO] [1798355498.065370265] [astra_dashboard_bridge]: Forwarded mission_cmd: survey
+[mission_navigator-9] [INFO] [1798355498.067111497] [astra_mission_navigator]: Started Gazebo mission: survey (north).
+[dashboard_bridge-10] [INFO] [1798355500.465219942] [astra_dashboard_bridge]: Forwarded pause=True.
+[mission_navigator-9] [INFO] [1798355500.465560043] [astra_mission_navigator]: Gazebo mission paused.
+[dashboard_bridge-10] [INFO] [1798355503.265209242] [astra_dashboard_bridge]: Forwarded pause=False.
+[mission_navigator-9] [INFO] [1798355503.265377139] [astra_mission_navigator]: Gazebo mission resumed.
+[dashboard_bridge-10] [INFO] [1798355504.665309115] [astra_dashboard_bridge]: Forwarded E-STOP to Gazebo.
+[mission_navigator-9] [INFO] [1798355504.665798557] [astra_mission_navigator]: EMERGENCY STOP: Gazebo robots halted and goals cleared.
+[dashboard_bridge-10] [INFO] [1798355505.665213337] [astra_dashboard_bridge]: Forwarded pause=False.
+[mission_navigator-9] [INFO] [1798355505.665441687] [astra_mission_navigator]: Resume blocked: EMERGENCY STOP is latched.
+[dashboard_bridge-10] [INFO] [1798355545.065639112] [astra_dashboard_bridge]: Forwarded reset command.
+[mission_navigator-9] [INFO] [1798355545.066802875] [astra_mission_navigator]: Gazebo navigator reset; dynamic obstacles cleared.
+[dashboard_bridge-10] [INFO] [1798355604.465547265] [astra_dashboard_bridge]: Forwarded mission_cmd: round_trip
+[mission_navigator-9] [INFO] [1798355604.466939819] [astra_mission_navigator]: Started Gazebo mission: round_trip (all).
+[mission_navigator-9] [INFO] [1798355627.178146307] [astra_mission_navigator]: R2 reached destination (10.00, 6.00); returning to origin (1.70, 6.20).
+[mission_navigator-9] [INFO] [1798355633.480736397] [astra_mission_navigator]: R1 reached destination (10.00, 1.00); returning to origin (2.88, 1.01).
+[mission_navigator-9] [INFO] [1798355648.085248527] [astra_mission_navigator]: R2 arrived at (1.79, 6.39) (target 1.70, 6.20, err=0.21m).
+[mission_navigator-9] [INFO] [1798355661.489823261] [astra_mission_navigator]: R1 arrived at (2.91, 1.23) (target 2.88, 1.01, err=0.22m).
+[mission_navigator-9] [INFO] [1798355661.590078702] [astra_mission_navigator]: Gazebo round trip completed. R1 err=0.21m, R2 err=0.20m
+[dashboard_bridge-10] [INFO] [1798355670.065482768] [astra_dashboard_bridge]: Forwarded mission_cmd: round_trip
+[mission_navigator-9] [INFO] [1798355670.066493843] [astra_mission_navigator]: Started Gazebo mission: round_trip (all).
+[mission_navigator-9] [INFO] [1798355692.701392645] [astra_mission_navigator]: R2 reached destination (10.00, 6.00); returning to origin (1.79, 6.39).
+[mission_navigator-9] [INFO] [1798355700.604029885] [astra_mission_navigator]: R1 reached destination (10.00, 1.00); returning to origin (2.91, 1.22).
+[mission_navigator-9] [INFO] [1798355713.308139716] [astra_mission_navigator]: R2 arrived at (1.89, 6.57) (target 1.79, 6.39, err=0.21m).
+[mission_navigator-9] [INFO] [1798355728.212813177] [astra_mission_navigator]: R1 arrived at (2.93, 1.44) (target 2.91, 1.22, err=0.22m).
+[mission_navigator-9] [INFO] [1798355728.312835468] [astra_mission_navigator]: Gazebo round trip completed. R1 err=0.21m, R2 err=0.21m
+[dashboard_bridge-10] [INFO] [1798355736.465169641] [astra_dashboard_bridge]: Forwarded reset command.
+[mission_navigator-9] [INFO] [1798355736.465737020] [astra_mission_navigator]: Gazebo navigator reset; dynamic obstacles cleared.
+[dashboard_bridge-10] [INFO] [1798355786.065556908] [astra_dashboard_bridge]: Forwarded mission_cmd: survey
+[mission_navigator-9] [INFO] [1798355786.066436786] [astra_mission_navigator]: Started Gazebo mission: survey (all).
+[dashboard_bridge-10] [INFO] [1798355788.265027619] [astra_dashboard_bridge]: Forwarded dynamic obstacle request.
+[mission_navigator-9] [INFO] [1798355788.266890350] [astra_mission_navigator]: Dynamic obstacle spawned at (3, 3); A* replanned.
+[dashboard_bridge-10] [INFO] [1798355789.865094457] [astra_dashboard_bridge]: Forwarded pause=True.
+[mission_navigator-9] [INFO] [1798355789.865392308] [astra_mission_navigator]: Gazebo mission paused.
+[dashboard_bridge-10] [INFO] [1798355796.865314857] [astra_dashboard_bridge]: Forwarded pause=False.
+[mission_navigator-9] [INFO] [1798355796.865761108] [astra_mission_navigator]: Gazebo mission resumed.
+[dashboard_bridge-10] [INFO] [1798355798.265206325] [astra_dashboard_bridge]: Forwarded E-STOP to Gazebo.
+[mission_navigator-9] [INFO] [1798355798.265888080] [astra_mission_navigator]: EMERGENCY STOP: Gazebo robots halted and goals cleared.
+[dashboard_bridge-10] [INFO] [1798355804.265015084] [astra_dashboard_bridge]: Forwarded pause=False.
+[mission_navigator-9] [INFO] [1798355804.265452017] [astra_mission_navigator]: Resume blocked: EMERGENCY STOP is latched.
+[dashboard_bridge-10] [INFO] [1798355807.865271499] [astra_dashboard_bridge]: Forwarded E-STOP to Gazebo.
+[mission_navigator-9] [INFO] [1798355807.865915422] [astra_mission_navigator]: EMERGENCY STOP: Gazebo robots halted and goals cleared.
+[dashboard_bridge-10] [INFO] [1798355859.065099213] [astra_dashboard_bridge]: Forwarded reset command.
+[mission_navigator-9] [INFO] [1798355859.065880205] [astra_mission_navigator]: Gazebo navigator reset; dynamic obstacles cleared.

@@ -1,0 +1,124 @@
+TAP version 13
+# Subtest: delayed compile cannot restore a proposal after emergency stop
+ok 1 - delayed compile cannot restore a proposal after emergency stop
+  ---
+  duration_ms: 8.107824
+  type: 'test'
+  ...
+# Subtest: pause bypasses busy compilation and resume remains usable
+ok 2 - pause bypasses busy compilation and resume remains usable
+  ---
+  duration_ms: 3.655158
+  type: 'test'
+  ...
+# Subtest: delayed approval and stale refresh cannot overwrite safety state
+ok 3 - delayed approval and stale refresh cannot overwrite safety state
+  ---
+  duration_ms: 2.947799
+  type: 'test'
+  ...
+# Subtest: offline selection reaches backend and blocks both speech services
+ok 4 - offline selection reaches backend and blocks both speech services
+  ---
+  duration_ms: 3.178582
+  type: 'test'
+  ...
+# Subtest: server demo cannot be toggled into paid mode
+ok 5 - server demo cannot be toggled into paid mode
+  ---
+  duration_ms: 2.540263
+  type: 'test'
+  ...
+# Subtest: late microphone permission is cleaned up after emergency stop
+ok 6 - late microphone permission is cleaned up after emergency stop
+  ---
+  duration_ms: 2.803988
+  type: 'test'
+  ...
+# Subtest: pause stops active recording and releases its timer and stream
+ok 7 - pause stops active recording and releases its timer and stream
+  ---
+  duration_ms: 2.424847
+  type: 'test'
+  ...
+# Subtest: transcription completion cannot overwrite text after switching offline
+ok 8 - transcription completion cannot overwrite text after switching offline
+  ---
+  duration_ms: 2.494807
+  type: 'test'
+  ...
+# Subtest: microphone errors and oversized recordings clean up without transcription
+ok 9 - microphone errors and oversized recordings clean up without transcription
+  ---
+  duration_ms: 4.912851
+  type: 'test'
+  ...
+# Subtest: failed playback releases the audio element and object URL
+ok 10 - failed playback releases the audio element and object URL
+  ---
+  duration_ms: 2.610114
+  type: 'test'
+  ...
+# Subtest: emergency stop cancels active speech playback
+ok 11 - emergency stop cancels active speech playback
+  ---
+  duration_ms: 3.210242
+  type: 'test'
+  ...
+# Subtest: late speech response cannot play after reset
+ok 12 - late speech response cannot play after reset
+  ---
+  duration_ms: 2.80991
+  type: 'test'
+  ...
+# Subtest: old work cannot release the busy guard of a newer operation
+ok 13 - old work cannot release the busy guard of a newer operation
+  ---
+  duration_ms: 2.669386
+  type: 'test'
+  ...
+# Subtest: successful microphone transcription preserves language and releases resources
+ok 14 - successful microphone transcription preserves language and releases resources
+  ---
+  duration_ms: 1.640031
+  type: 'test'
+  ...
+# Subtest: denied microphone permission recovers the controls
+ok 15 - denied microphone permission recovers the controls
+  ---
+  duration_ms: 1.372198
+  type: 'test'
+  ...
+# Subtest: normal audio completion cleans up and leaves truthful feedback
+ok 16 - normal audio completion cleans up and leaves truthful feedback
+  ---
+  duration_ms: 2.179795
+  type: 'test'
+  ...
+# Subtest: audio cleanup failure cannot prevent emergency-stop dispatch
+ok 17 - audio cleanup failure cannot prevent emergency-stop dispatch
+  ---
+  duration_ms: 2.030585
+  type: 'test'
+  ...
+# Subtest: failed safety request reports failure rather than claiming robots stopped
+ok 18 - failed safety request reports failure rather than claiming robots stopped
+  ---
+  duration_ms: 1.554271
+  type: 'test'
+  ...
+# Subtest: leaving the page cleans up active microphone recording
+ok 19 - leaving the page cleans up active microphone recording
+  ---
+  duration_ms: 1.69236
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 116.657188

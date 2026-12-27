@@ -1,0 +1,210 @@
+{
+  "passed": true,
+  "graph": {
+    "robots": {
+      "r1": {
+        "description_bytes": 9791,
+        "links": [
+          "base_footprint",
+          "base_link",
+          "caster_wheel",
+          "left_wheel",
+          "lidar_link",
+          "right_wheel"
+        ],
+        "map_transforms": {
+          "r1/odom": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r1/base_footprint": [
+            1.0604,
+            1.0033,
+            0.0
+          ],
+          "r1/base_link": [
+            1.0604,
+            1.0033,
+            0.06
+          ],
+          "r1/caster_wheel": [
+            1.1804,
+            1.0027,
+            0.03
+          ],
+          "r1/left_wheel": [
+            1.0309,
+            1.1484,
+            0.06
+          ],
+          "r1/lidar_link": [
+            1.0904,
+            1.0031,
+            0.206
+          ],
+          "r1/right_wheel": [
+            1.0296,
+            0.8584,
+            0.06
+          ]
+        },
+        "joints": [
+          "left_wheel_joint",
+          "right_wheel_joint"
+        ],
+        "scan_samples": 90,
+        "scan_min": 1.473,
+        "dashboard_pose": [
+          1.06,
+          1.003
+        ]
+      },
+      "r2": {
+        "description_bytes": 9786,
+        "links": [
+          "base_footprint",
+          "base_link",
+          "caster_wheel",
+          "left_wheel",
+          "lidar_link",
+          "right_wheel"
+        ],
+        "map_transforms": {
+          "r2/odom": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r2/base_footprint": [
+            1.0609,
+            6.0033,
+            0.0
+          ],
+          "r2/base_link": [
+            1.0609,
+            6.0033,
+            0.06
+          ],
+          "r2/caster_wheel": [
+            1.1809,
+            6.0027,
+            0.03
+          ],
+          "r2/left_wheel": [
+            1.0315,
+            6.1484,
+            0.06
+          ],
+          "r2/lidar_link": [
+            1.0909,
+            6.0032,
+            0.206
+          ],
+          "r2/right_wheel": [
+            1.0301,
+            5.8584,
+            0.06
+          ]
+        },
+        "joints": [
+          "left_wheel_joint",
+          "right_wheel_joint"
+        ],
+        "scan_samples": 90,
+        "scan_min": 1.467,
+        "dashboard_pose": [
+          1.061,
+          6.003
+        ]
+      }
+    },
+    "topic_samples": {
+      "/r1/robot_description": 1,
+      "/r1/odom": 308,
+      "/r2/odom": 308,
+      "/r2/scan": 80,
+      "/r1/scan": 80,
+      "/r1/joint_states": 235,
+      "/r2/joint_states": 235,
+      "/astra_connect/zones": 8,
+      "/r2/robot_description": 1
+    },
+    "marker_count": 24,
+    "labels": [
+      "BASE R1 (1,1)",
+      "BASE R2 (1,6)",
+      "CENTER (6,4)",
+      "NORTH (10,1)",
+      "R1",
+      "R2",
+      "SOUTH (10,6)"
+    ]
+  },
+  "mission": {
+    "elapsed_s": 91.5,
+    "status": "Completed",
+    "destinations": {
+      "R2": {
+        "pose": [
+          9.783,
+          5.994
+        ],
+        "error_m": 0.217,
+        "elapsed_s": 21.0
+      },
+      "R1": {
+        "pose": [
+          9.786,
+          0.995
+        ],
+        "error_m": 0.214,
+        "elapsed_s": 50.4
+      }
+    },
+    "returns": {
+      "R1": {
+        "origin": [
+          1.595,
+          1.001
+        ],
+        "final": [
+          1.688,
+          1.187
+        ],
+        "error_m": 0.208,
+        "distance_m": 41.32
+      },
+      "R2": {
+        "origin": [
+          1.594,
+          6.001
+        ],
+        "final": [
+          1.691,
+          6.189
+        ],
+        "error_m": 0.212,
+        "distance_m": 19.22
+      }
+    },
+    "replans": 2,
+    "obstacles": [
+      [
+        3,
+        3
+      ],
+      [
+        5,
+        6
+      ]
+    ],
+    "nonempty_paths": [
+      "/r1/planned_path",
+      "/r2/planned_path"
+    ],
+    "pause_drift_m": 0.0014,
+    "estop_after_resume": "Held",
+    "estop_drift_m": 0.0
+  }
+}

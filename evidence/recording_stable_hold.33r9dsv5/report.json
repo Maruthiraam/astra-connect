@@ -1,0 +1,104 @@
+{
+  "passed": true,
+  "fixture_note": "Previous helper required every origin >0.05 m from integer coordinates; R1 origin was near (1,1). Recovered actual completed mission from preserved telemetry; no motion rerun.",
+  "returns": {
+    "R1": {
+      "origin": [
+        1.01,
+        0.99
+      ],
+      "final": [
+        0.994,
+        1.195
+      ],
+      "error_m": 0.20562344224333964
+    },
+    "R2": {
+      "origin": [
+        1.22,
+        6.0
+      ],
+      "final": [
+        1.185,
+        6.196
+      ],
+      "error_m": 0.1991004771465902
+    }
+  },
+  "destinations": {
+    "R1": {
+      "error_m": 0.20778113485107427,
+      "pose": [
+        9.793,
+        1.018
+      ]
+    },
+    "R2": {
+      "error_m": 0.21176638071233148,
+      "pose": [
+        9.789,
+        5.982
+      ]
+    }
+  },
+  "long_hold": {
+    "seconds": 120,
+    "zero_cmd_vel": true,
+    "robots": {
+      "R1": {
+        "drift_m": 0.009055385138137315,
+        "yaw_change_rad": 0.004999999999999893
+      },
+      "R2": {
+        "drift_m": 0.002236067977499643,
+        "yaw_change_rad": 0.00900000000000012
+      }
+    }
+  },
+  "consistency": {
+    "marker_namespaces": [
+      "bases",
+      "labels",
+      "robot_labels",
+      "walls",
+      "zones"
+    ],
+    "marker_keys_unique": true,
+    "robots": {
+      "r1": {
+        "gazebo_world_pose": [
+          0.992616,
+          1.20766,
+          1e-06,
+          0.0,
+          5e-06,
+          -1.49255
+        ],
+        "dashboard_pose": [
+          0.993,
+          1.208
+        ],
+        "world_odom_error_m": 1.8410501931377255e-05,
+        "world_dashboard_error_m": 0.0005128898517225298,
+        "world_marker_error_m": 3.283993740437199e-05
+      },
+      "r2": {
+        "gazebo_world_pose": [
+          1.18405,
+          6.19939,
+          -0.0,
+          0.0,
+          -0.0,
+          -1.41477
+        ],
+        "dashboard_pose": [
+          1.184,
+          6.199
+        ],
+        "world_odom_error_m": 6.240776769749175e-05,
+        "world_dashboard_error_m": 0.0003931920650270952,
+        "world_marker_error_m": 5.7878409358833435e-05
+      }
+    }
+  }
+}

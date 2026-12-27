@@ -1,0 +1,65 @@
+test_curated_multilingual_and_clarification (test_connect.TestExamples) ... ok
+test_legacy_and_named_zone (test_connect.TestExamples) ... ok
+test_multilingual_presets (test_connect.TestExamples) ... ok
+test_no_keyword_guessing (test_connect.TestExamples) ... ok
+test_approval_and_two_robot_round_trip (test_connect.TestHTTP) ... ok
+test_demo_voice_is_explicitly_unavailable (test_connect.TestHTTP) ... ok
+test_estop_favicon_and_ros_status (test_connect.TestHTTP) ... ok
+test_examples_and_pause_resume (test_connect.TestHTTP) ... ok
+test_failed_compile_invalidates_previous_plan (test_connect.TestHTTP) ... ok
+test_plan_replacement_cancel_reset_expiry (test_connect.TestHTTP) ... ok
+test_ros_authoritative_command_queue_and_estop (test_connect.TestHTTP) ... ok
+test_ros_heartbeat_truthful (test_connect.TestHTTP) ... ok
+test_security_and_bad_inputs (test_connect.TestHTTP) ... ok
+test_astar_boundaries_and_no_route (test_mission.TestFleet) ... ok
+test_estop_clears_active_mission (test_mission.TestFleet) ... ok
+test_hold (test_mission.TestFleet) ... ok
+test_hold_cancels_round_trip (test_mission.TestFleet) ... ok
+test_invalid (test_mission.TestFleet) ... ok
+test_mock_sarvam (test_mission.TestFleet) ... ok
+test_none_cannot_start_or_replace_mission (test_mission.TestFleet) ... ok
+test_obstacle_changes_next_step (test_mission.TestFleet) ... ok
+test_path (test_mission.TestFleet) ... ok
+test_replan (test_mission.TestFleet) ... ok
+test_resume_and_replan_missions (test_mission.TestFleet) ... ok
+test_round_trip_both_robots (test_mission.TestFleet) ... ok
+test_round_trip_non_base_origins (test_mission.TestFleet) ... ok
+test_round_trip_obstacle_timing_matrix (test_mission.TestFleet) ... ok
+test_round_trip_obstacles_on_each_leg (test_mission.TestFleet) ... ok
+test_round_trip_pause_and_reset (test_mission.TestFleet) ... ok
+test_single_zone (test_mission.TestFleet) ... ok
+test_survey_and_return (test_mission.TestFleet) ... ok
+test_trail_and_preview_assignments (test_mission.TestFleet) ... ok
+test_unreachable_then_resume (test_mission.TestFleet) ... ok
+test_validate_new_kinds_require_zone_all (test_mission.TestFleet) ... ok
+test_mission_navigator_spawn_and_world_agree (test_ros_config.TestCoordinates) ... ok
+test_both_descriptions_are_explicit_strings_and_namespaced (test_ros_config.TestLaunchContracts) ... ok
+test_rviz_launch_and_installed_assets (test_ros_config.TestLaunchContracts) ... ok
+test_actual_command_and_parameter_value_preserve_colon_xml (test_ros_config.TestROSSubstitution) ... /opt/ros/humble/local/lib/python3.10/dist-packages/xacro/__init__.py:115: DeprecationWarning: private variables, such as '_ConstructUnits__ConstructUnitsValue', will be normal attributes in 3.11
+  __ConstructUnitsValue = collections.namedtuple('__ConstructUnitsValue', ['tag', 'conversion_constant'])
+ok
+test_joint_states_and_lidar_tf_chain (test_ros_config.TestURDFAndRViz) ... ok
+test_rviz_description_and_scan_qos (test_ros_config.TestURDFAndRViz) ... ok
+test_obstacle_change_does_not_leave_labels_at_old_poses (test_ros_navigator.TestArenaMarkers) ... ok
+test_reset_removes_old_obstacles_trails_and_duplicate_labels (test_ros_navigator.TestArenaMarkers) ... ok
+test_blocked_goal_remains_blocked (test_ros_navigator.TestPreciseReturn) ... ok
+test_fractional_origin_is_exact_final_waypoint (test_ros_navigator.TestPreciseReturn) ... ok
+test_status_preserves_fractional_path_endpoint (test_ros_navigator.TestPreciseReturn) ... ok
+test_http_errors_and_timeouts_are_safe_for_all_services (test_sarvam.TestSarvam) ... ok
+test_invalid_audio_responses (test_sarvam.TestSarvam) ... ok
+test_invalid_model_variants (test_sarvam.TestSarvam) ... ok
+test_invalid_requests_never_call_network (test_sarvam.TestSarvam) ... ok
+test_invalid_transcriptions (test_sarvam.TestSarvam) ... ok
+test_invalid_wire_responses_for_all_services (test_sarvam.TestSarvam) ... ok
+test_language_forwarding_for_plan_and_transcription (test_sarvam.TestSarvam) ... ok
+test_legacy_completion_without_finish_reason (test_sarvam.TestSarvam) ... ok
+test_oversized_response_rejected (test_sarvam.TestSarvam) ... ok
+test_plan_http_utf8_schema (test_sarvam.TestSarvam) ... ok
+test_speak_valid_wav_and_language (test_sarvam.TestSarvam) ... ok
+test_transcribe_multipart (test_sarvam.TestSarvam) ... ok
+test_valid_model_missions_and_prompt_contract (test_sarvam.TestSarvam) ... ok
+
+----------------------------------------------------------------------
+Ran 58 tests in 5.171s
+
+OK

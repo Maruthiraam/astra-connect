@@ -1,0 +1,422 @@
+{
+  "passed": true,
+  "acceptance_tolerance_m": 0.3,
+  "controller_tolerance_m": 0.22,
+  "missions": [
+    {
+      "elapsed_s": 57.34590742900002,
+      "destinations": {
+        "R2": {
+          "pose": [
+            9.795,
+            5.996
+          ],
+          "error_m": 0.20503902067655325
+        },
+        "R1": {
+          "pose": [
+            9.783,
+            1.005
+          ],
+          "error_m": 0.21705759604307845
+        }
+      },
+      "returns": {
+        "R1": {
+          "exact_origin_from_return_path": [
+            2.882757558306426,
+            1.0114921158564278
+          ],
+          "final": [
+            2.905,
+            1.22
+          ],
+          "error_m": 0.20969087715616366
+        },
+        "R2": {
+          "exact_origin_from_return_path": [
+            1.6993782368941843,
+            6.2036306170959525
+          ],
+          "final": [
+            1.787,
+            6.385
+          ],
+          "error_m": 0.2014259824967141
+        }
+      },
+      "simultaneous_motion_samples": 99,
+      "min_robot_separation_m": 3.1415919531345886,
+      "stationary_after_completion": {
+        "seconds": 5,
+        "zero_cmd_vel": true,
+        "robots": {
+          "R1": {
+            "drift_m": 0.0014142135623734103,
+            "yaw_change_rad": 0.001000000000000112
+          },
+          "R2": {
+            "drift_m": 0.0,
+            "yaw_change_rad": 0.0030000000000001137
+          }
+        }
+      },
+      "consistency": {
+        "marker_namespaces": [
+          "bases",
+          "labels",
+          "robot_labels",
+          "robot_trails",
+          "walls",
+          "zones"
+        ],
+        "marker_keys_unique": true,
+        "robots": {
+          "r1": {
+            "gazebo_world_pose": [
+              2.90556,
+              1.22138,
+              -1e-06,
+              1e-06,
+              4.3e-05,
+              -1.67753
+            ],
+            "dashboard_pose": [
+              2.906,
+              1.221
+            ],
+            "world_odom_error_m": 6.184735050227542e-05,
+            "world_dashboard_error_m": 0.0005813776741499959,
+            "world_marker_error_m": 6.837652002608351e-05
+          },
+          "r2": {
+            "gazebo_world_pose": [
+              1.78718,
+              6.38576,
+              0.0,
+              1e-06,
+              5e-05,
+              -2.01546
+            ],
+            "dashboard_pose": [
+              1.787,
+              6.386
+            ],
+            "world_odom_error_m": 0.00015305601471179387,
+            "world_dashboard_error_m": 0.00029999999999987816,
+            "world_marker_error_m": 0.0001604513899562173
+          }
+        }
+      }
+    },
+    {
+      "elapsed_s": 58.17421294900009,
+      "destinations": {
+        "R2": {
+          "pose": [
+            9.787,
+            5.996
+          ],
+          "error_m": 0.2130375553746326
+        },
+        "R1": {
+          "pose": [
+            9.792,
+            1.005
+          ],
+          "error_m": 0.2080600874747487
+        }
+      },
+      "returns": {
+        "R1": {
+          "exact_origin_from_return_path": [
+            2.9055779926143623,
+            1.221480431325122
+          ],
+          "final": [
+            2.928,
+            1.429
+          ],
+          "error_m": 0.2087273767338847
+        },
+        "R2": {
+          "exact_origin_from_return_path": [
+            1.787190762352224,
+            6.385778241530587
+          ],
+          "final": [
+            1.89,
+            6.564
+          ],
+          "error_m": 0.20574920300610333
+        }
+      },
+      "simultaneous_motion_samples": 84,
+      "min_robot_separation_m": 3.2064042165640934,
+      "stationary_after_completion": {
+        "seconds": 5,
+        "zero_cmd_vel": true,
+        "robots": {
+          "R1": {
+            "drift_m": 0.0009999999999998899,
+            "yaw_change_rad": 0.001000000000000112
+          },
+          "R2": {
+            "drift_m": 0.001000000000000334,
+            "yaw_change_rad": 0.0030000000000001137
+          }
+        }
+      },
+      "consistency": {
+        "marker_namespaces": [
+          "bases",
+          "labels",
+          "robot_labels",
+          "robot_trails",
+          "walls",
+          "zones"
+        ],
+        "marker_keys_unique": true,
+        "robots": {
+          "r1": {
+            "gazebo_world_pose": [
+              2.92852,
+              1.42983,
+              2e-06,
+              -0.0,
+              6.3e-05,
+              -1.67978
+            ],
+            "dashboard_pose": [
+              2.929,
+              1.43
+            ],
+            "world_odom_error_m": 4.715735632067563e-05,
+            "world_dashboard_error_m": 0.0005092150822589957,
+            "world_marker_error_m": 0.00011379931183684584
+          },
+          "r2": {
+            "gazebo_world_pose": [
+              1.89116,
+              6.56535,
+              -1e-06,
+              1e-06,
+              4.3e-05,
+              -2.09601
+            ],
+            "dashboard_pose": [
+              1.891,
+              6.565
+            ],
+            "world_odom_error_m": 0.00014960884091160716,
+            "world_dashboard_error_m": 0.0003848376280971095,
+            "world_marker_error_m": 0.000233555529920535
+          }
+        }
+      }
+    }
+  ],
+  "graph": {
+    "robots": {
+      "r1": {
+        "description_bytes": 9791,
+        "links": [
+          "base_footprint",
+          "base_link",
+          "caster_wheel",
+          "left_wheel",
+          "lidar_link",
+          "right_wheel"
+        ],
+        "map_transforms": {
+          "r1/odom": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r1/base_footprint": [
+            2.8889,
+            1.0122,
+            -0.0
+          ],
+          "r1/base_link": [
+            2.8889,
+            1.0122,
+            0.06
+          ],
+          "r1/caster_wheel": [
+            3.0085,
+            1.021,
+            0.03
+          ],
+          "r1/left_wheel": [
+            2.8483,
+            1.1546,
+            0.06
+          ],
+          "r1/lidar_link": [
+            2.9188,
+            1.0144,
+            0.206
+          ],
+          "r1/right_wheel": [
+            2.8695,
+            0.8654,
+            0.06
+          ]
+        },
+        "joints": [
+          "left_wheel_joint",
+          "right_wheel_joint"
+        ],
+        "scan_samples": 90,
+        "scan_min": 0.722,
+        "dashboard_pose": [
+          2.889,
+          1.012
+        ]
+      },
+      "r2": {
+        "description_bytes": 9786,
+        "links": [
+          "base_footprint",
+          "base_link",
+          "caster_wheel",
+          "left_wheel",
+          "lidar_link",
+          "right_wheel"
+        ],
+        "map_transforms": {
+          "r2/odom": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r2/base_footprint": [
+            1.6959,
+            6.1977,
+            0.0
+          ],
+          "r2/base_link": [
+            1.6959,
+            6.1977,
+            0.06
+          ],
+          "r2/caster_wheel": [
+            1.6465,
+            6.0883,
+            0.03
+          ],
+          "r2/left_wheel": [
+            1.8404,
+            6.1654,
+            0.06
+          ],
+          "r2/lidar_link": [
+            1.6835,
+            6.1704,
+            0.206
+          ],
+          "r2/right_wheel": [
+            1.576,
+            6.2847,
+            0.06
+          ]
+        },
+        "joints": [
+          "left_wheel_joint",
+          "right_wheel_joint"
+        ],
+        "scan_samples": 90,
+        "scan_min": 1.3,
+        "dashboard_pose": [
+          1.696,
+          6.198
+        ]
+      }
+    },
+    "topic_samples": {
+      "/r1/robot_description": 1,
+      "/r2/robot_description": 1,
+      "/r1/planned_path": 1,
+      "/r2/planned_path": 1,
+      "/astra_connect/zones": 8,
+      "/r1/scan": 69,
+      "/r2/scan": 69,
+      "/r2/odom": 262,
+      "/r1/odom": 261,
+      "/r2/joint_states": 200,
+      "/r1/joint_states": 200
+    },
+    "marker_count": 24,
+    "labels": [
+      "BASE R1 (1,1)",
+      "BASE R2 (1,6)",
+      "CENTER (6,4)",
+      "NORTH (10,1)",
+      "R1",
+      "R2",
+      "SOUTH (10,6)"
+    ]
+  },
+  "reset_stop": {
+    "seconds": 5,
+    "zero_cmd_vel": true,
+    "robots": {
+      "R1": {
+        "drift_m": 0.001000000000000112,
+        "yaw_change_rad": 0.0009999999999998899
+      },
+      "R2": {
+        "drift_m": 0.0014142135623726253,
+        "yaw_change_rad": 0.0030000000000001137
+      }
+    }
+  },
+  "reset_consistency": {
+    "marker_namespaces": [
+      "bases",
+      "labels",
+      "robot_labels",
+      "walls",
+      "zones"
+    ],
+    "marker_keys_unique": true,
+    "robots": {
+      "r1": {
+        "gazebo_world_pose": [
+          2.92868,
+          1.43081,
+          1e-06,
+          1e-06,
+          6e-06,
+          -1.67836
+        ],
+        "dashboard_pose": [
+          2.929,
+          1.431
+        ],
+        "world_odom_error_m": 4.574566959627407e-05,
+        "world_dashboard_error_m": 0.0003721558813185299,
+        "world_marker_error_m": 0.00014358074641741388
+      },
+      "r2": {
+        "gazebo_world_pose": [
+          1.89185,
+          6.56632,
+          -0.0,
+          1e-06,
+          4.8e-05,
+          -2.09181
+        ],
+        "dashboard_pose": [
+          1.892,
+          6.566
+        ],
+        "world_odom_error_m": 0.00015464128242314616,
+        "world_dashboard_error_m": 0.0003534119409416815,
+        "world_marker_error_m": 0.0002623822550438572
+      }
+    }
+  }
+}

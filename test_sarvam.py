@@ -10,11 +10,34 @@ from email import policy
 from email.parser import BytesParser
 from unittest.mock import patch
 
-from sarvam_client import LANGUAGES, PROMPT, Rejected, Sarvam
+from sarvam_client import LANGUAGES, PROMPT, STT_LANGUAGES, TTS_LANGUAGES, Rejected, Sarvam
 
 
-def mission(kind="survey", zone="north"):
-    return {"mission": kind, "zone": zone, "summary": "Proposed simulated visit."}
+def mission(kind="survey", zone="north", robot_count=None, robot_selection=None, return_to_origin=None):
+    if robot_count is None or robot_selection is None or return_to_origin is None:
+        if kind == "none":
+            rc, rs, rto = 0, "none", False
+        elif kind in {"pause", "resume", "replan"}:
+            rc, rs, rto = 0, "active", False
+        elif kind == "return_origin":
+            rc, rs, rto = 0, "active", True
+        elif kind in {"return", "hold"}:
+            rc, rs, rto = 2, "both", False
+        elif zone == "all":
+            rc, rs, rto = 2, "both", kind == "round_trip"
+        else:
+            rc, rs, rto = 1, "nearest", kind == "round_trip"
+        robot_count = rc if robot_count is None else robot_count
+        robot_selection = rs if robot_selection is None else robot_selection
+        return_to_origin = rto if return_to_origin is None else return_to_origin
+    return {
+        "mission": kind,
+        "zone": zone,
+        "robot_count": robot_count,
+        "robot_selection": robot_selection,
+        "return_to_origin": return_to_origin,
+        "summary": "Proposed simulated visit.",
+    }
 
 
 def completion(plan=None, **fields):
@@ -67,10 +90,62 @@ class TestSarvam(unittest.TestCase):
         self.assertEqual(json.loads(body["messages"][1]["content"])["language"], "ta-IN")
         schema = body["response_format"]["json_schema"]
         self.assertTrue(schema["strict"])
-        self.assertEqual(set(schema["schema"]["required"]), {"mission", "zone", "summary"})
+        self.assertEqual(set(schema["schema"]["required"]), {"mission", "zone", "robot_count", "robot_selection", "return_to_origin", "summary", "detected_language"})
         self.assertFalse(schema["schema"]["additionalProperties"])
         self.assertEqual(set(schema["schema"]["properties"]["mission"]["enum"]),
-                         {"survey", "round_trip", "return", "hold", "none"})
+                         {"survey", "round_trip", "return", "return_origin", "pause", "hold", "resume", "replan", "none"})
+        self.assertEqual(set(schema["schema"]["properties"]["robot_selection"]["enum"]),
+                         {"nearest", "r1", "r2", "both", "active", "none"})
+        self.assertEqual(set(schema["schema"]["properties"]["robot_count"]["enum"]), {0, 1, 2})
+        self.assertEqual(set(schema["schema"]["properties"]["detected_language"]["enum"]), STT_LANGUAGES)
+
+    def test_single_robot_never_expands_and_explicit_robot_preserved(self):
+        for lang, req_text in [
+            ("en-IN", "Send one robot to north and return."),
+            ("ta-IN", "ஒரு ரோபோவை வடக்குக்கு அனுப்பி திரும்பி வா."),
+            ("hi-IN", "एक रोबोट को उत्तर में भेजकर वापस लाओ।"),
+            ("ta-IN", "Oru robot ah north zone ku anuppi thirumbi va."),
+        ]:
+            with self.subTest(lang=lang):
+                self.respond(completion({**mission("round_trip", "north", 1, "nearest", True), "detected_language": lang}))
+                plan, det = self.api.plan_auto(req_text)
+                self.assertEqual((plan["mission"], plan["zone"], plan["robot_count"], plan["robot_selection"], plan["return_to_origin"], det),
+                                 ("round_trip", "north", 1, "nearest", True, lang))
+        for sel in ("r1", "r2"):
+            self.respond(completion({**mission("round_trip", "south", 1, sel, True), "detected_language": "en-IN"}))
+            plan, _ = self.api.plan_auto(f"Send {sel} to south and return.")
+            self.assertEqual((plan["robot_count"], plan["robot_selection"], plan["return_to_origin"]), (1, sel, True))
+        # Reject contradictory single-robot zone=all or dual-robot single-zone outputs.
+        for bad in (
+            mission("round_trip", "all", 1, "nearest", True),
+            mission("round_trip", "north", 2, "both", True),
+            mission("round_trip", "north", 2, "r1", True),
+            mission("round_trip", "north", 1, "r1", False),
+            mission("survey", "north", 1, "r1", True),
+        ):
+            with self.subTest(bad=bad):
+                self.respond(completion({**bad, "detected_language": "en-IN"}))
+                with self.assertRaisesRegex(Rejected, "Invalid mission response; nothing moved"):
+                    self.api.plan_auto("Invalid model output test")
+
+    def test_plan_auto_detects_multilingual_and_rejects_bad_detected_lang(self):
+        self.respond(completion({**mission("survey", "north"), "detected_language": "bn-IN"}))
+        plan, det = self.api.plan_auto("উত্তর জোনে যাও")
+        self.assertEqual((plan["mission"], plan["zone"], det), ("survey", "north", "bn-IN"))
+        body = json.loads(self.request("/v2/chat/completions").data)
+        self.assertEqual(json.loads(body["messages"][1]["content"])["language"], "auto")
+        self.respond(completion({**mission("survey", "north"), "detected_language": "xx-IN"}))
+        with self.assertRaisesRegex(Rejected, "Invalid mission response; nothing moved"):
+            self.api.plan_auto("Go north")
+
+    def test_transcribe_auto_returns_detected_language_and_probability(self):
+        self.respond({"transcript": "வணக்கம்", "language_code": "ta-IN", "language_probability": 0.9642})
+        out = self.api.transcribe_auto(self.audio, "audio/wav")
+        self.assertEqual(out, {"text": "வணக்கம்", "detected_language": "ta-IN", "language_probability": 0.964})
+        self.assertIn(b'name="language_code"\r\n\r\nunknown\r\n', self.request("/speech-to-text").data)
+        self.respond({"transcript": "Hello", "language_code": None})
+        out2 = self.api.transcribe_auto(self.audio, "audio/wav")
+        self.assertEqual(out2, {"text": "Hello", "detected_language": "unknown", "language_probability": None})
 
     def test_transcribe_multipart(self):
         for mime, ext in [("audio/webm;codecs=opus", "webm"), ("audio/ogg", "ogg"),
@@ -91,13 +166,15 @@ class TestSarvam(unittest.TestCase):
                 self.assertEqual(parts["file"].get_content_type(), mime.split(";")[0])
 
     def test_speak_valid_wav_and_language(self):
-        for lang in LANGUAGES:
+        for lang in TTS_LANGUAGES:
             with self.subTest(lang=lang):
                 self.respond({"audios": [base64.b64encode(self.audio).decode()]})
                 self.assertEqual(self.api.speak("வணக்கம்", lang), self.audio)
                 body = json.loads(self.request("/text-to-speech").data)
                 self.assertEqual(body, {"text": "வணக்கம்", "language_code": lang,
                     "model": "bulbul:v3", "speaker": "shubh", "output_audio_codec": "wav"})
+        with self.assertRaises(Rejected):
+            self.api.speak("Hello", "as-IN")
 
     def test_http_errors_and_timeouts_are_safe_for_all_services(self):
         errors = [TimeoutError("private-secret"), urllib.error.URLError("private-secret"),
@@ -139,7 +216,8 @@ class TestSarvam(unittest.TestCase):
                  {**mission(), "summary": ""}, {**mission(), "summary": "\x00"},
                  {**mission(), "summary": "x" * 1001}, {**mission(), "summary": []},
                  {**mission(), "mission": []}, {**mission(), "zone": None},
-                 mission("return", "north"), mission("hold", "south"), mission("none", "center")]
+                 mission("return", "north"), mission("hold", "south"), mission("resume", "north"),
+                 mission("replan", "south"), mission("none", "center")]
         variants += [completion(p) for p in plans]
         for out in variants:
             with self.subTest(out=out), patch.object(self.api, "call", return_value=out):
@@ -148,14 +226,16 @@ class TestSarvam(unittest.TestCase):
 
     def test_valid_model_missions_and_prompt_contract(self):
         for kind, zone in [("survey", "north"), ("round_trip", "south"), ("return", "all"),
-                           ("hold", "all"), ("none", "all")]:
+                           ("hold", "all"), ("resume", "all"), ("replan", "all"), ("none", "all")]:
             self.respond(completion(mission(kind, zone)))
             self.assertEqual(self.api.plan("Request interpreted by mocked model", "en-IN"), mission(kind, zone))
         # These assert prompt wiring only, NOT translation or model accuracy.
         for text in ("Tamil", "Hindi", "Kannada", "Telugu", "Malayalam", "code-mixing",
                      "nearest reachable robot", "captured at this mission's start",
                      "Do not go north => none", "Visit the kitchen => none",
-                     "Go south and come back => round_trip", "வடக்குப்", "उत्तर", "ಉತ್ತರ", "ఉత్తర", "വടക്കോട്ട്"):
+                     "Go south and come back => round_trip", "Never classify a round-trip",
+                     "Resume the paused mission => resume", "Replan when an obstacle appears => replan",
+                     "வடக்குப்", "उत्तर", "ಉತ್ತರ", "ఉత్తర", "വടക്കോട്ട്"):
             self.assertIn(text, PROMPT)
 
     def test_invalid_transcriptions(self):

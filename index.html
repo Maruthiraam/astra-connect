@@ -1,32 +1,586 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Astra Connect</title><style>
-:root{color-scheme:dark;--bg:#0b121b;--panel:#152331;--line:#304357;--ink:#e8f0f7;--muted:#a2b5c8;--aqua:#6be7d2;--amber:#ffbc7a;--blue:#91b9ff}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 5% 0,#1c3c4b,transparent 45%),var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}header{padding:20px 4vw;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}.brand{font-size:19px;font-weight:800;letter-spacing:.1em}.chip{border:1px solid var(--line);color:var(--aqua);padding:4px 10px;border-radius:30px;font-size:12px;white-space:nowrap}main{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;max-width:1400px;padding:28px 4vw;margin:auto}.panel{background:#152331ed;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:20px}h1{font-size:clamp(26px,4vw,42px);line-height:1.1;letter-spacing:-.045em;margin:0 0 10px}h2{font-size:17px;margin:0 0 14px}.muted{color:var(--muted)}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.heading{display:flex;justify-content:space-between;gap:10px;align-items:center}.heading h2{margin:0}button,select,textarea{font:inherit;color:var(--ink);background:#203345;border:1px solid #425770;border-radius:8px;padding:10px}button{font-weight:650;cursor:pointer}button:disabled{opacity:.45;cursor:default}.main{background:var(--aqua);color:#0b2422;border-color:var(--aqua)}.stop{color:var(--amber)}textarea{width:100%;min-height:100px;resize:vertical;margin:12px 0;background:#0d1723}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;padding:12px;border-radius:12px;background:#0b1723;border:1px solid var(--line);margin:14px 0}.cell{aspect-ratio:1;display:grid;place-items:center;position:relative;border-radius:3px;background:#1b3040;font-size:clamp(8px,1.4vw,13px);font-weight:750;color:var(--muted)}.wall{background:#475364}.base{background:#27475c;color:#b8d3ff}.zone{background:#70572d;color:#ffe7a5}.path1{background:#1e554c}.path2{background:#293e70}.robot1{background:var(--aqua);color:#082924;border-radius:50%;box-shadow:0 0 14px #6be7d255}.robot2{background:var(--blue);color:#10244b;border-radius:50%}.legend{font-size:12px;display:flex;gap:13px;flex-wrap:wrap}.swatch{width:10px;height:10px;display:inline-block;border-radius:2px;margin-right:5px}.metric{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.events{max-height:210px;overflow:auto}.event{border-top:1px solid var(--line);padding:9px 0;font-size:13px;overflow-wrap:anywhere}.event time{color:var(--muted);margin-right:9px}.hidden{display:none}#status{min-height:22px;color:var(--aqua);overflow-wrap:anywhere}.robotcard{border:1px solid var(--line);padding:14px;border-radius:10px;margin:10px 0}footer{max-width:1400px;margin:auto;padding:0 4vw 25px;color:var(--muted);font-size:12px}@media(max-width:880px){main{grid-template-columns:1fr;padding:20px 14px}.panel{padding:14px}}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/favicon.ico"><title>Astra Connect — Mission Control</title><style>
+:root{color-scheme:dark;--bg:#091019;--bg2:#0e1926;--panel:#12202f;--line:#273b50;--line-soft:#1d2e40;--ink:#e9f1f8;--muted:#93a8be;--aqua:#5ce6d0;--amber:#f7ba6e;--orange:#f57c3a;--blue:#8ab4ff;--red:#ff5e6c;--green:#61e096}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 10% -5%,#173546 0%,transparent 48%),radial-gradient(ellipse at 92% 0%,#1a2847 0%,transparent 42%),var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+header{padding:14px 3vw;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);background:#091019cc;backdrop-filter:blur(8px);position:sticky;top:0;z-index:20}
+.brand-wrap{display:flex;align-items:center;gap:12px}
+.logo{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--aqua),var(--blue));display:grid;place-items:center;color:#071918;font-weight:900;font-size:15px}
+.brand{font-size:16px;font-weight:800;letter-spacing:.12em}
+.subtitle{font-size:11px;color:var(--muted);letter-spacing:.04em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#0f1b28;color:var(--muted);padding:4px 10px;border-radius:99px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.chip .dot{width:7px;height:7px;border-radius:50%;background:var(--muted)}
+.chip.ok{color:var(--aqua);border-color:#26635d}.chip.ok .dot{background:var(--aqua);box-shadow:0 0 8px var(--aqua)}
+.chip.live{color:var(--green);border-color:#255a3e}.chip.live .dot{background:var(--green);box-shadow:0 0 8px var(--green)}
+.chip.warn{color:var(--amber);border-color:#664d26}.chip.warn .dot{background:var(--amber)}
+.chip.danger{color:var(--red);border-color:#6b2630;background:#281116}.chip.danger .dot{background:var(--red);box-shadow:0 0 8px var(--red)}
+.chip.ros{color:var(--blue);border-color:#2d4a7a}.chip.ros .dot{background:var(--blue);box-shadow:0 0 8px var(--blue)}
+
+main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);gap:18px;max-width:1480px;padding:18px 3vw 28px;margin:auto}
+.col{display:flex;flex-direction:column;gap:18px;min-width:0}
+.panel{background:linear-gradient(180deg,#142334f2,#101d2bf2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:0 8px 28px #00000033}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+h2{font-size:14.5px;font-weight:750;letter-spacing:.02em;margin:0;text-transform:uppercase;color:#d6e5f5}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+.map-shell{position:relative;background:#0a131f;border:1px solid var(--line);border-radius:12px;padding:10px;overflow:hidden}
+#fleetSvg{width:100%;height:auto;display:block;user-select:none}
+.map-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:11.5px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted)}
+.swatch{width:10px;height:10px;display:inline-block;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.swatch.round{border-radius:50%}
+#hoverInfo{color:var(--aqua);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;min-height:16px}
+
+button,select,textarea{font:inherit;color:var(--ink);background:#1a2c3f;border:1px solid #334a63;border-radius:8px;padding:8px 12px;transition:background .15s,border-color .15s,transform .05s}
+button{font-weight:650;cursor:pointer;font-size:13px}
+button:hover:not(:disabled){background:#22384f;border-color:#4b6887}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.42;cursor:not-allowed}
+button.primary{background:var(--aqua);color:#06211e;border-color:var(--aqua)}
+button.primary:hover:not(:disabled){background:#76f0dc}
+button.warn-btn{color:var(--amber);border-color:#694e26;background:#261d12}
+button.estop{background:#c92a3e;color:#fff;border-color:#ff5e6c;font-weight:800;letter-spacing:.04em}
+button.estop:hover:not(:disabled){background:#e03147}
+button.ghost{padding:5px 9px;font-size:11.5px;background:#101c28;border-color:var(--line);color:#b9cde0}
+button.ghost:hover:not(:disabled){background:#1a2c3e;color:#fff}
+.controls-grid{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.controls-grid .spacer{flex:1}
+
+textarea{width:100%;min-height:82px;resize:vertical;margin:10px 0;background:#0b1420;border-color:var(--line);padding:10px;line-height:1.45}
+select{padding:7px 10px;background:#0b1420;border-color:var(--line);font-size:13px}
+label.field{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
+#status{min-height:20px;color:var(--aqua);font-size:12.5px;margin:8px 0 6px;overflow-wrap:anywhere}
+.preset-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:10px 0 6px}
+
+.review-card{border-color:#3a6a66;background:linear-gradient(180deg,#11292d,#0e1e26)}
+.review-card.refused{border-color:#6b4d26;background:linear-gradient(180deg,#2a1f12,#1a1715)}
+.hidden{display:none!important}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line-soft);font-size:12.5px}
+.pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;border:1px solid var(--line);background:#0c1622}
+.pill.outbound{color:var(--amber);border-color:#6b4d26}
+.pill.returning{color:var(--blue);border-color:#2d4a7a}
+.pill.done{color:var(--green);border-color:#255a3e}
+.pill.idle{color:var(--muted)}
+.pill.estop-pill{color:var(--red);border-color:#6b2630}
+
+.robot-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.robotcard{border:1px solid var(--line);background:#0d1825;padding:12px;border-radius:10px}
+.robotcard.r1{border-top:3px solid var(--aqua)}
+.robotcard.r2{border-top:3px solid var(--blue)}
+.robothead{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px}
+.robotmeta{font-size:11.5px;color:var(--muted);display:grid;gap:2px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+
+.ros-box{border:1px solid var(--line);background:#0c1622;border-radius:10px;padding:11px 12px;font-size:12px}
+.ros-box.connected{border-color:#2d4a7a;background:#0c1b2e}
+.events{max-height:240px;overflow:auto;display:flex;flex-direction:column}
+.event{display:flex;gap:10px;border-top:1px solid var(--line-soft);padding:7px 2px;font-size:12.5px;overflow-wrap:anywhere}
+.event:first-child{border-top:none}
+.event time{color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;white-space:nowrap;padding-top:1px}
+.event.ev-estop{color:#ff9099}
+.event.ev-obs{color:var(--amber)}
+.event.ev-done{color:var(--green)}
+.event.ev-ret{color:var(--blue)}
+
+footer{max-width:1480px;margin:auto;padding:0 3vw 24px;color:var(--muted);font-size:11.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:960px){main{grid-template-columns:1fr;padding:14px}.robot-grid{grid-template-columns:1fr}}
 </style></head><body>
-<header><div class="brand">ASTRA CONNECT</div><div class="row"><span class="chip">Simulation only</span><span class="chip" id="mode">Connecting</span></div></header>
-<main><section><h1>Multilingual fleet coordination</h1><p class="muted">Convert an operator's intent into an approved mission. Robots navigate using deterministic path planning.</p>
-<div class="panel"><div class="heading"><h2>Mission field</h2><span class="chip" id="missionStatus">Ready</span></div><div class="grid" id="map" aria-label="Robot simulation grid"></div><div class="legend"><span><i class="swatch" style="background:#6be7d2"></i>R1 scout</span><span><i class="swatch" style="background:#91b9ff"></i>R2 support</span><span><i class="swatch" style="background:#70572d"></i>Target</span><span><i class="swatch" style="background:#475364"></i>Obstacle</span><span><i class="swatch" style="background:#27475c"></i>Base</span></div><div class="row" style="margin-top:16px"><button class="stop" id="pause">Pause fleet</button><button id="resume">Resume</button><button id="obstacle">Inject obstacle</button><button id="reset">Reset simulation</button></div></div>
-<div class="panel"><div class="heading"><h2>Mission timeline</h2><button id="speak" disabled>Speak fleet status</button></div><div class="events" id="events"></div></div></section>
-<aside><div class="panel"><h2>Operator mission</h2><label for="lang" class="muted">Input and feedback language</label><select id="lang"><option value="en-IN">English</option><option value="ta-IN">தமிழ்</option><option value="hi-IN">हिन्दी</option><option value="kn-IN">ಕನ್ನಡ</option><option value="te-IN">తెలుగు</option><option value="ml-IN">മലയാളം</option></select><textarea id="request" placeholder="Survey the northern and southern zones."></textarea><div class="row"><button id="mic" disabled>Record voice</button><button class="main" id="plan" disabled>Compile mission</button></div><p id="status" role="status"></p><div class="row" id="examples"><button data-kind="survey">Survey all</button><button data-kind="round_trip">Round trip</button><button data-kind="return">Return to base</button><button data-kind="hold">Hold position</button></div></div>
-<div class="panel hidden" id="review"><h2>Review mission</h2><p id="summary"></p><p id="assignment" class="muted"></p><div class="metric"><span>Mission</span><strong id="kind"></strong></div><div class="metric"><span>Zone</span><strong id="zone"></strong></div><div class="row"><button id="cancel">Discard</button><button id="approve" class="main">Approve & deploy</button></div></div>
-<div class="panel"><h2>Robot telemetry</h2><div id="robots"></div><div class="metric"><span>Injected obstacles</span><strong id="replans">0</strong></div></div></aside></main><footer>Local 2-D simulation; no motors or physical robot commands. Live voice and mission interpretation use Saaras, Sarvam 105B and Bulbul. Navigation uses A* and collision checks locally.</footer>
+<header>
+  <div class="brand-wrap">
+    <div class="logo">A</div>
+    <div><div class="brand">ASTRA CONNECT</div><div class="subtitle">Multilingual Human-Robot Mission Coordinator</div></div>
+  </div>
+  <div class="chips">
+    <span class="chip" id="simModeChip"><span class="dot"></span><span id="simModeText">Standalone 2-D grid</span></span>
+    <span class="chip" id="modeChip"><span class="dot"></span><span id="mode">Connecting…</span></span>
+    <span class="chip" id="missionChip"><span class="dot"></span><span id="missionStatus">Ready</span></span>
+  </div>
+</header>
+
+<main>
+  <section class="col">
+    <div class="panel">
+      <div class="heading">
+        <h2>Interactive Fleet Map</h2>
+        <div class="chips"><span class="chip" id="phaseSummary">Idle</span><span class="chip">Obstacles injected: <strong id="replans">0</strong></span></div>
+      </div>
+      <div class="map-shell">
+        <svg id="fleetSvg" viewBox="-0.6 -0.6 12.2 8.2" role="img" aria-label="Astra Connect interactive fleet map"></svg>
+      </div>
+      <div class="map-bar">
+        <div class="legend">
+          <span><i class="swatch round" style="background:#5ce6d0"></i>R1 Scout</span>
+          <span><i class="swatch round" style="background:#8ab4ff"></i>R2 Support</span>
+          <span><i class="swatch" style="background:#c48f36"></i>Zone (N/S/C)</span>
+          <span><i class="swatch" style="background:#26536b"></i>Base (B1/B2)</span>
+          <span><i class="swatch" style="background:#3e4d60"></i>Static wall</span>
+          <span><i class="swatch" style="background:#f57c3a"></i>Dynamic obstacle</span>
+          <span><i class="swatch round" style="background:transparent;border:2px solid #fff"></i>Origin</span>
+        </div>
+        <div id="hoverInfo">Hover a cell to inspect coordinates</div>
+      </div>
+      <div class="controls-grid">
+        <button class="warn-btn" id="pause">Pause</button>
+        <button id="resume">Resume</button>
+        <button id="replanBtn">Replan A*</button>
+        <button id="obstacle">Inject obstacle</button>
+        <button id="reset">Reset</button>
+        <span class="spacer"></span>
+        <button class="estop" id="estop">EMERGENCY STOP</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="heading">
+        <h2>Live Activity Timeline</h2>
+        <button id="speak" disabled>Speak fleet status</button>
+      </div>
+      <div class="events" id="events"></div>
+    </div>
+  </section>
+
+  <aside class="col">
+    <div class="panel">
+      <div class="heading"><h2>Voice &amp; Mission Command</h2><span class="chip small" id="aiChip">Saaras · 105B · Bulbul</span></div>
+      <div class="row" style="justify-content:space-between;margin-bottom:6px">
+        <span class="chip small" id="detectedLang" aria-live="polite">Detected language: Auto</span>
+        <label class="field" for="offline"><span>Use offline presets (no API calls)</span><input id="offline" type="checkbox" disabled></label>
+      </div>
+      <p class="muted small" id="inputSource">Connecting to the local server…</p>
+      <textarea id="request" placeholder="Speak or type your mission in any supported language..."></textarea>
+      <div class="row">
+        <button id="mic" disabled>Record voice</button>
+        <button class="primary" id="plan" disabled>Compile mission</button>
+      </div>
+      <p id="status" role="status"></p>
+      <div class="preset-label">Mission presets (auto-detected language)</div>
+      <div class="row" id="examples">
+        <button class="ghost" data-kind="survey">Survey all</button>
+        <button class="ghost" data-kind="round_trip">Round trip</button>
+        <button class="ghost" data-kind="return">Return to base</button>
+        <button class="ghost" data-kind="return_origin">Return to origin</button>
+        <button class="ghost" data-kind="pause">Pause mission</button>
+        <button class="ghost" data-kind="hold">Stop all</button>
+        <button class="ghost" data-kind="resume">Resume</button>
+        <button class="ghost" data-kind="replan">Replan</button>
+      </div>
+      <div class="preset-label">Quick scenario prompts</div>
+      <div class="row">
+        <button class="ghost" data-phrase="Send one robot to the north zone and return.">North round trip</button>
+        <button class="ghost" data-phrase="Send the closest robot to the center.">Closest → center</button>
+        <button class="ghost" data-phrase="North zone ku poi thirumbi va.">Code-mixed TA/EN</button>
+        <button class="ghost" data-phrase="Come back">Ambiguous check</button>
+      </div>
+    </div>
+
+    <div class="panel review-card hidden" id="review">
+      <div class="heading"><h2 id="reviewTitle">Review Proposed Mission</h2><span class="pill" id="kindPill"></span></div>
+      <p id="summary" style="margin:6px 0 8px"></p>
+      <p id="assignment" class="muted small" style="margin:0 0 10px"></p>
+      <p id="planSource" class="muted small"></p>
+      <div class="kv"><span>Mission</span><strong id="kind"></strong></div>
+      <div class="kv"><span>Selected robot(s)</span><strong id="selectedRobots"></strong></div>
+      <div class="kv"><span>Zone</span><strong id="zone"></strong></div>
+      <div class="kv"><span>Return to origin</span><strong id="returnToOrigin"></strong></div>
+      <div class="row" style="margin-top:12px">
+        <button id="cancel">Reject / Discard</button>
+        <button id="approve" class="primary">Approve &amp; deploy</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="heading"><h2>Robot Telemetry</h2><span class="small muted" id="telemetrySource">Standalone grid (1 cell = 1 unit)</span></div>
+      <div class="robot-grid" id="robots"></div>
+    </div>
+
+    <div class="panel">
+      <div class="heading"><h2>ROS 2 / Gazebo Bridge</h2><span class="chip" id="rosChip"><span class="dot"></span><span id="rosText">Disconnected</span></span></div>
+      <div class="ros-box" id="rosBox">
+        <div id="rosDetails" class="muted">Running standalone 2-D grid simulation. Launch <code>ros2 launch astra_connect_sim astra_gazebo.launch.py</code> to stream live Gazebo odometry and LiDAR scans.</div>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  <span>Astra Connect · Simulation-only coordinator. No physical hardware commands.</span>
+  <span>Standalone A* grid always stays independent from optional ROS 2 / Gazebo Classic 11 integration.</span>
+</footer>
+
 <script>
-const $=id=>document.getElementById(id), token="__CSRF__";let state=null,pending=null,busy=false,rec=null,micStream=null,recordTimer=null,examples=null;
-function el(tag,t,cl){const n=document.createElement(tag);n.textContent=t;if(cl)n.className=cl;return n;}
+const $=id=>document.getElementById(id), SVG_NS='http://www.w3.org/2000/svg', token="__CSRF__";
+let state=null,pending=null,busy=false,examples=null,detectedLanguage={code:'unknown',label:'Auto',source:'default',probability:null};
+let operationEpoch=0,activeWork=null,recording=null,speech=null,safetyCount=0;
+let refreshSequence=0,lastRenderedSequence=0;
+const MAX_RECORDING_BYTES=8*1024*1024;
+function offlineMode(){return !!state?.demo||$('offline').checked;}
+function microphoneSupported(){return !!navigator.mediaDevices?.getUserMedia&&typeof MediaRecorder!=='undefined'&&typeof MediaRecorder.isTypeSupported==='function';}
+function isCurrent(work){return activeWork===work&&work.epoch===operationEpoch;}
+function stopTracks(stream){stream?.getTracks().forEach(track=>{try{track.stop();}catch(_){}});}
+function invalidateWork(){
+  operationEpoch++;activeWork=null;busy=false;pending=null;
+  recording?.cancel();speech?.finish();
+  show();
+}
+function el(tag,t,cl){const n=document.createElement(tag);if(t!==undefined)n.textContent=t;if(cl)n.className=cl;return n;}
+function svgEl(tag,attrs={},parent=null){const n=document.createElementNS(SVG_NS,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(parent)parent.appendChild(n);return n;}
 function status(t){$('status').textContent=t;}
 async function post(route,data,raw=false,headers={}){const r=await fetch('/api/'+route,{method:'POST',headers:{'X-Connect-Token':token,'Content-Type':raw?(data.type||'audio/webm'):'application/json',...headers},body:raw?data:JSON.stringify(data)});if(!r.ok)throw Error((await r.json()).error);return r;}
-function allowed(){const b=busy||!state;for(const id of ['pause','resume','reset','obstacle'])$(id).disabled=b; $('pause').disabled=b||state?.status!=='Running';$('resume').disabled=b||!['Paused','Blocked'].includes(state?.status);$('obstacle').disabled=b||state?.status!=='Running';$('plan').disabled=b||!!pending;$('mic').disabled=b||state?.demo||!!pending;$('speak').disabled=b||state?.demo;$('approve').disabled=b||!pending||pending.mission==='none';$('cancel').disabled=b;}
-function render(){if(!state)return;$('mode').textContent=state.demo?'Offline demo':'Sarvam live';$('missionStatus').textContent=state.status;$('replans').textContent=state.replans;
-const cells=[];for(let y=0;y<state.height;y++)for(let x=0;x<state.width;x++){let p=[x,y],same=q=>q&&q[0]===x&&q[1]===y;let cl='cell',label='';if(state.walls.some(same))cl+=' wall';if(state.bases.some(same)){cl+=' base';label='B';}for(let [k,q] of Object.entries(state.zones))if(same(q)){cl+=' zone';label=k[0].toUpperCase();}state.robots.forEach((r,i)=>{if(r.path.some(same))cl+=' path'+(i+1);if(same(r.pos)){cl+=' robot'+(i+1);label=r.id;}});let c=el('div',label,cl);c.title='('+x+', '+y+') '+label;cells.push(c);}$('map').replaceChildren(...cells);
-$('robots').replaceChildren(...state.robots.map(r=>{let c=el('div','','robotcard');c.append(el('strong',r.id+' · '+r.role),el('div',r.status,'muted'),el('div','Position '+r.pos.join(', ')+' · Goal '+(r.goal?r.goal.join(', '):'—')),el('div','Phase '+r.phase+' · Origin '+r.origin.join(', ')+' · Steps '+r.steps,'muted'));return c;}));
-$('events').replaceChildren(...[...state.events].reverse().slice(0,12).map(x=>{const c=el('div','','event');c.append(el('time',new Date(x.time*1000).toLocaleTimeString()),el('span',x.message));return c;}));allowed();}
-async function refresh(){const r=await fetch('/api/state');if(!r.ok)throw Error('Local server unavailable');state=await r.json();render();}
-function show(){ $('review').classList.toggle('hidden',!pending);if(pending){$('summary').textContent=pending.summary;$('kind').textContent=pending.mission;$('zone').textContent=pending.zone;$('assignment').textContent=(['survey','round_trip'].includes(pending.mission)?(pending.zone==='all'?'R1 → north; R2 → south.':'Nearest reachable robot assigned; the other stays on standby.'):'Both robots.')+(pending.mission==='round_trip'?' Then each assigned robot returns to its position at approval.':'');}allowed();}
-async function run(f){if(busy)return;busy=true;allowed();try{await f()}catch(e){status(e.message)}finally{busy=false;allowed()}}
-$('plan').onclick=()=>run(async()=>{status('Compiling mission…');pending=await (await post('plan',{text:$('request').value,lang:$('lang').value})).json();show();status('Review mission before execution.');});
-$('approve').onclick=()=>run(async()=>{await post('approve',{id:pending.id});pending=null;show();await refresh();status('Mission approved.');});
-$('cancel').onclick=()=>run(async()=>{await post('cancel',{id:pending.id});pending=null;show();status('Mission discarded.');});
-for(const route of ['pause','resume','reset','obstacle'])$(route).onclick=()=>run(async()=>{await post(route,{});if(route==='reset'){pending=null;show()}await refresh();status('Simulation updated.');});
-document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{if(examples)$('request').value=examples[$('lang').value][b.dataset.kind];});
-$('mic').onclick=async()=>{if(rec&&rec.state==='recording'){rec.stop();return;}try{micStream=await navigator.mediaDevices.getUserMedia({audio:true});const mime=['audio/webm;codecs=opus','audio/ogg;codecs=opus','audio/mp4'].find(x=>MediaRecorder.isTypeSupported(x));rec=new MediaRecorder(micStream,mime?{mimeType:mime}:{});const chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};rec.onstop=()=>{clearTimeout(recordTimer);micStream.getTracks().forEach(t=>t.stop());$('mic').textContent='Record voice';run(async()=>{status('Transcribing…');const blob=new Blob(chunks,{type:rec.mimeType});$('request').value=(await(await post('transcribe',blob,true,{'X-Language':$('lang').value})).json()).text;status('Review the transcript and compile the mission.');});};rec.start();$('mic').textContent='Stop recording';status('Recording for up to 15 seconds.');recordTimer=setTimeout(()=>{if(rec.state==='recording')rec.stop()},15000);}catch(e){if(micStream)micStream.getTracks().forEach(t=>t.stop());status('Microphone unavailable: '+e.message)}};
-$('speak').onclick=()=>run(async()=>{status('Generating fleet status speech…');const r=await post('speak',{lang:$('lang').value});let url=URL.createObjectURL(await r.blob());const audio=new Audio(url);audio.onended=()=>URL.revokeObjectURL(url);await audio.play();status('Playing fleet status.');});
-fetch('/api/examples').then(r=>{if(!r.ok)throw Error('Examples unavailable');return r.json()}).then(data=>{examples=data}).catch(e=>status(e.message));refresh().then(()=>status(state.demo?'Offline presets only: choose a language, then an example button. Voice and free-form interpretation require live Sarvam.':'Live Sarvam: review the interpreted mission before approval.')).catch(e=>status(e.message));setInterval(()=>refresh().catch(()=>{}),650);
+function allowed(){
+  const b=busy||!state||safetyCount>0;
+  // Safety requests never wait behind a paid service or a microphone prompt.
+  $('estop').disabled=false;
+  $('reset').disabled=safetyCount>0;
+  $('pause').disabled=!state||safetyCount>0||state.status!=='Running';
+  $('resume').disabled=b||!['Paused','Blocked'].includes(state?.status);
+  $('replanBtn').disabled=b||!['Running','Paused','Blocked'].includes(state?.status);
+  $('obstacle').disabled=b||state?.status!=='Running';
+  $('plan').disabled=b||!!pending;
+  const recordingNow=recording?.rec?.state==='recording';
+  $('mic').disabled=recordingNow?false:b||offlineMode()||!!pending||!microphoneSupported();
+  $('mic').title=microphoneSupported()?'Record up to 15 seconds; review the transcript before compiling.':'Microphone recording is not supported in this browser; type a command instead.';
+  $('speak').disabled=b||offlineMode();
+  $('approve').disabled=b||!pending||pending.mission==='none';
+  $('cancel').disabled=b;
+  $('offline').disabled=!state||!!state.demo||safetyCount>0;
+  $('request').disabled=b;
+  document.querySelectorAll('[data-kind], [data-phrase]').forEach(button=>button.disabled=b);
+}
+function chipClass(elNode,cls){elNode.className='chip'+(cls?' '+cls:'');}
+function renderMap(){
+  const svg=$('fleetSvg'); svg.replaceChildren();
+  const defs=svgEl('defs',{},svg);
+  const pat=svgEl('pattern',{id:'obsHatch',width:0.25,height:0.25,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},defs);
+  svgEl('rect',{width:0.25,height:0.25,fill:'#c25824'},pat);
+  svgEl('line',{x1:0,y1:0,x2:0,y2:0.25,stroke:'#ffb37f','stroke-width':0.06},pat);
+
+  const staticSet=new Set((state.static_walls||state.walls).map(p=>p[0]+','+p[1]));
+  const dynSet=new Set((state.dynamic_obstacles||[]).map(p=>p[0]+','+p[1]));
+  const baseList=state.bases||[];
+  const zoneEntries=Object.entries(state.zones||{});
+  // Right-handed display (+X right, +Y up) matching Gazebo Classic and RViz2 exactly.
+  const sy=y=>(state.height-1)-y;
+
+  // Grid cells
+  for(let y=0;y<state.height;y++){
+    for(let x=0;x<state.width;x++){
+      const key=x+','+y;
+      let fill='#132436',stroke='#20354b',info=`(${x}, ${y}) free`;
+      if(dynSet.has(key)){fill='url(#obsHatch)';stroke='#ff9c66';info=`(${x}, ${y}) dynamic obstacle (injected)`;}
+      else if(staticSet.has(key)){fill='#38475a';stroke='#4f6278';info=`(${x}, ${y}) static wall`;}
+      const rect=svgEl('rect',{x:x-0.46,y:sy(y)-0.46,width:0.92,height:0.92,rx:0.10,fill,stroke,'stroke-width':0.03},svg);
+      const baseIdx=baseList.findIndex(b=>b[0]===x&&b[1]===y);
+      if(baseIdx>=0)info=`(${x}, ${y}) base B${baseIdx+1}`;
+      for(const [zk,zp] of zoneEntries)if(zp[0]===x&&zp[1]===y)info=`(${x}, ${y}) zone: ${zk}`;
+      rect.addEventListener('mouseenter',()=>{$('hoverInfo').textContent=info;});
+      rect.addEventListener('mouseleave',()=>{$('hoverInfo').textContent='Hover a cell to inspect coordinates';});
+    }
+  }
+  // Axis ticks
+  for(let x=0;x<state.width;x++)svgEl('text',{x,y:-0.52,'font-size':0.22,'text-anchor':'middle',fill:'#6f869e'},svg).textContent=String(x);
+  for(let y=0;y<state.height;y++)svgEl('text',{x:-0.52,y:sy(y)+0.07,'font-size':0.22,'text-anchor':'end',fill:'#6f869e'},svg).textContent=String(y);
+
+  // Bases
+  baseList.forEach(([bx,by],i)=>{
+    svgEl('rect',{x:bx-0.38,y:sy(by)-0.38,width:0.76,height:0.76,rx:0.12,fill:'#1c3e52',stroke:i===0?'#5ce6d055':'#8ab4ff55','stroke-width':0.04},svg);
+    svgEl('text',{x:bx,y:sy(by)+0.33,'font-size':0.2,'font-weight':'700','text-anchor':'middle',fill:'#9ec4df'},svg).textContent='B'+(i+1);
+  });
+  // Zones
+  for(const [name,[zx,zy]] of zoneEntries){
+    svgEl('circle',{cx:zx,cy:sy(zy),r:0.38,fill:'#6c5021',stroke:'#f7ba6e','stroke-width':0.04},svg);
+    svgEl('text',{x:zx,y:sy(zy)+0.08,'font-size':0.25,'font-weight':'800','text-anchor':'middle',fill:'#ffe6a6'},svg).textContent=name[0].toUpperCase();
+    svgEl('text',{x:zx,y:sy(zy)-0.31,'font-size':0.17,'font-weight':'600','text-anchor':'middle',fill:'#f7ba6e'},svg).textContent=name;
+  }
+  // Build authoritative robot list: Gazebo telemetry when connected, else standalone grid.
+  const rosAlive=!!(state.ros&&state.ros.connected);
+  const displayRobots=rosAlive
+    ? ['R1','R2'].map((rid,i)=>{
+        const rr=(state.ros.robots||{})[rid];
+        if(!rr)return null;
+        return {
+          id:rid,
+          role:i===0?'Scout':'Support',
+          pos:[Number(rr.x),Number(rr.y)],
+          yaw:Number(rr.yaw||0),
+          goal:rr.goal||null,
+          origin:rr.origin||null,
+          path:rr.path||[],
+          trail:rr.trail||[],
+          phase:rr.phase||'idle',
+          status:rr.status||'Waiting',
+          lidar_min:rr.lidar_min,
+          front_blocked:!!rr.front_blocked,
+          distance_m:rr.distance_m??null,
+          odom_received:!!rr.odom_received,
+          isGazebo:true,
+        };
+      }).filter(Boolean)
+    : state.robots.map(r=>({...r,isGazebo:false}));
+
+  // Trajectories (actual recorded trails)
+  displayRobots.forEach((r,i)=>{
+    const color=i===0?'#5ce6d0':'#8ab4ff';
+    if(r.trail&&r.trail.length>1){
+      const pts=r.trail.map(p=>p[0]+','+sy(p[1])).join(' ');
+      svgEl('polyline',{points:pts,fill:'none',stroke:color,'stroke-width':0.10,'stroke-linecap':'round','stroke-linejoin':'round',opacity:0.48},svg);
+    }
+    if(r.path&&r.path.length>1){
+      const pts=r.path.map(p=>p[0]+','+sy(p[1])).join(' ');
+      svgEl('polyline',{points:pts,fill:'none',stroke:color,'stroke-width':0.07,'stroke-dasharray':'0.16 0.12','stroke-linecap':'round',opacity:0.95},svg);
+    }
+    if(r.origin&&r.phase==='returning'){
+      svgEl('circle',{cx:r.origin[0],cy:sy(r.origin[1]),r:0.31,fill:'none',stroke:'#ffffffcc','stroke-width':0.04,'stroke-dasharray':'0.10 0.08'},svg);
+    }
+  });
+  // Robots (single authoritative layer — never conflicting markers!)
+  displayRobots.forEach((r,i)=>{
+    const color=i===0?'#5ce6d0':'#8ab4ff',dark=i===0?'#062622':'#0d2045';
+    const g=svgEl('g',{},svg);
+    const rx=r.pos[0],ry=sy(r.pos[1]);
+    if(r.isGazebo&&r.odom_received){
+      const hx=rx+0.46*Math.cos(r.yaw),hy=ry-0.46*Math.sin(r.yaw);
+      svgEl('line',{x1:rx,y1:ry,x2:hx,y2:hy,stroke:'#ffffff','stroke-width':0.07,'stroke-linecap':'round'},g);
+    }
+    const isStopped=r.status==='Emergency stop';
+    svgEl('circle',{cx:rx,cy:ry,r:0.33,fill:color,stroke:isStopped?'#ff5e6c':r.front_blocked?'#f7ba6e':'#0b1420','stroke-width':isStopped?0.09:0.045},g);
+    svgEl('text',{x:rx,y:ry+0.09,'font-size':0.24,'font-weight':'900','text-anchor':'middle',fill:dark},g).textContent=r.id;
+  });
+  return displayRobots;
+}
+function updateDetectedLang(info){
+  if(info&&typeof info==='object')detectedLanguage=info;
+  const code=detectedLanguage?.code||'unknown';
+  const label=detectedLanguage?.label||'Auto';
+  const prob=(typeof detectedLanguage?.probability==='number')?` · ${Math.round(detectedLanguage.probability*100)}%`:'';
+  $('detectedLang').textContent=code==='unknown'?'Detected language: Auto':`Detected language: ${label} (${code})${prob}`;
+}
+function render(){
+  if(!state)return;
+  if(state.demo)$('offline').checked=true;
+  if(state.detected_language)updateDetectedLang(state.detected_language);
+  const offline=offlineMode();
+  $('mode').textContent=state.demo?'Offline demo':offline?'Offline presets (live server)':'Sarvam live';
+  chipClass($('modeChip'),offline?'warn':'live');
+  $('inputSource').textContent=offline?'Exact preset sentences only — not AI. Language is auto-detected from matching presets. No speech API calls in this mode.':'Automatic language detection via Saaras v4 & Sarvam 105B. Review and approve every proposed mission.';
+  $('aiChip').textContent=offline?'Local presets · no API calls':'Saaras · 105B · Bulbul';
+  const rosAlive=!!(state.ros&&state.ros.connected);
+  $('simModeText').textContent=rosAlive?`LIVE GAZEBO · ${state.ros.simulator}`:'Standalone 2-D grid';
+  chipClass($('simModeChip'),rosAlive?'ros':'ok');
+  $('telemetrySource').textContent=rosAlive?'Authoritative Gazebo odom (meters)':'Standalone grid (1 cell = 1 unit)';
+  $('missionStatus').textContent=state.status;
+  chipClass($('missionChip'),state.status==='Running'?'live':state.status==='Blocked'||state.status==='Held'?'danger':state.status==='Completed'?'ok':'warn');
+  $('replans').textContent=state.replans;
+  const displayRobots=renderMap();
+  $('phaseSummary').textContent=displayRobots.map(r=>`${r.id}: ${r.phase}`).join(' · ')||'Idle';
+
+  $('robots').replaceChildren(...displayRobots.map((r,i)=>{
+    const c=el('div','','robotcard r'+(i+1));
+    const head=el('div','','robothead');
+    head.append(el('strong',r.id+' · '+r.role),el('span',r.status==='Emergency stop'?'E-STOP':r.phase,'pill '+(r.status==='Emergency stop'?'estop-pill':r.phase)));
+    const meta=el('div','','robotmeta');
+    const posStr=r.isGazebo?`(${r.pos[0].toFixed(2)}, ${r.pos[1].toFixed(2)})m yaw=${r.yaw.toFixed(2)}`:`(${r.pos.join(', ')})  Steps: ${r.steps}`;
+    meta.append(
+      el('div','Status: '+r.status),
+      el('div',(r.isGazebo?'Pose: ':'Pos: ')+posStr),
+      el('div','Goal: '+(r.goal?'('+r.goal.join(', ')+')':'—')),
+      el('div','Origin: '+(r.origin?'('+r.origin.join(', ')+')':'—')),
+    );
+    if(r.isGazebo){
+      const lidarTxt=(r.lidar_min!==null&&r.lidar_min!==undefined)?`${r.lidar_min}m${r.front_blocked?' (BLOCKED)':''}`:'n/a';
+      meta.append(el('div','LiDAR min: '+lidarTxt+' · dist='+((r.distance_m??0).toFixed(2))+'m'));
+    }
+    c.append(head,meta);return c;
+  }));
+
+  // ROS/Gazebo truthful panel
+  $('rosText').textContent=rosAlive?'Connected · '+state.ros.simulator:'Disconnected';
+  chipClass($('rosChip'),rosAlive?'ros':'');
+  $('rosBox').classList.toggle('connected',rosAlive);
+  if(rosAlive){
+    const lines=Object.entries(state.ros.robots||{}).map(([rid,rr])=>{
+      const lidar=rr.lidar_min!==null&&rr.lidar_min!==undefined?`${rr.lidar_min}m`:'n/a';
+      return `${rid} (${rr.odom_received?'odom OK':'waiting'}): (${rr.x}, ${rr.y})m yaw=${rr.yaw}rad · LiDAR=${lidar}`;
+    });
+    const wrap=el('div','');
+    wrap.append(el('div','Authoritative ROS 2 / Gazebo telemetry active (age '+(state.ros.age_s??0)+'s).','small'));
+    lines.forEach(l=>wrap.append(el('div',l,'robotmeta')));
+    $('rosDetails').replaceChildren(wrap);
+  }else{
+    $('rosDetails').innerHTML='Running standalone 2-D grid simulation (no ROS 2 bridge connected). Optional: <code>./start_astra.sh</code>';
+  }
+
+  // Activity timeline
+  $('events').replaceChildren(...[...state.events].reverse().slice(0,18).map(x=>{
+    let cls='event';const m=x.message.toLowerCase();
+    if(m.includes('emergency stop'))cls+=' ev-estop';
+    else if(m.includes('obstacle')||m.includes('blocked'))cls+=' ev-obs';
+    else if(m.includes('completed'))cls+=' ev-done';
+    else if(m.includes('returning'))cls+=' ev-ret';
+    const c=el('div','',cls);
+    c.append(el('time',new Date(x.time*1000).toLocaleTimeString()),el('span',x.message));
+    return c;
+  }));
+  allowed();
+}
+async function refresh(){
+  const epoch=operationEpoch,sequence=++refreshSequence;
+  const r=await fetch('/api/state');if(!r.ok)throw Error('Local server unavailable');
+  const next=await r.json();
+  if(epoch!==operationEpoch||sequence<lastRenderedSequence)return;
+  lastRenderedSequence=sequence;state=next;render();
+}
+function show(){
+  const rev=$('review');
+  rev.classList.toggle('hidden',!pending);
+  if(pending){
+    const refused=pending.mission==='none';
+    rev.classList.toggle('refused',refused);
+    $('reviewTitle').textContent=refused?'Clarification Needed':'Review Proposed Mission';
+    $('summary').textContent=pending.summary;
+    $('kind').textContent=pending.mission;
+    $('kindPill').textContent=pending.mission;
+    $('kindPill').className='pill '+(refused?'outbound':pending.mission==='hold'?'estop-pill':pending.mission==='round_trip'?'returning':'done');
+    $('zone').textContent=pending.zone;
+    const selList=Array.isArray(pending.selected_robots)?pending.selected_robots:[];
+    const selPolicy=pending.robot_selection?` (${pending.robot_selection})`:'';
+    $('selectedRobots').textContent=selList.length===1?`${selList[0]} only${selPolicy}`:selList.length===2?`R1 and R2${selPolicy}`:(pending.robot_selection==='active'?'Active mission robot(s)':'None');
+    $('returnToOrigin').textContent=pending.return_to_origin?'Yes':'No';
+    $('assignment').textContent=pending.assignment||'';
+    const langNote=pending.detected_language&&pending.detected_language!=='unknown'?` · Detected: ${pending.language_label||pending.detected_language} (${pending.detected_language})`:'';
+    $('planSource').textContent=(pending.source==='offline_presets'?'Source: offline presets (not AI)':pending.source==='sarvam'?'Source: Sarvam 105B':'Source: unspecified')+langNote;
+  }
+  allowed();
+}
+async function run(f){
+  if(busy||safetyCount>0)return;
+  const work={epoch:operationEpoch};activeWork=work;busy=true;allowed();
+  try{await f(work)}catch(e){if(isCurrent(work))status(e.message)}
+  finally{if(isCurrent(work)){activeWork=null;busy=false;allowed();}}
+}
+$('plan').onclick=()=>run(async work=>{
+  if(pending)return;
+  status('Compiling mission (auto-detecting language)…');
+  const result=await (await post('plan',{text:$('request').value,source:offlineMode()?'offline_presets':'sarvam'})).json();
+  if(!isCurrent(work))return;
+  pending=result;
+  if(result.detected_language)updateDetectedLang({code:result.detected_language,label:result.language_label||result.detected_language,source:result.source,probability:null});
+  show();status(pending.mission==='none'?'Clarification requested — mission will not execute.':'Review mission preview before approving.');
+});
+$('approve').onclick=()=>run(async work=>{
+  if(!pending||pending.mission==='none')return;
+  await post('approve',{id:pending.id});if(!isCurrent(work))return;
+  pending=null;show();await refresh();if(isCurrent(work))status('Mission approved and deployed.');
+});
+$('cancel').onclick=()=>run(async work=>{
+  if(!pending)return;
+  await post('cancel',{id:pending.id});if(!isCurrent(work))return;
+  pending=null;show();status('Mission rejected and discarded.');
+});
+async function safetyAction(route){
+  safetyCount++;invalidateWork();const epoch=operationEpoch;allowed();
+  status(route==='estop'?'Sending EMERGENCY STOP…':route==='pause'?'Pausing mission…':'Resetting simulation…');
+  try{
+    await post(route,{});if(epoch!==operationEpoch)return;
+    await refresh();if(epoch!==operationEpoch)return;
+    status(route==='estop'?'EMERGENCY STOP sent. Check fleet telemetry for confirmation.':route==='pause'?'Pause sent. Goals are preserved; Resume continues the mission.':'Simulation reset.');
+  }catch(e){if(epoch===operationEpoch)status('Safety request failed: '+e.message)}
+  finally{safetyCount--;allowed();}
+}
+for(const route of ['pause','reset','estop'])$(route).onclick=()=>safetyAction(route);
+for(const [id,route] of [['resume','resume'],['replanBtn','replan'],['obstacle','obstacle']]){
+  $(id).onclick=()=>run(async work=>{
+    await post(route,{});if(!isCurrent(work))return;
+    await refresh();if(isCurrent(work))status(route==='resume'?'Resume sent. Check live mission status.':'Simulation updated.');
+  });
+}
+$('offline').onchange=()=>{
+  invalidateWork();if(state?.demo)$('offline').checked=true;render();
+  status(offlineMode()?'Offline presets selected. No speech API calls.':'Live Sarvam selected. Compilation and voice use paid APIs.');
+};
+document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{
+  if(!examples)return;
+  const code=(detectedLanguage?.code&&examples[detectedLanguage.code])?detectedLanguage.code:'en-IN';
+  if(examples[code]?.[b.dataset.kind])$('request').value=examples[code][b.dataset.kind];
+});
+document.querySelectorAll('[data-phrase]').forEach(b=>b.onclick=()=>{$('request').value=b.dataset.phrase;});
+$('mic').onclick=()=>{
+  if(recording?.rec?.state==='recording'){recording.rec.stop();return;}
+  if(offlineMode()||!microphoneSupported()||pending)return;
+  return run(async work=>{
+    const chunks=[];
+    let stream=null,timer=null,finished=false,total=0,settle;
+    const done=new Promise(resolve=>{settle=resolve;});
+    const session={rec:null,cancel:()=>finish(null)};
+    function finish(result){
+      if(finished)return;finished=true;clearTimeout(timer);
+      if(session.rec){
+        session.rec.onstop=null;session.rec.ondataavailable=null;session.rec.onerror=null;
+        if(session.rec.state!=='inactive'){try{session.rec.stop();}catch(_){}}
+      }
+      stopTracks(stream);
+      if(recording===session){recording=null;$('mic').textContent='Record voice';}
+      settle(result);allowed();
+    }
+    recording=session;status('Waiting for microphone permission…');
+    try{
+      stream=await navigator.mediaDevices.getUserMedia({audio:true});
+      if(!isCurrent(work)||finished){stopTracks(stream);return;}
+      const mime=['audio/webm;codecs=opus','audio/ogg;codecs=opus','audio/mp4'].find(x=>MediaRecorder.isTypeSupported(x));
+      const rec=session.rec=new MediaRecorder(stream,mime?{mimeType:mime}:{});
+      rec.ondataavailable=e=>{
+        if(!e.data.size)return;total+=e.data.size;
+        if(total>MAX_RECORDING_BYTES){finish({error:'Recording exceeds the 8 MB limit.'});return;}
+        chunks.push(e.data);
+      };
+      rec.onerror=()=>finish({error:'Microphone recording failed. Please try again.'});
+      rec.onstop=()=>finish({blob:new Blob(chunks,{type:rec.mimeType})});
+      rec.start();$('mic').textContent='Stop recording';allowed();status('Recording for up to 15 seconds…');
+      timer=setTimeout(()=>{if(rec.state==='recording')rec.stop()},15000);
+      const result=await done;if(!isCurrent(work)||!result)return;
+      if(result.error)throw Error(result.error);
+      if(!result.blob.size)throw Error('No audio recorded. Please try again.');
+      status('Transcribing with Saaras v4 (auto-detecting language)…');
+      const transcript=await(await post('transcribe',result.blob,true,{'X-Language':'unknown'})).json();
+      if(!isCurrent(work))return;
+      if(transcript.detected_language)updateDetectedLang({code:transcript.detected_language,label:transcript.language_label||transcript.detected_language,source:'saaras',probability:transcript.language_probability??null});
+      $('request').value=transcript.text;
+      const dlabel=transcript.detected_language&&transcript.detected_language!=='unknown'?` (${transcript.language_label||transcript.detected_language})`:'';
+      status(`Transcript ready${dlabel} — review and compile the mission.`);
+    }finally{session.cancel();}
+  });
+};
+$('speak').onclick=()=>{
+  if(offlineMode())return;
+  return run(async work=>{
+    status('Generating fleet status speech (Bulbul v3)…');
+    const body=detectedLanguage?.code&&detectedLanguage.code!=='unknown'?{lang:detectedLanguage.code}:{};
+    const response=await post('speak',body);
+    const spokenLang=response.headers?.get?.('X-Spoken-Language')||'';
+    const fellBack=response.headers?.get?.('X-Language-Fallback')==='true';
+    const blob=await response.blob();if(!isCurrent(work))return;
+    const url=URL.createObjectURL(blob);let audio=null,settle,finished=false;
+    const done=new Promise(resolve=>{settle=resolve;});
+    const playback={finish:()=>{
+      if(finished)return;finished=true;
+      if(audio){
+        audio.onended=null;audio.onerror=null;
+        for(const cleanup of [()=>audio.pause(),()=>audio.removeAttribute('src'),()=>audio.load()]){try{cleanup();}catch(_){}}
+      }
+      URL.revokeObjectURL(url);if(speech===playback)speech=null;settle();
+    }};
+    speech=playback;
+    try{
+      audio=new Audio(url);
+      audio.onended=()=>{if(isCurrent(work))status('Fleet status playback completed.');playback.finish();};
+      audio.onerror=()=>{if(isCurrent(work))status('Speech playback failed.');playback.finish();};
+      await audio.play();if(!isCurrent(work)||finished)return;
+      status(fellBack?`Playing fleet status in English (${spokenLang}) — detected language is unsupported by Bulbul v3.`:spokenLang?`Playing fleet status (${spokenLang}).`:'Playing fleet status.');await done;
+    }finally{playback.finish();}
+  });
+};
+window.addEventListener('pagehide',invalidateWork);
+fetch('/api/examples').then(r=>{if(!r.ok)throw Error('Examples unavailable');return r.json()}).then(data=>{examples=data}).catch(e=>status(e.message));
+refresh().then(()=>status(state.demo?'Offline presets mode: click a preset or quick scenario prompt (language auto-detected). Voice requires live Sarvam.':'Live Sarvam mode: speak or type your mission in any supported language — language is detected automatically.')).catch(e=>status(e.message));
+setInterval(()=>refresh().catch(()=>{}),650);
 </script></body></html>

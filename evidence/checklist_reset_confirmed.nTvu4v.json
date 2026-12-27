@@ -1,0 +1,70 @@
+{
+  "passed": true,
+  "stationary": {
+    "seconds": 3,
+    "zero_cmd_vel": true,
+    "robots": {
+      "R1": {
+        "drift_m": 0.001000000000000334,
+        "yaw_change_rad": 0.0009999999999998899
+      },
+      "R2": {
+        "drift_m": 0.0009999999999998899,
+        "yaw_change_rad": 0.0010000000000000009
+      }
+    }
+  },
+  "consistency": {
+    "marker_namespaces": [
+      "bases",
+      "labels",
+      "robot_labels",
+      "walls",
+      "zones"
+    ],
+    "marker_keys_unique": true,
+    "robots": {
+      "r1": {
+        "gazebo_world_pose": [
+          2.61886,
+          1.19406,
+          0.0,
+          -0.0,
+          5.1e-05,
+          -2.87033
+        ],
+        "dashboard_pose": [
+          2.619,
+          1.194
+        ],
+        "world_odom_error_m": 6.124330710638699e-05,
+        "world_dashboard_error_m": 0.0001523154621172847,
+        "world_marker_error_m": 0.00015191730435911265
+      },
+      "r2": {
+        "gazebo_world_pose": [
+          2.83704,
+          7.03843,
+          0.0,
+          1e-06,
+          3e-06,
+          -0.105076
+        ],
+        "dashboard_pose": [
+          2.837,
+          7.038
+        ],
+        "world_odom_error_m": 0.0001336363846836144,
+        "world_dashboard_error_m": 0.00043185645763347646,
+        "world_marker_error_m": 0.00021707457140624395
+      }
+    }
+  },
+  "deleted_obstacle_query": {
+    "exit": 0,
+    "stdout": "Unable to get info on model[dyn_obs_3_3] in the world[default]\n",
+    "stderr": ""
+  },
+  "stationary_and_consistency_source": "checklist_reset.TlUHUp/report.json",
+  "verification_correction": "Gazebo prints missing-model diagnostics on stdout with exit 0; an empty stdout assertion was incorrect. Stationary and marker checks already passed in the source report. Fresh query confirms the named obstacle is absent."
+}

@@ -1,82 +1,266 @@
 import argparse,hmac,json,os,secrets,threading,time
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
-from mission import Fleet
-from commands import LANGS,EXAMPLES,demo_plan
-from sarvam_client import Sarvam, text_value
+from mission import Fleet, ZONES, WALLS, resolve_robot_ids
+from commands import LANGS,TTS_LANGS,EXAMPLES,demo_plan,demo_plan_auto,lang_label
+from sarvam_client import Sarvam, STT_LANGUAGES, text_value
 ROOT=Path(__file__).resolve().parent
+STATUS_TEXT={
+    "en-IN":{"Ready":"Fleet ready","Running":"Mission in progress","Paused":"Mission paused","Held":"Robots holding position","Completed":"All assigned waypoints reached","Blocked":"Mission blocked; robots stopped"},
+    "ta-IN":{"Ready":"ரோபோக்கள் தயார்","Running":"பணி நடைபெறுகிறது","Paused":"பணி இடைநிறுத்தப்பட்டது","Held":"ரோபோக்கள் நிறுத்தப்பட்டுள்ளன","Completed":"ஒதுக்கப்பட்ட அனைத்து இடங்களும் அடையப்பட்டன","Blocked":"பாதை தடைப்பட்டுள்ளது. ரோபோக்கள் நிறுத்தப்பட்டன"},
+    "hi-IN":{"Ready":"रोबोट तैयार हैं","Running":"मिशन जारी है","Paused":"मिशन रुका हुआ है","Held":"रोबोट रुके हुए हैं","Completed":"सभी निर्धारित स्थानों तक पहुँच गए","Blocked":"रास्ता बंद है। रोबोट रुक गए"},
+    "kn-IN":{"Ready":"ರೋಬೋಟ್‌ಗಳು ಸಿದ್ಧವಾಗಿವೆ","Running":"ಕಾರ್ಯಾಚರಣೆ ನಡೆಯುತ್ತಿದೆ","Paused":"ಕಾರ್ಯಾಚರಣೆ ವಿರಾಮದಲ್ಲಿದೆ","Held":"ರೋಬೋಟ್‌ಗಳು ನಿಂತಿವೆ","Completed":"ನಿಗದಿತ ಸ್ಥಳಗಳನ್ನು ತಲುಪಲಾಗಿದೆ","Blocked":"ದಾರಿ ಮುಚ್ಚಿದೆ. ರೋಬೋಟ್‌ಗಳು ನಿಂತಿವೆ"},
+    "te-IN":{"Ready":"రోబోలు సిద్ధంగా ఉన్నాయి","Running":"మిషన్ కొనసాగుతోంది","Paused":"మిషన్ నిలిపివేయబడింది","Held":"రోబోలు నిలిచాయి","Completed":"నిర్దేశిత ప్రదేశాలకు చేరుకున్నాయి","Blocked":"దారి మూసుకుంది. రోబోలు నిలిచాయి"},
+    "ml-IN":{"Ready":"റോബോട്ടുകൾ തയ്യാറാണ്","Running":"ദൗത്യം പുരോഗമിക്കുന്നു","Paused":"ദൗത്യം താൽക്കാലികമായി നിർത്തി","Held":"റോബോട്ടുകൾ നിർത്തിയിരിക്കുന്നു","Completed":"നിശ്ചയിച്ച സ്ഥലങ്ങളിൽ എത്തി","Blocked":"പാത തടസ്സപ്പെട്ടു. റോബോട്ടുകൾ നിർത്തി"},
+    "bn-IN":{"Ready":"রোবট প্রস্তুত","Running":"মিশন চলছে","Paused":"মিশন বিরতিতে আছে","Held":"রোবট থেমে আছে","Completed":"সব নির্ধারিত স্থানে পৌঁছেছে","Blocked":"পথ অবরুদ্ধ; রোবট থেমেছে"},
+    "mr-IN":{"Ready":"रोबोट तयार आहेत","Running":"मोहीम सुरू आहे","Paused":"मोहीम थांबवली आहे","Held":"रोबोट जागीच थांबले आहेत","Completed":"सर्व ठरलेल्या ठिकाणी पोहोचले","Blocked":"मार्ग बंद आहे; रोबोट थांबले"},
+    "gu-IN":{"Ready":"રોબોટ તૈયાર છે","Running":"મિશન ચાલુ છે","Paused":"મિશન વિરામ પર છે","Held":"રોબોટ સ્થિર છે","Completed":"બધા નિર્ધારિત સ્થાનોએ પહોંચ્યા","Blocked":"માર્ગ અવરોધિત છે; રોબોટ રોકાયા"},
+    "pa-IN":{"Ready":"ਰੋਬੋਟ ਤਿਆਰ ਹਨ","Running":"ਮਿਸ਼ਨ ਜਾਰੀ ਹੈ","Paused":"ਮਿਸ਼ਨ ਰੁਕਿਆ ਹੋਇਆ ਹੈ","Held":"ਰੋਬੋਟ ਰੁਕੇ ਹੋਏ ਹਨ","Completed":"ਸਾਰੇ ਨਿਰਧਾਰਤ ਸਥਾਨਾਂ 'ਤੇ ਪਹੁੰਚ ਗਏ","Blocked":"ਰਸਤਾ ਬੰਦ ਹੈ; ਰੋਬੋਟ ਰੁਕੇ ਹਨ"},
+    "od-IN":{"Ready":"ରୋବୋଟ୍ ପ୍ରସ୍ତୁତ ଅଛି","Running":"ମିସନ୍ ଚାଲିଛି","Paused":"ମିସନ୍ ବିରାମରେ ଅଛି","Held":"ରୋବୋଟ୍ ଅଟକି ରହିଛି","Completed":"ସମସ୍ତ ନିର୍ଦ୍ଧାରିତ ସ୍ଥାନରେ ପହଞ୍ଚିଛି","Blocked":"ରାସ୍ତା ଅବରୋଧ ହୋଇଛି; ରୋବୋଟ୍ ଅଟକିଛି"},
+}
 def create_server(port,demo,key):
     fleet=Fleet(); api=Sarvam(key); csrf=secrets.token_urlsafe(32); pending={}; lock=threading.RLock()
     halted=threading.Event()
+    ros_state={"connected":False,"mode":"standalone","simulator":"none","status":"Ready","replans":0,"last_event":"","last_logged_event":"","last_seen":0.0,"robots":{},"obstacles":[],"active_robots":[]}
+    ros_cmd_queue=[]; ros_cmd_seq=0; plan_generation=0
+    detected_lang={"code":"unknown","label":"Auto","source":"default","probability":None}
+    def ros_alive():
+        with lock:
+            return ros_state["connected"] and (time.monotonic()-ros_state["last_seen"]<3.0)
+    def enqueue_ros(cmd):
+        nonlocal ros_cmd_seq
+        with lock:
+            ros_cmd_seq+=1
+            ros_cmd_queue.append({"id":ros_cmd_seq,**cmd})
+            if len(ros_cmd_queue)>64: del ros_cmd_queue[:-64]
+    def ros_status():
+        with lock:
+            alive=ros_state["connected"] and (time.monotonic()-ros_state["last_seen"]<3.0)
+            return {
+                "connected":alive,
+                "mode":"ros2_gazebo" if alive else "standalone",
+                "simulator":ros_state["simulator"] if alive else "none",
+                "status":ros_state["status"] if alive else None,
+                "replans":ros_state["replans"] if alive else 0,
+                "last_event":ros_state["last_event"] if alive else "",
+                "robots":dict(ros_state["robots"]) if alive else {},
+                "obstacles":list(ros_state["obstacles"]) if alive else [],
+                "active_robots":list(ros_state["active_robots"]) if alive else [],
+                "age_s":round(time.monotonic()-ros_state["last_seen"],2) if ros_state["last_seen"]>0 else None,
+            }
+    def effective_status():
+        rs=ros_status()
+        if rs["connected"] and rs["status"] in {"Ready","Running","Paused","Held","Completed","Blocked"}:
+            return rs["status"]
+        return fleet.snapshot()["status"]
+    def state_payload():
+        snap=fleet.snapshot()
+        rs=ros_status()
+        if rs["connected"]:
+            # In Gazebo mode, Gazebo telemetry is the authoritative source of truth.
+            if rs["status"] in {"Ready","Running","Paused","Held","Completed","Blocked"}:
+                snap["status"]=rs["status"]
+            snap["replans"]=rs["replans"]
+            snap["dynamic_obstacles"]=rs["obstacles"]
+            snap["authoritative_source"]="ros2_gazebo"
+        else:
+            snap["authoritative_source"]="standalone"
+        with lock:
+            dlang=dict(detected_lang)
+        return {**snap,"demo":demo,"ros":rs,"detected_language":dlang}
     def clock():
-        while not halted.wait(.48): fleet.tick()
+        while not halted.wait(.48):
+            if not ros_alive():
+                fleet.tick()
     clock_thread=threading.Thread(target=clock,daemon=True)
     class Handler(BaseHTTPRequestHandler):
         def log_message(self,*args): pass
         def safe(self): return self.headers.get("Host") in {f"127.0.0.1:{server.server_port}",f"localhost:{server.server_port}"}
-        def reply(self,code,data,kind="application/json"):
+        def reply(self,code,data,kind="application/json",extra_headers=None):
             if kind=="application/json": data=json.dumps(data,ensure_ascii=False).encode()
             self.send_response(code); self.send_header("Content-Type",kind);self.send_header("Content-Length",str(len(data)));self.send_header("Cache-Control","no-store")
             self.send_header("X-Content-Type-Options","nosniff");self.send_header("Content-Security-Policy","default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; frame-ancestors 'none'")
+            if extra_headers:
+                for hk,hv in extra_headers.items():
+                    self.send_header(hk,hv)
             self.end_headers(); self.wfile.write(data)
         def do_GET(self):
             if not self.safe():return self.reply(403,{"error":"Invalid host."})
             if self.path=="/":return self.reply(200,(ROOT/"index.html").read_text().replace("__CSRF__",csrf).encode(),"text/html; charset=utf-8")
-            if self.path=="/api/state":return self.reply(200,{**fleet.snapshot(),"demo":demo})
+            if self.path=="/favicon.ico":
+                self.send_response(204); self.send_header("Cache-Control","no-store"); self.end_headers(); return
+            if self.path=="/api/state":return self.reply(200,state_payload())
             if self.path=="/api/examples":return self.reply(200,EXAMPLES)
+            if self.path=="/api/ros/commands":
+                if not hmac.compare_digest(self.headers.get("X-Connect-Token",""),csrf):
+                    return self.reply(403,{"error":"Invalid request."})
+                with lock:
+                    cmds=list(ros_cmd_queue); ros_cmd_queue.clear()
+                return self.reply(200,{"commands":cmds})
             self.reply(404,{"error":"Not found."})
         def do_POST(self):
-            if not self.safe() or not hmac.compare_digest(self.headers.get("X-Connect-Token",""),csrf):return self.reply(403,{"error":"Invalid request."})
+            nonlocal plan_generation
+            if not self.safe():return self.reply(403,{"error":"Invalid request."})
+            if not hmac.compare_digest(self.headers.get("X-Connect-Token",""),csrf):return self.reply(403,{"error":"Invalid request."})
             try:
                 n=int(self.headers.get("Content-Length",0))
                 if not 0<n<=8*1024*1024:raise ValueError("Request too large or empty.")
                 raw=self.rfile.read(n)
                 if self.path=="/api/transcribe":
                     if demo:raise ValueError("Voice input needs live Sarvam mode.")
-                    lang=self.headers.get("X-Language","en-IN")
-                    if not isinstance(lang,str) or lang not in LANGS:raise ValueError("Unsupported language.")
-                    return self.reply(200,{"text":api.transcribe(raw,self.headers.get("Content-Type",""),lang)})
+                    lang_hdr=self.headers.get("X-Language","unknown")
+                    if not isinstance(lang_hdr,str):raise ValueError("Unsupported language.")
+                    lang_norm="unknown" if lang_hdr in ("","auto","unknown") else lang_hdr
+                    if lang_norm not in STT_LANGUAGES:raise ValueError("Unsupported language.")
+                    res=api.transcribe_auto(raw,self.headers.get("Content-Type",""),lang_norm)
+                    det=res["detected_language"]
+                    with lock:
+                        detected_lang.update(code=det,label=lang_label(det),source="saaras",probability=res["language_probability"])
+                    return self.reply(200,{"text":res["text"],"detected_language":det,"language_label":lang_label(det),"language_probability":res["language_probability"]})
                 data=json.loads(raw)
                 if not isinstance(data,dict):raise ValueError("Invalid request.")
                 if self.path=="/api/plan":
-                    request=text_value(data.get("text"),4000);lang=data.get("lang")
-                    if not isinstance(lang,str) or lang not in LANGS:raise ValueError("Unsupported language.")
-                    # A failed recompile must not leave an old approval token usable.
-                    with lock:pending.clear()
-                    plan=demo_plan(request,lang) if demo else api.plan(request,lang)
+                    request=text_value(data.get("text"),4000)
+                    raw_lang=data.get("lang","auto")
+                    if raw_lang is None or raw_lang in ("","auto","unknown"):
+                        lang="auto"
+                    elif isinstance(raw_lang,str) and raw_lang in STT_LANGUAGES:
+                        lang=raw_lang
+                    else:
+                        raise ValueError("Unsupported language.")
+                    # Superseded/in-flight plans must not survive a safety action.
                     with lock:
                         pending.clear()
+                        plan_generation+=1
+                        generation=plan_generation
+                    source=data.get("source","offline_presets" if demo else "sarvam")
+                    if source not in {"offline_presets","sarvam"}:raise ValueError("Unsupported planning source.")
+                    offline=demo or source=="offline_presets"
+                    if offline:
+                        plan,det=demo_plan_auto(request,lang)
+                    else:
+                        plan,det=api.plan_auto(request,lang)
+                    rs=ros_status()
+                    if rs["connected"]:
+                        rpos={rid:(rr["x"],rr["y"]) for rid,rr in rs["robots"].items() if rid in {"R1","R2"}}
+                        if set(rpos)=={"R1","R2"}:
+                            blks=set(WALLS)|{tuple(o) for o in rs["obstacles"]}
+                            act=rs["active_robots"] or [rid for rid,rr in rs["robots"].items() if rr.get("goal") is not None and rr.get("phase")!="done"]
+                            selected=resolve_robot_ids(plan,rpos,blks,act)
+                            plan=dict(plan,selected_robots=selected)
+                            assignment=fleet.preview_assignments(plan,positions=rpos,blocks=blks,active_ids=act)
+                        else:
+                            selected=resolve_robot_ids(plan,{r["id"]:r["pos"] for r in fleet.robots},fleet.blocks,sorted(fleet.active_robots))
+                            plan=dict(plan,selected_robots=selected)
+                            assignment=fleet.preview_assignments(plan)
+                        if plan["mission"]=="return_origin":
+                            assignment="Selected robot(s) return directly to previously captured Gazebo mission origin(s) (not fixed bases). Rejected by the navigator if no mission origin exists after reset."
+                        elif plan["mission"] in {"resume","replan"}:
+                            assignment="Continue the paused or blocked Gazebo mission from current poses." if plan["mission"]=="resume" else "Recompute active Gazebo routes without dropping goals or releasing pause."
+                            assignment+=" No motion is allowed after E-STOP without a new destination mission or reset."
+                    else:
+                        selected=resolve_robot_ids(plan,{r["id"]:r["pos"] for r in fleet.robots},fleet.blocks,sorted(fleet.active_robots))
+                        plan=dict(plan,selected_robots=selected)
+                        assignment=fleet.preview_assignments(plan)
+                    with lock:
+                        if generation!=plan_generation:raise ValueError("Mission compilation cancelled by a newer request or safety action.")
+                        pending.clear()
                         token=secrets.token_urlsafe(24);pending[token]=(time.monotonic(),plan)
-                    return self.reply(200,{"id":token,**plan})
+                        detected_lang.update(code=det,label=lang_label(det),source="offline_preset" if offline else "sarvam-105b",probability=None)
+                    return self.reply(200,{"id":token,"assignment":assignment,"source":"offline_presets" if offline else "sarvam","detected_language":det,"language_label":lang_label(det),**plan})
                 if self.path=="/api/approve":
-                    with lock:entry=pending.pop(text_value(data.get("id"),100),None)
-                    if not entry or time.monotonic()-entry[0]>600:raise ValueError("Mission plan expired or already handled.")
-                    fleet.start(entry[1]);return self.reply(200,fleet.snapshot())
+                    with lock:
+                        entry=pending.pop(text_value(data.get("id"),100),None)
+                        if not entry or time.monotonic()-entry[0]>600:raise ValueError("Mission plan expired or already handled.")
+                        plan=entry[1]
+                        if plan["mission"]=="none":raise ValueError("No executable mission proposed.")
+                        if ros_alive():
+                            enqueue_ros({"type":"mission","mission":plan})
+                            fleet.log(f"[ROS 2 / Gazebo] Dispatched approved mission: {plan['mission']} ({plan['zone']}).")
+                        else:
+                            fleet.start(plan)
+                    return self.reply(200,state_payload())
                 if self.path=="/api/cancel":
                     with lock:pending.pop(text_value(data.get("id"),100),None)
-                elif self.path=="/api/pause":fleet.pause()
-                elif self.path=="/api/resume":fleet.resume()
+                elif self.path=="/api/pause":
+                    with lock:
+                        plan_generation+=1
+                        pending.clear()
+                        if ros_alive():
+                            enqueue_ros({"type":"pause","value":True})
+                            fleet.log("[ROS 2 / Gazebo] Dispatched pause command.")
+                        else:fleet.pause()
+                elif self.path=="/api/resume":
+                    if ros_alive():
+                        enqueue_ros({"type":"pause","value":False})
+                        fleet.log("[ROS 2 / Gazebo] Dispatched resume command.")
+                    else:fleet.resume()
+                elif self.path=="/api/replan":
+                    if ros_alive():
+                        enqueue_ros({"type":"mission","mission":{"mission":"replan","zone":"all","summary":"Operator triggered replan."}})
+                        fleet.log("[ROS 2 / Gazebo] Dispatched replan command.")
+                    else:fleet.replan()
+                elif self.path=="/api/estop":
+                    with lock:
+                        plan_generation+=1
+                        pending.clear()
+                        ros_cmd_queue.clear()
+                        if ros_alive():
+                            enqueue_ros({"type":"estop"})
+                        fleet.estop()
                 elif self.path=="/api/reset":
-                    with lock:pending.clear()
-                    fleet.reset()
-                elif self.path=="/api/obstacle":fleet.block_ahead()
+                    with lock:
+                        plan_generation+=1
+                        pending.clear()
+                        ros_cmd_queue.clear()
+                        detected_lang.update(code="unknown",label="Auto",source="default",probability=None)
+                        if ros_alive():
+                            enqueue_ros({"type":"reset"})
+                        fleet.reset()
+                elif self.path=="/api/obstacle":
+                    if ros_alive():
+                        enqueue_ros({"type":"obstacle"})
+                        fleet.log("[ROS 2 / Gazebo] Dispatched dynamic obstacle spawn request.")
+                    else:fleet.block_ahead()
+                elif self.path=="/api/ros/heartbeat":
+                    sim=str(data.get("simulator","ros2"))[:40]
+                    st_val=str(data.get("status","Ready"))[:40]
+                    robots=data.get("robots",{})
+                    obstacles=data.get("obstacles",[])
+                    active_robots=data.get("active_robots",[])
+                    replans=int(data.get("replans",0)) if isinstance(data.get("replans",0),int) else 0
+                    last_ev=str(data.get("last_event",""))[:240]
+                    if not isinstance(robots,dict) or not isinstance(obstacles,list):
+                        raise ValueError("Invalid ROS telemetry payload.")
+                    if not isinstance(active_robots,list):
+                        active_robots=[]
+                    should_log=None
+                    with lock:
+                        if last_ev and last_ev!=ros_state["last_logged_event"]:
+                            ros_state["last_logged_event"]=last_ev
+                            should_log=last_ev
+                        ros_state.update(connected=True,simulator=sim,status=st_val,replans=max(0,replans),last_event=last_ev,last_seen=time.monotonic(),robots=robots,obstacles=obstacles[:100],active_robots=[str(x) for x in active_robots if x in {"R1","R2"}])
+                    if should_log:
+                        fleet.log(f"[Gazebo] {should_log}")
                 elif self.path=="/api/speak":
                     if demo:raise ValueError("Voice output needs live Sarvam mode.")
-                    lang=data.get("lang")
-                    if not isinstance(lang,str) or lang not in LANGS:raise ValueError("Unsupported language.")
-                    # The spoken text comes from a checked fleet snapshot, not a guessed mission outcome.
-                    st=fleet.snapshot()
-                    translations={
-                        "en-IN":{"Ready":"Fleet ready","Running":"Mission in progress","Paused":"Mission paused","Held":"Robots holding position","Completed":"All assigned waypoints reached","Blocked":"Mission blocked; robots stopped"},
-                        "ta-IN":{"Ready":"ரோபோக்கள் தயார்","Running":"பணி நடைபெறுகிறது","Paused":"பணி இடைநிறுத்தப்பட்டது","Held":"ரோபோக்கள் நிறுத்தப்பட்டுள்ளன","Completed":"ஒதுக்கப்பட்ட அனைத்து இடங்களும் அடையப்பட்டன","Blocked":"பாதை தடைப்பட்டுள்ளது. ரோபோக்கள் நிறுத்தப்பட்டன"},
-                        "hi-IN":{"Ready":"रोबोट तैयार हैं","Running":"मिशन जारी है","Paused":"मिशन रुका हुआ है","Held":"रोबोट रुके हुए हैं","Completed":"सभी निर्धारित स्थानों तक पहुँच गए","Blocked":"रास्ता बंद है। रोबोट रुक गए"},
-                        "kn-IN":{"Ready":"ರೋಬೋಟ್‌ಗಳು ಸಿದ್ಧವಾಗಿವೆ","Running":"ಕಾರ್ಯಾಚರಣೆ ನಡೆಯುತ್ತಿದೆ","Paused":"ಕಾರ್ಯಾಚರಣೆ ವಿರಾಮದಲ್ಲಿದೆ","Held":"ರೋಬೋಟ್‌ಗಳು ನಿಂತಿವೆ","Completed":"ನಿಗದಿತ ಸ್ಥಳಗಳನ್ನು ತಲುಪಲಾಗಿದೆ","Blocked":"ದಾರಿ ಮುಚ್ಚಿದೆ. ರೋಬೋಟ್‌ಗಳು ನಿಂತಿವೆ"},
-                        "te-IN":{"Ready":"రోబోలు సిద్ధంగా ఉన్నాయి","Running":"మిషన్ కొనసాగుతోంది","Paused":"మిషన్ నిలిపివేయబడింది","Held":"రోబోలు నిలిచాయి","Completed":"నిర్దేశిత ప్రదేశాలకు చేరుకున్నాయి","Blocked":"దారి మూసుకుంది. రోబోలు నిలిచాయి"},
-                        "ml-IN":{"Ready":"റോബോട്ടുകൾ തയ്യാറാണ്","Running":"ദൗത്യം പുരോഗമിക്കുന്നു","Paused":"ദൗത്യം താൽക്കാലികമായി നിർത്തി","Held":"റോബോട്ടുകൾ നിർത്തിയിരിക്കുന്നു","Completed":"നിശ്ചയിച്ച സ്ഥലങ്ങളിൽ എത്തി","Blocked":"പാത തടസ്സപ്പെട്ടു. റോബോട്ടുകൾ നിർത്തി"}}
-                    t=translations[lang][st["status"]]
-                    return self.reply(200,api.speak(t,lang),"audio/wav")
+                    raw_lang=data.get("lang")
+                    if raw_lang is None or raw_lang in ("","auto","unknown"):
+                        with lock:
+                            requested_lang=detected_lang["code"]
+                    elif isinstance(raw_lang,str) and raw_lang in STT_LANGUAGES:
+                        requested_lang=raw_lang
+                    else:
+                        raise ValueError("Unsupported language.")
+                    fallback=requested_lang not in TTS_LANGS
+                    spoken_lang="en-IN" if fallback else requested_lang
+                    # The spoken text comes from the active authoritative snapshot, never a guessed outcome.
+                    status_key=effective_status()
+                    t=STATUS_TEXT[spoken_lang][status_key]
+                    hdrs={"X-Spoken-Language":spoken_lang,"X-Language-Fallback":"true" if fallback else "false"}
+                    return self.reply(200,api.speak(t,spoken_lang),"audio/wav",hdrs)
                 else:return self.reply(404,{"error":"Not found."})
-                return self.reply(200,fleet.snapshot())
+                return self.reply(200,state_payload())
             except (ValueError,TypeError,KeyError) as e:return self.reply(400,{"error":str(e)})
             except Exception:return self.reply(500,{"error":"Operation failed; check local server."})
     server=ThreadingHTTPServer(("127.0.0.1",port),Handler)

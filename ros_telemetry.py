@@ -1,9 +1,15 @@
 """Optional ROS 2 Humble telemetry-only bridge. No actuation."""
-import json,urllib.request,sys
-import rclpy
-from rclpy.node import Node
-from std_msgs.msg import String
-from geometry_msgs.msg import PoseStamped
+import json, urllib.request, sys
+try:
+    import rclpy
+    from rclpy.node import Node
+    from std_msgs.msg import String
+    from geometry_msgs.msg import PoseStamped
+except ImportError as exc:
+    raise SystemExit(
+        "ROS 2 Python libraries (rclpy) not found. Source /opt/ros/humble/setup.bash first "
+        f"or use standalone mode (`python3 connect.py --demo`). Details: {exc}"
+    )
 class Bridge(Node):
     def __init__(self,port):
         super().__init__("astra_connect_telemetry")

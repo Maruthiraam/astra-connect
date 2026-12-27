@@ -1,0 +1,16 @@
+cmake_minimum_required(VERSION 3.16)
+project(astra_rviz_verify LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+find_package(ament_cmake REQUIRED)
+find_package(rclcpp REQUIRED)
+find_package(rviz_common REQUIRED)
+find_package(rviz_rendering REQUIRED)
+find_package(rviz_default_plugins REQUIRED)
+find_package(Qt5 REQUIRED COMPONENTS Widgets)
+
+add_executable(astra_rviz_verify main.cpp)
+ament_target_dependencies(astra_rviz_verify rclcpp rviz_common rviz_rendering)
+target_link_libraries(astra_rviz_verify Qt5::Widgets)
+target_compile_options(astra_rviz_verify PRIVATE -Wall -Wextra -Wpedantic)

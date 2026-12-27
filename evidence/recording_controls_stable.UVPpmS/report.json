@@ -1,0 +1,158 @@
+{
+  "passed": true,
+  "planning": "offline_presets",
+  "commands": [
+    {
+      "text": "Survey the northern and southern zones.",
+      "mission": "survey"
+    },
+    {
+      "text": "Pause the mission.",
+      "mission": "pause"
+    },
+    {
+      "text": "Replan the route around the obstacle.",
+      "mission": "replan"
+    },
+    {
+      "text": "Resume the paused mission.",
+      "mission": "resume"
+    },
+    {
+      "text": "Return to your starting positions.",
+      "mission": "return_origin"
+    },
+    {
+      "text": "Survey the northern and southern zones.",
+      "mission": "survey"
+    },
+    {
+      "text": "Return both robots to base.",
+      "mission": "return"
+    }
+  ],
+  "natural_language_pause": {
+    "seconds": 3,
+    "zero_cmd_vel": true,
+    "robots": {
+      "R1": {
+        "drift_m": 0.0009999999999998899,
+        "yaw_change_rad": 0.0
+      },
+      "R2": {
+        "drift_m": 0.0,
+        "yaw_change_rad": 0.0009999999999999731
+      }
+    }
+  },
+  "paused_replan": {
+    "seconds": 3,
+    "zero_cmd_vel": true,
+    "robots": {
+      "R1": {
+        "drift_m": 0.006999999999999673,
+        "yaw_change_rad": 0.0009999999999998899
+      },
+      "R2": {
+        "drift_m": 0.0014142135623735673,
+        "yaw_change_rad": 0.0010000000000000009
+      }
+    }
+  },
+  "return_origin_errors_m": {
+    "R1": 0.21054453210663068,
+    "R2": 0.21046614929722068
+  },
+  "return_origin_stop": {
+    "seconds": 3,
+    "zero_cmd_vel": true,
+    "robots": {
+      "R1": {
+        "drift_m": 0.0,
+        "yaw_change_rad": 0.0
+      },
+      "R2": {
+        "drift_m": 0.0,
+        "yaw_change_rad": 0.0009999999999998899
+      }
+    }
+  },
+  "estop_after_resume_replan": {
+    "seconds": 5,
+    "zero_cmd_vel": true,
+    "robots": {
+      "R1": {
+        "drift_m": 0.0014142135623730963,
+        "yaw_change_rad": 0.0030000000000001137
+      },
+      "R2": {
+        "drift_m": 0.0,
+        "yaw_change_rad": 0.0010000000000000009
+      }
+    }
+  },
+  "base_errors_m": {
+    "R1": 0.20900956915892638,
+    "R2": 0.19902261178067188
+  },
+  "recording_ready_stop": {
+    "seconds": 3,
+    "zero_cmd_vel": true,
+    "robots": {
+      "R1": {
+        "drift_m": 0.0,
+        "yaw_change_rad": 0.0009999999999998899
+      },
+      "R2": {
+        "drift_m": 0.0,
+        "yaw_change_rad": 0.0
+      }
+    }
+  },
+  "final_consistency": {
+    "marker_namespaces": [
+      "bases",
+      "labels",
+      "robot_labels",
+      "walls",
+      "zones"
+    ],
+    "marker_keys_unique": true,
+    "robots": {
+      "r1": {
+        "gazebo_world_pose": [
+          1.21126,
+          0.998004,
+          -0.0,
+          1e-06,
+          -4e-06,
+          3.14022
+        ],
+        "dashboard_pose": [
+          1.211,
+          0.998
+        ],
+        "world_odom_error_m": 0.00023210570444628302,
+        "world_dashboard_error_m": 0.0002600307674102471,
+        "world_marker_error_m": 0.00031171719239561597
+      },
+      "r2": {
+        "gazebo_world_pose": [
+          1.20019,
+          5.99682,
+          1e-06,
+          1e-06,
+          5e-06,
+          3.13826
+        ],
+        "dashboard_pose": [
+          1.2,
+          5.997
+        ],
+        "world_odom_error_m": 0.00012940656358285642,
+        "world_dashboard_error_m": 0.0002617250465663458,
+        "world_marker_error_m": 0.0001486777842634712
+      }
+    }
+  }
+}

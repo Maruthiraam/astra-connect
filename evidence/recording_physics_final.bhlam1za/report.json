@@ -1,0 +1,9 @@
+{
+  "passed": false,
+  "physics": {
+    "step_s": 0.001,
+    "update_rate_hz": 1000,
+    "iterations": 100
+  },
+  "error": "AssertionError: "
+}

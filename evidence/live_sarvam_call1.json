@@ -1,0 +1,86 @@
+{
+  "call_number": 1,
+  "prompt": "Please send both robots to inspect the north and south zones and then come back to where they started.",
+  "lang": "en-IN",
+  "requested_source": "sarvam",
+  "http_status": 200,
+  "latency_s": 0.33,
+  "plan": {
+    "assignment": "R1 → north (10, 1); R2 → south (10, 6). Then each assigned robot returns to its position captured at approval.",
+    "source": "sarvam",
+    "mission": "round_trip",
+    "zone": "all",
+    "summary": "இரண்டு ரோபோக்களும் வடக்கு மற்றும் தெற்கு மண்டலங்களை ஆய்வு செய்து, அவற்றின் தொடக்க இடங்களுக்குத் திரும்பி வர திட்டமிடப்பட்டுள்ளது."
+  },
+  "start_poses": {
+    "R1": [
+      0.988,
+      1.252
+    ],
+    "R2": [
+      1.182,
+      6.199
+    ]
+  },
+  "passed": true,
+  "captured_origins": {
+    "R1": [
+      0.99,
+      1.25
+    ],
+    "R2": [
+      1.18,
+      6.2
+    ]
+  },
+  "final_status": "Completed",
+  "phases_seen": {
+    "R1": [
+      "outbound",
+      "returning",
+      "done"
+    ],
+    "R2": [
+      "outbound",
+      "returning",
+      "done"
+    ]
+  },
+  "max_displacement_m": {
+    "R1": 8.802,
+    "R2": 8.614
+  },
+  "min_destination_error_m": {
+    "R1": 0.2141,
+    "R2": 0.2062
+  },
+  "final_poses": {
+    "R1": [
+      0.974,
+      1.461
+    ],
+    "R2": [
+      1.165,
+      6.387
+    ]
+  },
+  "return_origin_error_m": {
+    "R1": 0.2116,
+    "R2": 0.1876
+  },
+  "post_complete_5s_drift_m": {
+    "R1": 0.0,
+    "R2": 0.0071
+  },
+  "pause_resume_check": {
+    "pause_http": 200,
+    "status_during_pause": "Paused",
+    "drift_over_3s_m": {
+      "R1": 0.0,
+      "R2": 0.0
+    },
+    "resume_http": 200,
+    "status_after_resume": "Running"
+  },
+  "last_event": "Gazebo round trip completed. R1 err=0.21m, R2 err=0.19m"
+}

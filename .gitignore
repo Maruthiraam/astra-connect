@@ -8,6 +8,13 @@
 *.pem
 *.key
 __pycache__/
+*.py[cod]
+*.tmp
 .venv/
 .tirion/
 .agents/
+google-cloud-sdk/
+google-cloud-cli-linux-x86_64.tar.gz
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/

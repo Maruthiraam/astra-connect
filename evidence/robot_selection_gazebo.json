@@ -1,0 +1,131 @@
+{
+  "checks": {
+    "reject_single_zone_all": {
+      "passed": true,
+      "status": "Ready",
+      "last_event": "Rejected mission_cmd: Single-robot mission requires a single destination zone (never expanded to both)."
+    },
+    "single_r1_north_rt": {
+      "passed": false,
+      "active_robots_reported": [
+        "R1"
+      ],
+      "start_poses": {
+        "R1": [
+          0.765,
+          2.386
+        ],
+        "R2": [
+          1.464,
+          4.8
+        ]
+      },
+      "final_poses": {
+        "R1": [
+          0.879,
+          2.559
+        ],
+        "R2": [
+          1.499,
+          4.737
+        ]
+      },
+      "max_displacement_m": {
+        "R1": 9.125,
+        "R2": 0.072
+      },
+      "min_destination_error_m": {
+        "R1": 0.2138
+      },
+      "return_origin_error_m": {
+        "R1": 0.2011
+      },
+      "unselected_max_drift_m": {
+        "R2": 0.0721
+      },
+      "last_event": "Gazebo round trip completed. R1 err=0.21m"
+    },
+    "single_r2_south_rt": {
+      "passed": true,
+      "active_robots_reported": [
+        "R2"
+      ],
+      "start_poses": {
+        "R1": [
+          0.878,
+          2.559
+        ],
+        "R2": [
+          1.5,
+          4.735
+        ]
+      },
+      "final_poses": {
+        "R1": [
+          0.871,
+          2.544
+        ],
+        "R2": [
+          1.577,
+          4.926
+        ]
+      },
+      "max_displacement_m": {
+        "R1": 0.018,
+        "R2": 8.381
+      },
+      "min_destination_error_m": {
+        "R2": 0.2128
+      },
+      "return_origin_error_m": {
+        "R2": 0.2013
+      },
+      "unselected_max_drift_m": {
+        "R1": 0.0179
+      },
+      "last_event": "Gazebo round trip completed. R2 err=0.21m"
+    },
+    "dual_both_rt": {
+      "passed": true,
+      "active_robots_reported": [
+        "R1",
+        "R2"
+      ],
+      "start_poses": {
+        "R1": [
+          0.871,
+          2.544
+        ],
+        "R2": [
+          1.577,
+          4.926
+        ]
+      },
+      "final_poses": {
+        "R1": [
+          1.06,
+          2.64
+        ],
+        "R2": [
+          1.651,
+          5.118
+        ]
+      },
+      "max_displacement_m": {
+        "R1": 9.057,
+        "R2": 8.279
+      },
+      "min_destination_error_m": {
+        "R1": 0.2028,
+        "R2": 0.2132
+      },
+      "return_origin_error_m": {
+        "R1": 0.2147,
+        "R2": 0.201
+      },
+      "unselected_max_drift_m": {},
+      "last_event": "Gazebo round trip completed. R1 err=0.21m, R2 err=0.21m"
+    }
+  },
+  "passed": false
+}

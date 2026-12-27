@@ -1,0 +1,3 @@
+Remaining Gazebo/RViz processes: []
+Dashboard connection result after shutdown: 111
+PASS: own simulation stack stopped
