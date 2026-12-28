@@ -1,224 +1,476 @@
-# Astra Connect
+# ASTRA Connect
 
-Sarvam Year-End Hackathon · Open Initiative.
+**Tell two robots what to do in an Indian language, check the plan, then approve it.**
 
-A simulation-first, approval-gated multilingual human–robot mission coordinator. Instead of translating speech directly into motor commands, Astra Connect compiles natural-language requests into a strictly validated mission proposal, previews deterministic robot assignments, requests explicit human approval, and executes collision-checked A\* navigation across two simulated robots (`R1` Scout and `R2` Support).
+ASTRA Connect is a multilingual, approval-gated mission coordinator for two **simulated** robots. A language model turns a request into a small, validated mission. A person approves it. Deterministic code then plans and drives the routes.
 
-Astra Connect runs in two clearly separated modes:
-1. **Standalone 2-D grid simulation** (`connect.py`) — zero external dependencies, works even if ROS 2 or Gazebo is not installed.
-2. **Optional ROS 2 Humble + Gazebo Classic 11 integration** (`ros2_ws/src/astra_connect_sim`) — two namespaced differential-drive mobile robots with 2-D LiDAR, Gazebo arena matching the grid geometry, dynamic obstacle spawning, RViz2 visualization, and live telemetry bridged back to the dashboard.
+Built for the Sarvam Year-End Hackathon, Open Initiative track. **Simulation only: nothing here operates physical hardware.**
 
-This repository is simulation-only and does **not** drive physical robot hardware.
+![Gazebo simulation with two robots, zone markers, walls and an injected obstacle](evidence/gazebo_estop_obstacle_20261227.png)
 
----
+## Contents
 
-## System architecture
+- [Why it exists](#why-it-exists)
+- [Try it in two minutes](#try-it-in-two-minutes)
+- [What is implemented](#what-is-implemented)
+- [How it works](#how-it-works)
+- [Sarvam AI roles](#sarvam-ai-roles)
+- [Missions and robot selection](#missions-and-robot-selection)
+- [Safety design](#safety-design)
+- [Walkthroughs](#walkthroughs)
+- [Evidence](#evidence)
+- [Limitations and known issues](#limitations-and-known-issues)
+- [Possible applications](#possible-applications)
+- [Comparison with other approaches](#comparison-with-other-approaches)
+- [Reference](#reference)
+- [Development](#development)
 
-```mermaid
-flowchart LR
-    OP["Operator\n(Browser UI / Voice)"] -->|HTTP + CSRF token| SRV["connect.py\nLocalhost Server"]
-    SRV -->|audio · language_code=unknown| STT["Saaras v4\nAuto-Detect STT"]
-    SRV -->|text · lang=auto| LLM["Sarvam 105B\nStructured Mission Plan"]
-    SRV -->|status text · detected lang| TTS["Bulbul v3\nText-to-Speech (11 langs)"]
-    LLM --> VAL["Strict Schema Validator\n(mission, zone, robot_count,\nrobot_selection, return_to_origin,\nsummary, detected_language)"]
-    VAL --> APPR["Human Approval Gate\n(Shows Selected Robot(s) +\nApprove / Reject / E-STOP)"]
-    APPR --> CTRL["mission.py\nDeterministic Fleet Controller (A*)"]
-    CTRL --> DASH["index.html\nMission Control Dashboard"]
-    CTRL <-->|optional HTTP bridge| BR["dashboard_bridge\n(ROS 2 Node)"]
-    BR <--> NAV["mission_navigator\n(ROS 2 Node)"]
-    NAV <--> GZ["Gazebo Classic 11\n/r1 & /r2 Diff-Drive + LiDAR"]
-    NAV --> RVIZ["RViz2\nTF, Scans, Paths, Zones"]
-```
+## Why it exists
 
-## Sarvam AI integration
+Joysticks and command-line tools assume a trained operator, often one comfortable in English. In India, the person who knows what needs doing may think in Tamil, Hindi or Kannada, or mix them with English.
 
-```mermaid
-flowchart TD
-    MIC["Browser MediaRecorder\n(up to 15s, auto-detect)"] -->|POST /api/transcribe\nX-Language: unknown| SAARAS["saaras:v4\nmode=transcribe · auto-detect"]
-    SAARAS --> TXT["Editable Transcript +\nDetected Language Badge"]
-    TXT -->|POST /api/plan\n(no manual lang dropdown)| S105B["sarvam-105b\nstrict JSON schema"]
-    S105B --> SCHEMA{"Valid mission & robot\nselection invariants?"}
-    SCHEMA -->|none / ambiguous / invalid| CLAR["Clarification Banner\n(Approval Disabled)"]
-    SCHEMA -->|valid executable| PREVIEW["Mission Preview\n+ Pinned Robot Assignment\n(R1 only | R2 only | R1 & R2)"]
-    PREVIEW -->|Approve & Deploy| EXEC["Fleet Controller / ROS 2 Navigator"]
-    EXEC -->|Verified Snapshot| BULBUL["bulbul:v3 (shubh, WAV)\nDetected-Language Feedback\n(en-IN fallback if unsupported)"]
-```
+Plain speech is easier, but letting a language model drive motors is risky: it can mishear, guess or invent. ASTRA Connect separates the two jobs. **AI interprets; ordinary code and a human decide what moves.**
 
-- **No manual language selector:** the dashboard removes the language dropdown and displays a read-only `Detected language` indicator. Input placeholder: `"Speak or type your mission in any supported language..."`.
-- **Saaras v4 (STT):** passes `language_code="unknown"` for automatic detection across 23 Sarvam BCP-47 codes (22 Indian languages + `en-IN`), returning `transcript`, `language_code`, and `language_probability`.
-- **Sarvam 105B (Planning):** extracts a language-independent structured mission directly from native scripts, Latin transliteration, and code-mixed phrases (English, Tamil, Hindi, Kannada, Telugu, Malayalam, Bengali, Marathi, Gujarati, Punjabi, Odia, and other Sarvam-supported languages), returning `summary` in the detected language.
-- **Bulbul v3 (TTS):** speaks verified fleet status in the detected language across all 11 supported Bulbul v3 codes (`en-IN`, `hi-IN`, `bn-IN`, `ta-IN`, `te-IN`, `kn-IN`, `ml-IN`, `mr-IN`, `gu-IN`, `pa-IN`, `od-IN`). Unsupported detected languages fall back safely to `en-IN` with explicit response headers (`X-Spoken-Language`, `X-Language-Fallback`).
+## Try it in two minutes
 
-## ROS 2 topic architecture
-
-```mermaid
-flowchart LR
-    DASH["connect.py\n:8770"] <-->|"GET /api/state\nPOST /api/ros/heartbeat"| BR["astra_dashboard_bridge"]
-    BR -->|"/astra_connect/mission_cmd\n(std_msgs/String JSON)"| NAV["astra_mission_navigator"]
-    BR -->|"/astra_connect/estop\n(std_msgs/Bool)"| NAV
-    BR -->|"/astra_connect/pause\n(std_msgs/Bool)"| NAV
-    BR -->|"/astra_connect/obstacle_cmd\n(std_msgs/String JSON)"| NAV
-    BR -->|"/astra_connect/reset_cmd\n(std_msgs/Empty)"| NAV
-    NAV -->|"/astra_connect/fleet_status\n(std_msgs/String JSON)"| BR
-    NAV -->|"/r1/cmd_vel, /r2/cmd_vel\n(geometry_msgs/Twist)"| GZ["Gazebo Classic 11\n/r1 & /r2"]
-    GZ -->|"/r1/odom, /r2/odom\n(nav_msgs/Odometry)"| NAV
-    GZ -->|"/r1/scan, /r2/scan\n(sensor_msgs/LaserScan)"| NAV
-    NAV -->|"/r1/planned_path, /r2/planned_path\n(nav_msgs/Path)"| RVIZ["RViz2"]
-    NAV -->|"/astra_connect/zones\n(visualization_msgs/MarkerArray)"| RVIZ
-```
-
-Legacy read-only telemetry bridge (`ros_telemetry.py`) remains available and publishes `/astra_connect/state`, `/astra_connect/r1/pose`, and `/astra_connect/r2/pose`.
-
----
-
-## Mission semantics & language-independent robot selection
-
-Sarvam 105B returns a strict, language-independent structured mission with: `mission`, `zone`, `robot_count` (`0`/`1`/`2`), `robot_selection` (`nearest`/`r1`/`r2`/`both`/`active`/`none`), `return_to_origin` (`bool`), `summary`, and `detected_language`. The backend resolves concrete `selected_robots` (`["R1"]`, `["R2"]`, or `["R1", "R2"]`) from live Gazebo poses (when connected) and pins them into the approved command displayed before execution and dispatched to ROS 2.
-
-| Mission | Allowed `zone` | `return_to_origin` | Behavior |
-|---|---|---|---|
-| `survey` | `all`, `north`, `south`, `center` | `false` | Visit destination waypoint and remain there. |
-| `round_trip` | `all`, `north`, `south`, `center` | `true` | Visit destination, then return each assigned robot to its own position captured at approval. |
-| `return` | `all` | `false` | Selected robot(s) (`r1`, `r2`, or `both`) return directly to fixed bases `(1,1)` / `(1,6)`. |
-| `return_origin` | `all` | `true` | Selected robot(s) (`r1`, `r2`, `both`, or `active` from the last destination mission) return directly to captured mission origins (rejected after reset). |
-| `pause` | `all` | `false` | Pause active robot(s) without dropping goals or captured origins. |
-| `hold` | `all` | `false` | Stop selected robot(s) immediately; single-robot hold keeps the other robot's mission intact. |
-| `resume` | `all` | `false` | Continue a paused or blocked mission from current positions (blocked while E-STOP is latched). |
-| `replan` | `all` | `false` | Recompute obstacle-aware A\* paths for active robots without dropping goals or releasing pause. |
-| `none` | `all` | `false` | Ambiguous, negated, unsupported, or unsafe request — cannot be approved; asks for clarification. |
-
-### Robot-selection policy (enforced identically across all languages)
-- `r1`: controls **only R1** (`robot_count=1`); R2 stays stationary (`cmd_vel = 0`).
-- `r2`: controls **only R2** (`robot_count=1`); R1 stays stationary (`cmd_vel = 0`).
-- `nearest`: controls **exactly 1 robot** (`robot_count=1`) — shortest reachable A\* path to the target zone, Manhattan-distance fallback, deterministic tie-break `R1`.
-- `both`: controls **both R1 and R2** (`robot_count=2`; `R1 -> north (10,1)`, `R2 -> south (10,6)`).
-- `active`: applies `pause`, `resume`, `replan`, or `return_origin` to currently assigned / last-origin robot(s) (`robot_count=0`).
-- **Never silently expands:** single-robot requests with `zone="all"` or unspecified destination, and dual-robot requests targeting a single-cell zone, are rejected for clarification.
-- **Emergency Stop (`POST /api/estop`)** is latched, bypasses busy UI/API calls, invalidates in-flight compiles, halts both robots, and refuses `resume`/`replan` until an explicit new mission or reset.
-
----
-
-## Installation & quick start
-
-### One-command startup (recommended)
-
-[start_astra.sh](start_astra.sh) checks dependencies, picks an available localhost port starting at `8770`, waits for dashboard readiness, automatically launches ROS 2 Humble + Gazebo Classic 11 + RViz2 + `dashboard_bridge` when built (or falls back to standalone 2-D grid if unavailable or headless), and cleanly shuts down only its own process group on `Ctrl+C`:
+You need Git, Python 3.10+ and a browser. No API key, ROS 2 or Python packages.
 
 ```bash
-cd ~/Projects/astra-connect
-./start_astra.sh              # Offline demo + ROS 2 / Gazebo / RViz2 (if installed)
-./start_astra.sh --standalone # Standalone 2-D grid only (no ROS 2/Gazebo)
-./start_astra.sh --no-gui --no-rviz  # Headless Gazebo (gzserver only)
-```
-
-For live Sarvam mode with hidden local key entry (never paste keys into files, commits, history, or screenshots):
-
-```bash
-read -rsp "Sarvam API key (hidden; not saved): " SARVAM_API_KEY; printf '\n'
-SARVAM_API_KEY="$SARVAM_API_KEY" ./start_astra.sh --live --ros --port 8787 --domain 66
-unset SARVAM_API_KEY
-```
-
-To attach a **live Sarvam dashboard on port `8787`** beside an already-running Gazebo/RViz2 stack (e.g. offline fallback on `8786`):
-
-```bash
-# Terminal 1: second ROS 2 bridge targeting port 8787
-source /opt/ros/humble/setup.bash
-source ~/Projects/astra-connect/ros2_ws/install/setup.bash
-export ROS_DOMAIN_ID=66
-ros2 run astra_connect_sim dashboard_bridge --ros-args -r __node:=astra_dashboard_bridge_live -p dashboard_port:=8787
-
-# Terminal 2: hidden key entry for connect.py on port 8787
-bash ~/Projects/astra-connect/tools/start_live_dashboard.sh 8787
-```
-
-When ROS 2 / Gazebo is connected, **Gazebo telemetry is the authoritative source of truth** on the dashboard (`authoritative_source: "ros2_gazebo"`). Standalone grid ticking pauses automatically, and dashboard actions (`approve`, `pause`, `resume`, `replan`, `obstacle`, `estop`, `reset`) are dispatched via the token-protected `/api/ros/commands` queue through `dashboard_bridge` → `mission_navigator` → `/r1/cmd_vel` & `/r2/cmd_vel`. When disconnected, the dashboard switches cleanly back to `Standalone 2-D grid`.
-
-### Manual standalone dashboard (Ubuntu 22.04, Python 3.10+)
-
-No package installation is required:
-
-```bash
-cd ~/Projects/astra-connect
+git clone https://github.com/Maruthiraam/astra-connect.git
+cd astra-connect
 python3 connect.py --demo
 ```
 
-Open `http://127.0.0.1:8770`. If the port is busy, pass `--port 8771`.
+1. Open `http://127.0.0.1:8770`.
+2. Click **Round trip**, then **Compile mission**.
+3. Read the preview. Nothing has moved yet.
+4. Click **Approve & deploy**.
+5. While the robots move, click **Inject obstacle**.
+6. The status should end at `Completed`, with both robots back where they started.
 
-### Building the optional ROS 2 Humble + Gazebo Classic 11 workspace
+> **Offline mode is not AI.** It accepts only curated whole sentences and fixed demo commands. Free-form requests need live mode.
 
-Requires ROS 2 Humble, `ros-humble-gazebo-ros-pkgs`, `ros-humble-rviz2`, `ros-humble-robot-state-publisher`, `ros-humble-xacro`, `ros-humble-tf2-ros`, `ros-humble-nav-msgs`, `ros-humble-visualization-msgs`, and `colcon`.
+## What is implemented
 
-```bash
-source /opt/ros/humble/setup.bash
-cd ~/Projects/astra-connect/ros2_ws
-colcon build --symlink-install
-source install/setup.bash
+| Capability | Standalone 2-D grid | Gazebo + ROS 2 |
+|---|---|---|
+| Two robots: R1 Scout and R2 Support | Yes | Yes |
+| Preview and approval before a mission | Yes | Yes |
+| One or both robots, nearest-robot choice | Yes | Yes |
+| A* path planning | Yes | Yes |
+| Round trip to captured starting positions | Yes | Yes |
+| Operator-injected obstacles and replanning | Grid cell | Spawned 3-D box |
+| LiDAR-triggered stop and replan | No | In code, not verified |
+| Pause, resume, hold, reset, emergency stop | Yes | Yes |
+| RViz2 visualization | No | Yes |
+
+Speech input and output need a live Sarvam key in either environment. Physical robot deployment is **not implemented**.
+
+## How it works
+
+```mermaid
+flowchart TD
+    OP["Operator: text or voice"] --> SRV["connect.py, localhost server"]
+    SRV --> STT["Saaras v4: speech to text"]
+    STT --> EDIT["Editable transcript"]
+    EDIT --> LLM["Sarvam 105B: structured mission"]
+    LLM --> VAL{"Schema and safety checks pass?"}
+    VAL -->|"No"| REJ["Rejected or clarification requested"]
+    VAL -->|"Yes"| PREV["Preview with pinned robot choice"]
+    PREV --> APPR{"Human approves?"}
+    APPR -->|"No"| DROP["Discarded"]
+    APPR -->|"Yes"| SIM["Deterministic controller"]
+    SIM --> GRID["Standalone 2-D grid"]
+    SIM --> ROS["ROS 2 navigator and Gazebo"]
+    GRID --> DASH["Dashboard"]
+    ROS --> DASH
+    DASH --> TTS["Bulbul v3: spoken status on request"]
 ```
 
----
+Typed requests skip speech recognition. The language model never outputs wheel speeds, coordinates or paths. It can only fill in a fixed set of fields.
 
-## Demonstration instructions
+**Example.** “Send one robot to the north zone and return” becomes:
 
-See [DEMO_SCRIPT.md](DEMO_SCRIPT.md) for the complete 3-minute hackathon walkthrough covering multilingual speech input, mission compilation, human approval, autonomous navigation, dynamic obstacle replanning, return to origin, E-STOP, and localized voice feedback.
+```json
+{
+  "mission": "round_trip",
+  "zone": "north",
+  "robot_count": 1,
+  "robot_selection": "nearest",
+  "return_to_origin": true,
+  "summary": "Send the nearest robot to the north zone and bring it back."
+}
+```
 
----
+The server then picks a concrete robot (`selected_robots: ["R1"]`), shows it to you, and keeps that choice fixed through execution.
 
-## Verified test results
+## Sarvam AI roles
 
-Full recording readiness log and JSON evidence live in [evidence/RECORDING_READINESS.md](evidence/RECORDING_READINESS.md).
+| Model | Job | Notes |
+|---|---|---|
+| **Saaras v4** | Speech recognition and language detection | Sent `language_code=unknown`; client accepts 23 language codes (22 Indian languages and `en-IN`). Up to 15 s per recording. |
+| **Sarvam 105B** | Turns intent into a mission | Strict JSON schema. Handles native script, Latin transliteration and code-mixing by design. |
+| **Bulbul v3** | Spoken fleet status | 11 languages, otherwise falls back to `en-IN`. Speaks fixed status phrases, not model-generated claims. |
 
-### Offline automated regression suite (ROS 2 Humble sourced, mocked Sarvam)
+This is more than a chatbot: the model's output is a proposal that must pass validation and approval before it affects the fleet.
+
+There is no language dropdown; the dashboard shows the detected language. These are supported code paths, **not a measured accuracy level for every language** (see [Evidence](#evidence)).
+
+## Missions and robot selection
+
+| Mission | Zone | What happens |
+|---|---|---|
+| `survey` | `all`, `north`, `south`, `center` | Go to the waypoint and stay. No sensing or searching is performed. |
+| `round_trip` | `all`, `north`, `south`, `center` | Go, then return to the position captured at approval. |
+| `return` | `all` | Go to fixed base: R1 `(1,1)`, R2 `(1,6)`. |
+| `return_origin` | `all` | Go back to the last captured mission start, not the base. |
+| `pause` / `resume` | `all` | Pause and continue, keeping goals. |
+| `hold` | `all` | Stop the selected robot(s) and clear their goals. |
+| `replan` | `all` | Recompute routes without releasing a pause. |
+| `none` | `all` | Unclear, negated or unsupported. Cannot be approved. |
+
+| Selection | Meaning |
+|---|---|
+| `r1`, `r2` | Exactly that robot. The other gets no goal. |
+| `nearest` | Shortest reachable A* path; Manhattan distance if no path is open; ties go to R1. |
+| `both` | R1 goes north and R2 goes south when the zone is `all`. |
+| `active` | The robots already on a mission, or those from the last one. |
+
+A single-robot request is never silently widened to both. One robot asked to visit `all`, or two robots sent to one zone, is rejected.
+
+| Zone | Cell |
+|---|---|
+| North | `(10,1)` |
+| South | `(10,6)` |
+| Center | `(6,4)` |
+
+> The dashboard and RViz2 draw +Y upward, so the zone named **North appears at the bottom**. The names are labels, not compass directions.
+
+## Safety design
+
+| Mechanism | Without it |
+|---|---|
+| Human approval of each compiled mission | A misheard sentence could move a robot. |
+| Mission preview with chosen robot | The wrong robot could move unnoticed. |
+| Strict schema plus cross-field checks; duplicate JSON keys rejected | Malformed or contradictory model output could execute. |
+| `none` for unclear or negated requests | “Do not go north” could be read as “go north”. |
+| One pending plan, single-use token, 10-minute expiry | A stale or repeated approval could run. |
+| Safety actions cancel in-flight compilations | A slow reply could reappear after you pressed stop. |
+| Emergency stop clears goals and pending plans | Robots could continue or restart. |
+| Localhost bind, `Host` check, CSRF token, content security policy | Another web page could try to send commands. |
+| API key read only from the server's environment | The key could leak to the browser or repository. |
+
+**Emergency stop.** Resume and replan cannot restart a stopped mission. In Gazebo, a latch stays set until you approve a new mission or reset.
+
+**Direct controls.** Pause, Resume, Replan, Inject obstacle, Reset and E-STOP act immediately, without a preview.
+
+**Not a certified safety system.** The emergency stop is software sent over HTTP and ROS 2. If the dashboard or bridge fails, the Gazebo navigator carries on with its current mission. Real hardware would need an independent physical stop and a watchdog. CSRF protection also does not defend against other programs already running on your computer.
+
+## Walkthroughs
+
+### 1. Offline demonstration
+
+Follow [Try it in two minutes](#try-it-in-two-minutes). Then:
+
+- Click **Ambiguous check**, then **Compile mission**. Expect “Clarification Needed” and a disabled approve button.
+- Start a mission and click **EMERGENCY STOP**. Expect `Held`.
+- Click **Reset**. Expect `Ready`.
+
+### 2. Live multilingual demonstration
+
+Needs a Sarvam API key, internet access and, for voice, a microphone. Calls are billable.
 
 ```bash
+read -rsp "Sarvam API key (hidden; not saved): " SARVAM_API_KEY; printf '\n'
+SARVAM_API_KEY="$SARVAM_API_KEY" ./start_astra.sh --live --standalone
+unset SARVAM_API_KEY
+```
+
+Open the printed URL. Type or record, for example:
+
+`कृपया सबसे पास वाले रोबोट को केंद्र क्षेत्र में भेजें।` (send the closest robot to the center)
+
+Compile, check the preview, then approve. **Speak fleet status** reads the current state aloud. Never put a key in a file, commit or screenshot.
+
+### 3. ROS 2, Gazebo and RViz2
+
+Targets Ubuntu 22.04, ROS 2 Humble and Gazebo Classic 11.
+
+```bash
+sudo apt install ros-humble-gazebo-ros-pkgs ros-humble-rviz2 \
+  ros-humble-robot-state-publisher ros-humble-xacro ros-humble-tf2-ros \
+  python3-colcon-common-extensions
+
+source /opt/ros/humble/setup.bash
+cd ros2_ws
+colcon build --symlink-install
+cd ..
+./start_astra.sh --demo --ros
+```
+
+The header should show `LIVE GAZEBO`. Run a **Round trip** as before and watch Gazebo, RViz2 and the dashboard together.
+
+![RViz2 view with both robots, LiDAR points, planned paths and zone labels](evidence/rviz_checklist_20261227.png)
+
+<details>
+<summary>Launcher options</summary>
+
+| Option | Effect |
+|---|---|
+| `--demo` / `--live` | Offline presets (default) or live Sarvam |
+| `--standalone` | Skip ROS 2 and Gazebo |
+| `--ros` | Fail if ROS 2 or the built workspace is missing |
+| `--no-gui`, `--no-rviz` | Headless options |
+| `--port N` | Preferred port (default 8770); tries the next 39 if busy |
+| `--domain N` | `ROS_DOMAIN_ID` |
+
+Without `--ros`, it falls back to the grid if ROS 2 or the workspace is missing. With no display it runs Gazebo headless. `Ctrl+C` stops only the processes it started. It checks for requirements but does not install them.
+
+</details>
+
+<details>
+<summary>Second (live) dashboard beside a running Gazebo stack</summary>
+
+```bash
+# Terminal 1, from the repository root
 source /opt/ros/humble/setup.bash
 source ros2_ws/install/setup.bash
-python3 -B -m unittest -v test_sarvam.py test_connect.py test_mission.py test_ros_navigator.py test_ros_config.py
-node --test test_dashboard.js
+export ROS_DOMAIN_ID=66   # match the running stack
+ros2 run astra_connect_sim dashboard_bridge --ros-args \
+  -r __node:=astra_dashboard_bridge_live -p dashboard_port:=8787
+
+# Terminal 2
+bash tools/start_live_dashboard.sh 8787
 ```
 
-- **Python + ROS 2 suite:** **82 passed, 0 failed, 0 skipped** (covers strict JSON schema, auto language detection across 23 STT / 11 TTS codes, `robot_count`/`robot_selection`/`return_to_origin` invariants, single-robot vs dual-robot assignment, active `return_origin`, single-robot `hold`, obstacle replanning, in-flight safety invalidation, CSRF/Host checks, and ROS 2 coordinate/URDF/RViz contracts).
-- **Dashboard JS suite:** **21 passed, 0 failed** (covers removed language dropdown, exact placeholder, auto-detect transcription/planning, selected-robot preview, and safety cancellation/cleanup of async planning, mic, and audio).
+Both dashboards control the same fleet, so use only one at a time.
 
-### Live Sarvam 105B + Gazebo Classic 11 / RViz2 verification (pre-schema-upgrade baseline)
+</details>
 
-Recorded in [evidence/live_sarvam_call1.json](evidence/live_sarvam_call1.json) and [evidence/live_sarvam_call2.json](evidence/live_sarvam_call2.json) on `http://127.0.0.1:8787` with `ROS_DOMAIN_ID=66`:
-- **Call #1 (`en-IN` round trip, non-preset):** `"Please send both robots to inspect the north and south zones and then come back to where they started."` → HTTP 200 in **0.33 s**, `round_trip / all`. Both robots moved (`R1: 8.802 m`, `R2: 8.614 m`), mid-flight Pause/Resume held `0.0 m` drift over 3 s, destination errors `R1 0.2141 m / R2 0.2062 m`, return-to-origin errors `R1 0.2116 m / R2 0.1876 m`, post-completion 5 s drift `R1 0.0 m / R2 0.0071 m` (`Completed`). *(Note: prior to the auto-language prompt update, Sarvam returned a Tamil summary string for this `en-IN` call.)*
-- **Call #2 (`hi-IN` single-robot dispatch + E-STOP latch, non-preset):** `"कृपया सबसे पास वाले रोबोट को केंद्र क्षेत्र में भेजें।"` → HTTP 200 in **0.39 s**, `survey / center`, accurate Hindi summary. Closest robot `R1` moved `0.615 m` while `R2` stayed standby (`0.006 m`). E-STOP latched `Held`; `Resume` refused (`"Resume blocked: EMERGENCY STOP is latched."`, 3 s drift `R1 0.0 m / R2 0.004 m`); `Reset` returned cleanly to `Ready`.
+<details>
+<summary>Troubleshooting</summary>
 
-### Live Gazebo/RViz2 robot-selection verification (post-fix, 0 paid calls)
+| Symptom | Try |
+|---|---|
+| Port already in use | `python3 connect.py --demo --port 8771` |
+| “Offline demo accepts only…” | Use a preset button, or run live mode. |
+| Record voice is disabled | Use live mode, clear the offline checkbox and allow the microphone. |
+| `--ros` reports a missing workspace | Run the `colcon build` step. |
+| Header stays on the 2-D grid | Check `/tmp/astra_connect_<port>/ros2.log` and the ROS domain. |
+| Status is `Blocked` | Click **Replan A\***, or **Reset**. |
 
-Recorded in [evidence/robot_selection_gazebo.json](evidence/robot_selection_gazebo.json):
-- **Ambiguous single-robot `zone="all"`:** **PASS** — rejected (`status: Ready`, zero motion).
-- **`R1` only → `north` round trip:** `active_robots: ["R1"]`, `R1` moved **9.125 m** (dest err `0.2138 m`, return err `0.2011 m`); unselected `R2` had no goal (`cmd_vel = 0`) with **0.0721 m** residual ODE idle creep during the ~65 s trip (flagged by the script's strict `0.05 m` threshold).
-- **`R2` only → `south` round trip:** **PASS** — `active_robots: ["R2"]`, `R2` moved **8.381 m** (dest err `0.2128 m`, return err `0.2013 m`); unselected `R1` drift **0.0179 m**.
-- **Dual-robot `both` → `all` round trip:** **PASS** — `active_robots: ["R1", "R2"]`, `R1` moved **9.057 m** (return err `0.2147 m`), `R2` moved **8.279 m** (return err `0.2010 m`).
+</details>
 
-### Stability & visualization evidence
+### Dashboard controls
 
-- **120-second Ready hold** after direct wheel-velocity and ODE contact-solver tuning ([evidence/recording_stable_hold.33r9dsv5/report.json](evidence/recording_stable_hold.33r9dsv5/report.json)): zero `cmd_vel`, max drift **R1 0.0091 m, R2 0.0023 m**, Gazebo world-to-dashboard agreement **≤ 0.00052 m**.
-- **RViz2 runtime harness** ([evidence/recording_rviz.txt](evidence/recording_rviz.txt)): both RobotModels loaded (6 links each), valid rendered frame, zero display errors.
+| Control | Purpose | Restriction |
+|---|---|---|
+| Record voice | Transcribe speech | Live mode only; disabled while a plan is pending |
+| Compile mission | Build a preview | Does not move robots |
+| Approve & deploy | Run the preview | Disabled for `none` |
+| Reject / Discard | Drop the preview | |
+| Preset buttons | Fill the request box | Still need compile and approval |
+| Pause | Stop, keep goals | While running |
+| Resume | Continue | When paused or blocked |
+| Replan A* | New routes | When running, paused or blocked |
+| Inject obstacle | Block a cell ahead | While running |
+| Reset | Clear mission and obstacles | Does not teleport Gazebo robots |
+| EMERGENCY STOP | Stop and clear goals | Always clickable |
+| Speak fleet status | Spoken status | Live mode only |
 
-### Checkpoint 2 live Sarvam API smoke test (`15/15` passed — baseline)
+### Simulation concepts
 
-Recorded previously in [LIVE_VERIFICATION.json](LIVE_VERIFICATION.json) using synthetic Bulbul speech.
+- **Standalone grid:** a 12 × 8 map in Python; robots move one cell per step.
+- **Gazebo:** a physics simulator. **RViz2:** a viewer of what the robot software knows.
+- **Differential drive:** two independently driven wheels; turning comes from a speed difference.
+- **Velocity command (`cmd_vel`):** “drive this fast, turn this fast”.
+- **LiDAR:** a scanner measuring distance to surfaces all round.
+- **Odometry:** the robot's estimated pose. Here the simulator supplies **exact world pose**, so real robots would be less accurate.
+- **TF frames:** named coordinate systems, such as map, robot body and LiDAR, and how they relate.
+- **Namespaces:** `/r1` and `/r2` keep each robot's topics separate.
+- **Coordinates:** one grid cell equals one metre in Gazebo.
 
----
+While Gazebo reports to the dashboard, **its telemetry is authoritative** and the grid stops ticking. After 3 seconds without a heartbeat the dashboard shows the standalone grid again. The grid keeps its own state and does not mirror where the Gazebo robots are.
 
-## Known limitations
+## Evidence
 
-- **Simulation only:** no physical robot hardware is operated or claimed.
-- **Post-upgrade live Sarvam verification:** the newly added `robot_count`/`robot_selection`/`return_to_origin`/`detected_language` Sarvam 105B schema, Saaras v4 `language_code="unknown"` auto-detection, and Bulbul v3 auto-language TTS fallback were verified with mocked HTTP/unit tests to conserve paid API credits (not yet re-run against the live Sarvam APIs).
-- **Live human microphone/STT/TTS rehearsal** has not been performed in this session.
-- **Residual ODE idle creep:** while `cmd_vel` stays exact `0.0`, Gazebo ODE exhibits slow residual creep over long idle periods (passed `≤ 0.0091 m` in the 120 s hold check, but `R2` showed `0.0721 m` during `R1`'s ~65 s single-robot run and `~1.24 m` over ~16 minutes of idle simulation).
-- **Offline mode** uses strict whole-sentence curated presets (not AI); live mode is required for arbitrary multilingual instructions.
-- **Sequential A\*** is not a globally optimal multi-agent planner; deadlocked configurations stop safely as `Blocked` and may require `Replan` or `Reset`.
-- **Localhost server** is intended for local demonstration only, not public internet deployment.
+Results come from different dates and code versions. Read the last column.
 
----
+| Check | Result | Source | Status |
+|---|---|---|---|
+| GitHub Actions on commit `b999129` | Passed, Python 3.10 and 3.12 | [workflow](.github/workflows/tests.yml) | Mocked APIs, ROS tests skip |
+| Local audit, 28 Dec 2026, Python 3.12, no ROS | 71 passed, 11 skipped, 0 failed; dashboard 21/21 | Run commands in [Development](#development) | Mocked APIs |
+| Full suite with ROS 2, 27 Dec | 82 passed; dashboard 21/21 | [summary](evidence/RECORDING_READINESS.md) | Recorded summary, mocked APIs |
+| Live API smoke test, 26 Dec | 15/15 | [JSON](LIVE_VERIFICATION.json) | **Older schema**, synthetic speech |
+| Live 105B + Gazebo, English | Planned in 0.33 s; round trip completed | [JSON](evidence/live_sarvam_call1.json) | **Older schema**; summary came back in Tamil |
+| Live 105B + Gazebo, Hindi | Planned in 0.39 s; one robot moved; E-STOP held | [JSON](evidence/live_sarvam_call2.json) | **Older schema** |
+| Destination error | About 0.21 m | [JSON](evidence/live_sarvam_call1.json) | Arrival threshold 0.22 m |
+| Return error | About 0.19–0.22 m | [report](evidence/CHECKLIST_VERIFICATION_20261227.md) | Position only, not heading |
+| Pause and resume | About 0.002 m drift over 3 s | [report](evidence/CHECKLIST_VERIFICATION_20261227.md) | Gazebo |
+| 120 s idle hold | Max drift 0.0091 m | [JSON](evidence/recording_stable_hold.33r9dsv5/report.json) | Bounded window |
+| RViz2 runtime | Both robot models loaded, no display errors | [log](evidence/recording_rviz.txt) | Gazebo |
 
-## Sarvam API references
+**Robot selection in Gazebo** ([JSON](evidence/robot_selection_gazebo.json), offline, no paid calls):
 
-- Saaras v4: https://docs.sarvam.ai/api-reference/speech-to-text/transcribe
-- Sarvam 105B: https://docs.sarvam.ai/api-reference/chat/chat-completions-v2
-- Bulbul v3: https://docs.sarvam.ai/api-reference/text-to-speech/convert
+| Case | Result |
+|---|---|
+| Single robot to `all` rejected | Pass |
+| R1 only, north round trip | **Partial**: R1 succeeded; idle R2 drifted 0.072 m, above the 0.05 m limit |
+| R2 only, south round trip | Pass |
+| Both, round trip | Pass |
+
+**Failed attempts kept on record:** an initial [120 s hold](evidence/recording_hold_120s.jqb93lan/report.json) drifted 3.1 cm and led to physics-solver tuning. The [recording readiness log](evidence/RECORDING_READINESS.md) explains this and two other failed harness runs.
+
+Two latency samples are not a benchmark. Robot selection has no statistical accuracy figure. All distances are simulated.
+
+## Limitations and known issues
+
+**Known issue: return to origin in Gazebo mode.** After a mission has completed, a return-to-origin request that names no robot (including the offline preset) compiles with an empty robot list, so the robots do not move. The bridge does not forward `active_robots` to the dashboard. In live mode, naming the robot (“R1, return to your starting position”) avoids the empty list; this workaround has not been run in Gazebo.
+
+Other limitations:
+
+- Simulation only. No physical robot support.
+- The current mission schema, auto language detection and speech fallback have been tested with mocks, **not re-run against live Sarvam APIs**.
+- No recorded test with a human voice and microphone.
+- Schema validation cannot prove the model understood you. Read the preview.
+- LiDAR discovery of unknown obstacles is not verified.
+- Planning is sequential A*, not optimal multi-robot planning. Deadlocks stop as `Blocked`.
+- Close-quarters yielding and collision behaviour have not been stress-tested.
+- Gazebo shows slow idle creep despite zero velocity commands. Earlier notes report about 1.24 m over 16 minutes; no dedicated evidence file for that figure was found.
+- Repeated missions can accumulate position offset, since each captures the current position.
+- Gazebo Classic 11 is past end of life (January 2025).
+- The server is for local use, not public deployment.
+
+## Possible applications
+
+These are **ideas, not deployments**. All need real hardware, localisation, obstacle sensing, independent safety stops and field testing.
+
+| Area | Problem | Possible contribution | Also needed |
+|---|---|---|---|
+| Search and rescue | Teams cannot reach every area | Spoken dispatch to sectors | Mapping, victim detection, weak-network operation |
+| Disaster response | Mixed-language crews | Approval-gated multilingual tasking | Rugged robots, offline AI |
+| Industrial inspection | Repetitive rounds | Spoken inspection requests | Inspection sensors, site integration |
+| Warehousing | Staff are not programmers | Simple task assignment | Traffic management, safety certification |
+| Hazardous monitoring | Keeping people away | Remote mission approval | Secure remote access, gas or radiation sensors |
+| Agriculture | Operators prefer local languages | Zone-based field tasks | Outdoor navigation, GPS |
+| Remote operations | Low bandwidth, delay | Send missions, not joystick input | Authentication, encryption, link-loss behaviour |
+
+A route to real robots: hardware driver and watchdog, then localisation and mapping, then Nav2-style navigation, then multi-user security, then supervised trials.
+
+## Comparison with other approaches
+
+These are architectural differences, not measured superiority claims.
+
+| Approach | Typical trade-off | ASTRA Connect |
+|---|---|---|
+| Joystick | Precise, needs continuous skilled control | Mission-level requests; no fine manual control |
+| Hardcoded commands | Predictable, rigid | Flexible wording, fixed set of actions |
+| Conventional voice control | Often fixed phrases or one language | Model-based intent across languages |
+| Direct LLM-to-robot | Very flexible, hard to bound | Model output limited to a validated schema plus approval |
+| Mission-planning consoles | Powerful, needs training | Far simpler, far less capable |
+
+## Reference
+
+<details>
+<summary>HTTP API</summary>
+
+Served on `127.0.0.1` only. Every `POST` needs the `X-Connect-Token` header, which is embedded in the page at `/`.
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/`, `/api/state`, `/api/examples` | Dashboard, fleet state, presets |
+| GET | `/api/ros/commands` | Drain ROS command queue (token) |
+| POST | `/api/transcribe` | Audio to text (max 8 MB) |
+| POST | `/api/plan` | `{"text": "...", "source": "sarvam"}` or `"offline_presets"` |
+| POST | `/api/approve`, `/api/cancel` | `{"id": "<plan id>"}` |
+| POST | `/api/pause`, `/api/resume`, `/api/replan`, `/api/obstacle`, `/api/estop`, `/api/reset` | Controls; send `{}` |
+| POST | `/api/speak` | Status audio (WAV) |
+| POST | `/api/ros/heartbeat` | Telemetry from the bridge |
+
+</details>
+
+<details>
+<summary>ROS 2 topics</summary>
+
+```mermaid
+flowchart LR
+    DASH["connect.py"] <--> BR["dashboard_bridge"]
+    BR -->|"mission and safety commands"| NAV["mission_navigator"]
+    NAV -->|"fleet_status"| BR
+    NAV -->|"cmd_vel"| GZ["Gazebo robots r1 and r2"]
+    GZ -->|"odom and scan"| NAV
+    NAV -->|"paths and markers"| RV["RViz2"]
+```
+
+| Topic | Type |
+|---|---|
+| `/astra_connect/mission_cmd`, `/astra_connect/obstacle_cmd` | `std_msgs/String` (JSON) |
+| `/astra_connect/estop`, `/astra_connect/pause` | `std_msgs/Bool` |
+| `/astra_connect/reset_cmd` | `std_msgs/Empty` |
+| `/astra_connect/fleet_status` | `std_msgs/String` (JSON) |
+| `/astra_connect/zones` | `visualization_msgs/MarkerArray` |
+| `/r1/cmd_vel`, `/r2/cmd_vel` | `geometry_msgs/Twist` |
+| `/r1/odom`, `/r2/odom` | `nav_msgs/Odometry` |
+| `/r1/scan`, `/r2/scan` | `sensor_msgs/LaserScan` |
+| `/r1/planned_path`, `/r2/planned_path` | `nav_msgs/Path` |
+
+The older, read-only `ros_telemetry.py` publishes `/astra_connect/state` and `/astra_connect/{r1,r2}/pose`.
+
+</details>
+
+<details>
+<summary>Mission schema and key parameters</summary>
+
+Required from the model: `mission`, `zone`, `robot_count` (0, 1, 2), `robot_selection`, `return_to_origin`, `summary`, `detected_language`. No other properties are allowed. The server adds `selected_robots`. See [`sarvam_client.py`](sarvam_client.py) and [`mission.py`](mission.py).
+
+| Parameter | Value |
+|---|---|
+| Grid | 12 × 8 |
+| Standalone step | about 0.48 s |
+| Arrival tolerance (Gazebo) | 0.22 m |
+| Maximum drive speed | 0.68 m/s |
+| Robot yield distance | 0.68 m (R2 yields) |
+| LiDAR | 90 samples, 10 Hz, 0.18–6 m |
+| Front obstacle stop | under 0.28 m within ±18°; replan after 1.5 s |
+| Heartbeat timeout | 3 s |
+| Launch arguments | `gui`, `rviz`, `with_dashboard`, `dashboard_port` |
+| Environment | `SARVAM_API_KEY`, `ROS_DOMAIN_ID` |
+
+</details>
+
+## Development
+
+```text
+connect.py          Localhost server and API
+mission.py          Validation, A*, standalone fleet
+sarvam_client.py    Saaras, 105B and Bulbul client
+commands.py         Offline presets
+index.html          Dashboard
+start_astra.sh      Launcher
+ros2_ws/src/        ROS 2 package, robot model, world, RViz config
+test_*              Tests
+tools/              Runtime verification helpers
+evidence/           Logs, reports and screenshots
+```
+
+```bash
+# Without ROS 2 (ROS tests skip); no network or key needed
+python3 -m unittest -v
+node --test test_dashboard.js
+
+# With ROS 2, after building the workspace
+source /opt/ros/humble/setup.bash
+source ros2_ws/install/setup.bash
+python3 -m unittest -v
+```
+
+`python3 verify_live.py` makes **billable** API calls.
+
+- **Platforms:** standalone needs Python 3.10+ (CI runs on Ubuntu with 3.10 and 3.12); the full simulation targets Ubuntu 22.04 with Humble. Other systems are untested.
+- **Dependencies:** standalone uses only the Python standard library. ROS dependencies are listed in [`package.xml`](ros2_ws/src/astra_connect_sim/package.xml); apt versions are not pinned. Node is only for the dashboard tests.
+- **Contributing:** no formal guide yet. Open an issue or pull request, add tests for behaviour changes, and never commit keys or audio.
+- **License:** there is **no `LICENSE` file**. The ROS package metadata says MIT, but that does not clearly license the whole repository.
+
+The [demo script](DEMO_SCRIPT.md) predates the current dashboard, so some steps no longer match. No demo video link is published here.
+
+Sarvam API docs: [speech to text](https://docs.sarvam.ai/api-reference/speech-to-text/transcribe) · [chat completions](https://docs.sarvam.ai/api-reference/chat/chat-completions-v2) · [text to speech](https://docs.sarvam.ai/api-reference/text-to-speech/convert)
