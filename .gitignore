@@ -18,3 +18,8 @@ google-cloud-cli-linux-x86_64.tar.gz
 ros2_ws/build/
 ros2_ws/install/
 ros2_ws/log/
+node_modules/
+dist/
+.vercel/
+playwright-report/
+test-results/

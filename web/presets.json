@@ -1,0 +1,1187 @@
+[
+  {
+    "text": "Survey the northern and southern zones.",
+    "label": "English · survey",
+    "language": "en-IN",
+    "example": true,
+    "plan": {
+      "mission": "survey",
+      "zone": "all",
+      "robot_count": 2,
+      "robot_selection": "both",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): Survey the northern and southern zones.",
+      "detected_language": "en-IN"
+    }
+  },
+  {
+    "text": "Visit the northern and southern zones, then return to your starting positions.",
+    "label": "English · round trip",
+    "language": "en-IN",
+    "example": true,
+    "plan": {
+      "mission": "round_trip",
+      "zone": "all",
+      "robot_count": 2,
+      "robot_selection": "both",
+      "return_to_origin": true,
+      "summary": "Offline preset (not AI): Visit the northern and southern zones, then return to your starting positions.",
+      "detected_language": "en-IN"
+    }
+  },
+  {
+    "text": "Return both robots to base.",
+    "label": "English · return",
+    "language": "en-IN",
+    "example": true,
+    "plan": {
+      "mission": "return",
+      "zone": "all",
+      "robot_count": 2,
+      "robot_selection": "both",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): Return both robots to base.",
+      "detected_language": "en-IN"
+    }
+  },
+  {
+    "text": "Hold both robots at their current positions.",
+    "label": "English · hold",
+    "language": "en-IN",
+    "example": true,
+    "plan": {
+      "mission": "hold",
+      "zone": "all",
+      "robot_count": 2,
+      "robot_selection": "both",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): Hold both robots at their current positions.",
+      "detected_language": "en-IN"
+    }
+  },
+  {
+    "text": "Pause the mission.",
+    "label": "English · pause",
+    "language": "en-IN",
+    "example": true,
+    "plan": {
+      "mission": "pause",
+      "zone": "all",
+      "robot_count": 0,
+      "robot_selection": "active",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): Pause the mission.",
+      "detected_language": "en-IN"
+    }
+  },
+  {
+    "text": "Return to your starting positions.",
+    "label": "English · return origin",
+    "language": "en-IN",
+    "example": true,
+    "plan": {
+      "mission": "return_origin",
+      "zone": "all",
+      "robot_count": 0,
+      "robot_selection": "active",
+      "return_to_origin": true,
+      "summary": "Offline preset (not AI): Return to your starting positions.",
+      "detected_language": "en-IN"
+    }
+  },
+  {
+    "text": "Resume the paused mission.",
+    "label": "English · resume",
+    "language": "en-IN",
+    "example": true,
+    "plan": {
+      "mission": "resume",
+      "zone": "all",
+      "robot_count": 0,
+      "robot_selection": "active",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): Resume the paused mission.",
+      "detected_language": "en-IN"
+    }
+  },
+  {
+    "text": "Replan the route around the obstacle.",
+    "label": "English · replan",
+    "language": "en-IN",
+    "example": true,
+    "plan": {
+      "mission": "replan",
+      "zone": "all",
+      "robot_count": 0,
+      "robot_selection": "active",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): Replan the route around the obstacle.",
+      "detected_language": "en-IN"
+    }
+  },
+  {
+    "text": "வடக்கு மற்றும் தெற்கு பகுதிகளை ஆய்வு செய்.",
+    "label": "Tamil · survey",
+    "language": "ta-IN",
+    "example": true,
+    "plan": {
+      "mission": "survey",
+      "zone": "all",
+      "robot_count": 2,
+      "robot_selection": "both",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): வடக்கு மற்றும் தெற்கு பகுதிகளை ஆய்வு செய்.",
+      "detected_language": "ta-IN"
+    }
+  },
+  {
+    "text": "வடக்கு மற்றும் தெற்கு பகுதிகளுக்குச் சென்று, பின்னர் தொடங்கிய இடங்களுக்குத் திரும்பி வா.",
+    "label": "Tamil · round trip",
+    "language": "ta-IN",
+    "example": true,
+    "plan": {
+      "mission": "round_trip",
+      "zone": "all",
+      "robot_count": 2,
+      "robot_selection": "both",
+      "return_to_origin": true,
+      "summary": "Offline preset (not AI): வடக்கு மற்றும் தெற்கு பகுதிகளுக்குச் சென்று, பின்னர் தொடங்கிய இடங்களுக்குத் திரும்பி வா.",
+      "detected_language": "ta-IN"
+    }
+  },
+  {
+    "text": "இரண்டு ரோபோக்களும் தளத்திற்குத் திரும்பி வரட்டும்.",
+    "label": "Tamil · return",
+    "language": "ta-IN",
+    "example": true,
+    "plan": {
+      "mission": "return",
+      "zone": "all",
+      "robot_count": 2,
+      "robot_selection": "both",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): இரண்டு ரோபோக்களும் தளத்திற்குத் திரும்பி வரட்டும்.",
+      "detected_language": "ta-IN"
+    }
+  },
+  {
+    "text": "இரண்டு ரோபோக்களையும் தற்போதைய இடங்களில் நிறுத்து.",
+    "label": "Tamil · hold",
+    "language": "ta-IN",
+    "example": true,
+    "plan": {
+      "mission": "hold",
+      "zone": "all",
+      "robot_count": 2,
+      "robot_selection": "both",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): இரண்டு ரோபோக்களையும் தற்போதைய இடங்களில் நிறுத்து.",
+      "detected_language": "ta-IN"
+    }
+  },
+  {
+    "text": "பணியை இடைநிறுத்து.",
+    "label": "Tamil · pause",
+    "language": "ta-IN",
+    "example": true,
+    "plan": {
+      "mission": "pause",
+      "zone": "all",
+      "robot_count": 0,
+      "robot_selection": "active",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): பணியை இடைநிறுத்து.",
+      "detected_language": "ta-IN"
+    }
+  },
+  {
+    "text": "பணியின் தொடக்க இடங்களுக்குத் திரும்பு.",
+    "label": "Tamil · return origin",
+    "language": "ta-IN",
+    "example": true,
+    "plan": {
+      "mission": "return_origin",
+      "zone": "all",
+      "robot_count": 0,
+      "robot_selection": "active",
+      "return_to_origin": true,
+      "summary": "Offline preset (not AI): பணியின் தொடக்க இடங்களுக்குத் திரும்பு.",
+      "detected_language": "ta-IN"
+    }
+  },
+  {
+    "text": "இடைநிறுத்தப்பட்ட பணியைத் தொடரவும்.",
+    "label": "Tamil · resume",
+    "language": "ta-IN",
+    "example": true,
+    "plan": {
+      "mission": "resume",
+      "zone": "all",
+      "robot_count": 0,
+      "robot_selection": "active",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): இடைநிறுத்தப்பட்ட பணியைத் தொடரவும்.",
+      "detected_language": "ta-IN"
+    }
+  },
+  {
+    "text": "தடையைத் தவிர்த்து புதிய பாதையைத் திட்டமிடு.",
+    "label": "Tamil · replan",
+    "language": "ta-IN",
+    "example": true,
+    "plan": {
+      "mission": "replan",
+      "zone": "all",
+      "robot_count": 0,
+      "robot_selection": "active",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): தடையைத் தவிர்த்து புதிய பாதையைத் திட்டமிடு.",
+      "detected_language": "ta-IN"
+    }
+  },
+  {
+    "text": "उत्तर और दक्षिण क्षेत्रों का निरीक्षण करो।",
+    "label": "Hindi · survey",
+    "language": "hi-IN",
+    "example": true,
+    "plan": {
+      "mission": "survey",
+      "zone": "all",
+      "robot_count": 2,
+      "robot_selection": "both",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): उत्तर और दक्षिण क्षेत्रों का निरीक्षण करो।",
+      "detected_language": "hi-IN"
+    }
+  },
+  {
+    "text": "उत्तर और दक्षिण क्षेत्रों में जाओ, फिर अपनी शुरुआती जगहों पर वापस आओ।",
+    "label": "Hindi · round trip",
+    "language": "hi-IN",
+    "example": true,
+    "plan": {
+      "mission": "round_trip",
+      "zone": "all",
+      "robot_count": 2,
+      "robot_selection": "both",
+      "return_to_origin": true,
+      "summary": "Offline preset (not AI): उत्तर और दक्षिण क्षेत्रों में जाओ, फिर अपनी शुरुआती जगहों पर वापस आओ।",
+      "detected_language": "hi-IN"
+    }
+  },
+  {
+    "text": "दोनों रोबोट को बेस पर वापस लाओ।",
+    "label": "Hindi · return",
+    "language": "hi-IN",
+    "example": true,
+    "plan": {
+      "mission": "return",
+      "zone": "all",
+      "robot_count": 2,
+      "robot_selection": "both",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): दोनों रोबोट को बेस पर वापस लाओ।",
+      "detected_language": "hi-IN"
+    }
+  },
+  {
+    "text": "दोनों रोबोट को उनकी वर्तमान जगहों पर रोको।",
+    "label": "Hindi · hold",
+    "language": "hi-IN",
+    "example": true,
+    "plan": {
+      "mission": "hold",
+      "zone": "all",
+      "robot_count": 2,
+      "robot_selection": "both",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): दोनों रोबोट को उनकी वर्तमान जगहों पर रोको।",
+      "detected_language": "hi-IN"
+    }
+  },
+  {
+    "text": "मिशन रोककर विराम दो।",
+    "label": "Hindi · pause",
+    "language": "hi-IN",
+    "example": true,
+    "plan": {
+      "mission": "pause",
+      "zone": "all",
+      "robot_count": 0,
+      "robot_selection": "active",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): मिशन रोककर विराम दो।",
+      "detected_language": "hi-IN"
+    }
+  },
+  {
+    "text": "अपनी शुरुआती जगहों पर वापस आओ।",
+    "label": "Hindi · return origin",
+    "language": "hi-IN",
+    "example": true,
+    "plan": {
+      "mission": "return_origin",
+      "zone": "all",
+      "robot_count": 0,
+      "robot_selection": "active",
+      "return_to_origin": true,
+      "summary": "Offline preset (not AI): अपनी शुरुआती जगहों पर वापस आओ।",
+      "detected_language": "hi-IN"
+    }
+  },
+  {
+    "text": "रुके हुए मिशन को फिर से शुरू करो।",
+    "label": "Hindi · resume",
+    "language": "hi-IN",
+    "example": true,
+    "plan": {
+      "mission": "resume",
+      "zone": "all",
+      "robot_count": 0,
+      "robot_selection": "active",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): रुके हुए मिशन को फिर से शुरू करो।",
+      "detected_language": "hi-IN"
+    }
+  },
+  {
+    "text": "बाधा से बचने के लिए नया रास्ता बनाओ।",
+    "label": "Hindi · replan",
+    "language": "hi-IN",
+    "example": true,
+    "plan": {
+      "mission": "replan",
+      "zone": "all",
+      "robot_count": 0,
+      "robot_selection": "active",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): बाधा से बचने के लिए नया रास्ता बनाओ।",
+      "detected_language": "hi-IN"
+    }
+  },
+  {
+    "text": "ಉತ್ತರ ಮತ್ತು ದಕ್ಷಿಣ ಪ್ರದೇಶಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.",
+    "label": "Kannada · survey",
+    "language": "kn-IN",
+    "example": true,
+    "plan": {
+      "mission": "survey",
+      "zone": "all",
+      "robot_count": 2,
+      "robot_selection": "both",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): ಉತ್ತರ ಮತ್ತು ದಕ್ಷಿಣ ಪ್ರದೇಶಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.",
+      "detected_language": "kn-IN"
+    }
+  },
+  {
+    "text": "ಉತ್ತರ ಮತ್ತು ದಕ್ಷಿಣ ಪ್ರದೇಶಗಳಿಗೆ ಹೋಗಿ, ನಂತರ ಪ್ರಾರಂಭಿಸಿದ ಸ್ಥಳಗಳಿಗೆ ಹಿಂತಿರುಗಿ.",
+    "label": "Kannada · round trip",
+    "language": "kn-IN",
+    "example": true,
+    "plan": {
+      "mission": "round_trip",
+      "zone": "all",
+      "robot_count": 2,
+      "robot_selection": "both",
+      "return_to_origin": true,
+      "summary": "Offline preset (not AI): ಉತ್ತರ ಮತ್ತು ದಕ್ಷಿಣ ಪ್ರದೇಶಗಳಿಗೆ ಹೋಗಿ, ನಂತರ ಪ್ರಾರಂಭಿಸಿದ ಸ್ಥಳಗಳಿಗೆ ಹಿಂತಿರುಗಿ.",
+      "detected_language": "kn-IN"
+    }
+  },
+  {
+    "text": "ಎರಡೂ ರೋಬೋಟ್‌ಗಳನ್ನು ನೆಲೆಗೆ ಹಿಂತಿರುಗಿಸಿ.",
+    "label": "Kannada · return",
+    "language": "kn-IN",
+    "example": true,
+    "plan": {
+      "mission": "return",
+      "zone": "all",
+      "robot_count": 2,
+      "robot_selection": "both",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): ಎರಡೂ ರೋಬೋಟ್‌ಗಳನ್ನು ನೆಲೆಗೆ ಹಿಂತಿರುಗಿಸಿ.",
+      "detected_language": "kn-IN"
+    }
+  },
+  {
+    "text": "ಎರಡೂ ರೋಬೋಟ್‌ಗಳನ್ನು ಈಗಿರುವ ಸ್ಥಳಗಳಲ್ಲೇ ನಿಲ್ಲಿಸಿ.",
+    "label": "Kannada · hold",
+    "language": "kn-IN",
+    "example": true,
+    "plan": {
+      "mission": "hold",
+      "zone": "all",
+      "robot_count": 2,
+      "robot_selection": "both",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): ಎರಡೂ ರೋಬೋಟ್‌ಗಳನ್ನು ಈಗಿರುವ ಸ್ಥಳಗಳಲ್ಲೇ ನಿಲ್ಲಿಸಿ.",
+      "detected_language": "kn-IN"
+    }
+  },
+  {
+    "text": "ಮಿಷನ್ ಅನ್ನು ತಾತ್ಕಾಲಿಕವಾಗಿ ವಿರಾಮಗೊಳಿಸಿ.",
+    "label": "Kannada · pause",
+    "language": "kn-IN",
+    "example": true,
+    "plan": {
+      "mission": "pause",
+      "zone": "all",
+      "robot_count": 0,
+      "robot_selection": "active",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): ಮಿಷನ್ ಅನ್ನು ತಾತ್ಕಾಲಿಕವಾಗಿ ವಿರಾಮಗೊಳಿಸಿ.",
+      "detected_language": "kn-IN"
+    }
+  },
+  {
+    "text": "ಮಿಷನ್ ಪ್ರಾರಂಭದ ಸ್ಥಾನಗಳಿಗೆ ಹಿಂತಿರುಗಿ.",
+    "label": "Kannada · return origin",
+    "language": "kn-IN",
+    "example": true,
+    "plan": {
+      "mission": "return_origin",
+      "zone": "all",
+      "robot_count": 0,
+      "robot_selection": "active",
+      "return_to_origin": true,
+      "summary": "Offline preset (not AI): ಮಿಷನ್ ಪ್ರಾರಂಭದ ಸ್ಥಾನಗಳಿಗೆ ಹಿಂತಿರುಗಿ.",
+      "detected_language": "kn-IN"
+    }
+  },
+  {
+    "text": "ವಿರಾಮಗೊಳಿಸಿದ ಕಾರ್ಯಾಚರಣೆಯನ್ನು ಮುಂದುವರಿಸಿ.",
+    "label": "Kannada · resume",
+    "language": "kn-IN",
+    "example": true,
+    "plan": {
+      "mission": "resume",
+      "zone": "all",
+      "robot_count": 0,
+      "robot_selection": "active",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): ವಿರಾಮಗೊಳಿಸಿದ ಕಾರ್ಯಾಚರಣೆಯನ್ನು ಮುಂದುವರಿಸಿ.",
+      "detected_language": "kn-IN"
+    }
+  },
+  {
+    "text": "ಅಡಚಣೆಯನ್ನು ತಪ್ಪಿಸಲು ಹೊಸ ಮಾರ್ಗವನ್ನು ಯೋಜಿಸಿ.",
+    "label": "Kannada · replan",
+    "language": "kn-IN",
+    "example": true,
+    "plan": {
+      "mission": "replan",
+      "zone": "all",
+      "robot_count": 0,
+      "robot_selection": "active",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): ಅಡಚಣೆಯನ್ನು ತಪ್ಪಿಸಲು ಹೊಸ ಮಾರ್ಗವನ್ನು ಯೋಜಿಸಿ.",
+      "detected_language": "kn-IN"
+    }
+  },
+  {
+    "text": "ఉత్తర మరియు దక్షిణ ప్రాంతాలను పరిశీలించు.",
+    "label": "Telugu · survey",
+    "language": "te-IN",
+    "example": true,
+    "plan": {
+      "mission": "survey",
+      "zone": "all",
+      "robot_count": 2,
+      "robot_selection": "both",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): ఉత్తర మరియు దక్షిణ ప్రాంతాలను పరిశీలించు.",
+      "detected_language": "te-IN"
+    }
+  },
+  {
+    "text": "ఉత్తర మరియు దక్షిణ ప్రాంతాలకు వెళ్లి, తరువాత ప్రారంభించిన స్థానాలకు తిరిగి రండి.",
+    "label": "Telugu · round trip",
+    "language": "te-IN",
+    "example": true,
+    "plan": {
+      "mission": "round_trip",
+      "zone": "all",
+      "robot_count": 2,
+      "robot_selection": "both",
+      "return_to_origin": true,
+      "summary": "Offline preset (not AI): ఉత్తర మరియు దక్షిణ ప్రాంతాలకు వెళ్లి, తరువాత ప్రారంభించిన స్థానాలకు తిరిగి రండి.",
+      "detected_language": "te-IN"
+    }
+  },
+  {
+    "text": "రెండు రోబోలను బేస్‌కు తిరిగి తీసుకురా.",
+    "label": "Telugu · return",
+    "language": "te-IN",
+    "example": true,
+    "plan": {
+      "mission": "return",
+      "zone": "all",
+      "robot_count": 2,
+      "robot_selection": "both",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): రెండు రోబోలను బేస్‌కు తిరిగి తీసుకురా.",
+      "detected_language": "te-IN"
+    }
+  },
+  {
+    "text": "రెండు రోబోలను ప్రస్తుత స్థానాలలో ఆపు.",
+    "label": "Telugu · hold",
+    "language": "te-IN",
+    "example": true,
+    "plan": {
+      "mission": "hold",
+      "zone": "all",
+      "robot_count": 2,
+      "robot_selection": "both",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): రెండు రోబోలను ప్రస్తుత స్థానాలలో ఆపు.",
+      "detected_language": "te-IN"
+    }
+  },
+  {
+    "text": "మిషన్‌ను తాత్కాలికంగా ఆపు.",
+    "label": "Telugu · pause",
+    "language": "te-IN",
+    "example": true,
+    "plan": {
+      "mission": "pause",
+      "zone": "all",
+      "robot_count": 0,
+      "robot_selection": "active",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): మిషన్‌ను తాత్కాలికంగా ఆపు.",
+      "detected_language": "te-IN"
+    }
+  },
+  {
+    "text": "మిషన్ ప్రారంభ స్థానాలకు తిరిగి రండి.",
+    "label": "Telugu · return origin",
+    "language": "te-IN",
+    "example": true,
+    "plan": {
+      "mission": "return_origin",
+      "zone": "all",
+      "robot_count": 0,
+      "robot_selection": "active",
+      "return_to_origin": true,
+      "summary": "Offline preset (not AI): మిషన్ ప్రారంభ స్థానాలకు తిరిగి రండి.",
+      "detected_language": "te-IN"
+    }
+  },
+  {
+    "text": "నిలిపివేసిన మిషన్‌ను మళ్లీ కొనసాగించు.",
+    "label": "Telugu · resume",
+    "language": "te-IN",
+    "example": true,
+    "plan": {
+      "mission": "resume",
+      "zone": "all",
+      "robot_count": 0,
+      "robot_selection": "active",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): నిలిపివేసిన మిషన్‌ను మళ్లీ కొనసాగించు.",
+      "detected_language": "te-IN"
+    }
+  },
+  {
+    "text": "అడ్డంకిని తప్పించుకునేలా కొత్త మార్గాన్ని ప్లాన్ చేయి.",
+    "label": "Telugu · replan",
+    "language": "te-IN",
+    "example": true,
+    "plan": {
+      "mission": "replan",
+      "zone": "all",
+      "robot_count": 0,
+      "robot_selection": "active",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): అడ్డంకిని తప్పించుకునేలా కొత్త మార్గాన్ని ప్లాన్ చేయి.",
+      "detected_language": "te-IN"
+    }
+  },
+  {
+    "text": "വടക്കും തെക്കും പ്രദേശങ്ങൾ പരിശോധിക്കുക.",
+    "label": "Malayalam · survey",
+    "language": "ml-IN",
+    "example": true,
+    "plan": {
+      "mission": "survey",
+      "zone": "all",
+      "robot_count": 2,
+      "robot_selection": "both",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): വടക്കും തെക്കും പ്രദേശങ്ങൾ പരിശോധിക്കുക.",
+      "detected_language": "ml-IN"
+    }
+  },
+  {
+    "text": "വടക്കും തെക്കും പ്രദേശങ്ങളിലേക്ക് പോയി, പിന്നീട് തുടങ്ങിയ സ്ഥലങ്ങളിലേക്ക് മടങ്ങിവരിക.",
+    "label": "Malayalam · round trip",
+    "language": "ml-IN",
+    "example": true,
+    "plan": {
+      "mission": "round_trip",
+      "zone": "all",
+      "robot_count": 2,
+      "robot_selection": "both",
+      "return_to_origin": true,
+      "summary": "Offline preset (not AI): വടക്കും തെക്കും പ്രദേശങ്ങളിലേക്ക് പോയി, പിന്നീട് തുടങ്ങിയ സ്ഥലങ്ങളിലേക്ക് മടങ്ങിവരിക.",
+      "detected_language": "ml-IN"
+    }
+  },
+  {
+    "text": "രണ്ട് റോബോട്ടുകളെയും ബേസിലേക്ക് തിരികെ കൊണ്ടുവരിക.",
+    "label": "Malayalam · return",
+    "language": "ml-IN",
+    "example": true,
+    "plan": {
+      "mission": "return",
+      "zone": "all",
+      "robot_count": 2,
+      "robot_selection": "both",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): രണ്ട് റോബോട്ടുകളെയും ബേസിലേക്ക് തിരികെ കൊണ്ടുവരിക.",
+      "detected_language": "ml-IN"
+    }
+  },
+  {
+    "text": "രണ്ട് റോബോട്ടുകളെയും ഇപ്പോഴുള്ള സ്ഥലങ്ങളിൽ നിർത്തുക.",
+    "label": "Malayalam · hold",
+    "language": "ml-IN",
+    "example": true,
+    "plan": {
+      "mission": "hold",
+      "zone": "all",
+      "robot_count": 2,
+      "robot_selection": "both",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): രണ്ട് റോബോട്ടുകളെയും ഇപ്പോഴുള്ള സ്ഥലങ്ങളിൽ നിർത്തുക.",
+      "detected_language": "ml-IN"
+    }
+  },
+  {
+    "text": "മിഷൻ താൽക്കാലികമായി നിർത്തുക.",
+    "label": "Malayalam · pause",
+    "language": "ml-IN",
+    "example": true,
+    "plan": {
+      "mission": "pause",
+      "zone": "all",
+      "robot_count": 0,
+      "robot_selection": "active",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): മിഷൻ താൽക്കാലികമായി നിർത്തുക.",
+      "detected_language": "ml-IN"
+    }
+  },
+  {
+    "text": "മിഷൻ ആരംഭിച്ച സ്ഥാനങ്ങളിലേക്ക് മടങ്ങുക.",
+    "label": "Malayalam · return origin",
+    "language": "ml-IN",
+    "example": true,
+    "plan": {
+      "mission": "return_origin",
+      "zone": "all",
+      "robot_count": 0,
+      "robot_selection": "active",
+      "return_to_origin": true,
+      "summary": "Offline preset (not AI): മിഷൻ ആരംഭിച്ച സ്ഥാനങ്ങളിലേക്ക് മടങ്ങുക.",
+      "detected_language": "ml-IN"
+    }
+  },
+  {
+    "text": "താൽക്കാലികമായി നിർത്തിയ ദൗത്യം തുടരുക.",
+    "label": "Malayalam · resume",
+    "language": "ml-IN",
+    "example": true,
+    "plan": {
+      "mission": "resume",
+      "zone": "all",
+      "robot_count": 0,
+      "robot_selection": "active",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): താൽക്കാലികമായി നിർത്തിയ ദൗത്യം തുടരുക.",
+      "detected_language": "ml-IN"
+    }
+  },
+  {
+    "text": "തടസ്സം ഒഴിവാക്കി പുതിയ പാത ആസൂത്രണം ചെയ്യുക.",
+    "label": "Malayalam · replan",
+    "language": "ml-IN",
+    "example": true,
+    "plan": {
+      "mission": "replan",
+      "zone": "all",
+      "robot_count": 0,
+      "robot_selection": "active",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): തടസ്സം ഒഴിവാക്കി പുതിയ പാത ആസൂത്രണം ചെയ്യുക.",
+      "detected_language": "ml-IN"
+    }
+  },
+  {
+    "text": "Send both robots to their assigned destinations and return.",
+    "label": "English · round trip · all",
+    "language": "en-IN",
+    "example": true,
+    "plan": {
+      "mission": "round_trip",
+      "zone": "all",
+      "robot_count": 2,
+      "robot_selection": "both",
+      "return_to_origin": true,
+      "summary": "Offline preset (not AI): round_trip, all.",
+      "detected_language": "en-IN"
+    }
+  },
+  {
+    "text": "Send one robot to the north zone and return.",
+    "label": "English · round trip · north",
+    "language": "en-IN",
+    "example": true,
+    "plan": {
+      "mission": "round_trip",
+      "zone": "north",
+      "robot_count": 1,
+      "robot_selection": "nearest",
+      "return_to_origin": true,
+      "summary": "Offline preset (not AI): round_trip, north.",
+      "detected_language": "en-IN"
+    }
+  },
+  {
+    "text": "Send the closest robot to the center.",
+    "label": "English · survey · center",
+    "language": "en-IN",
+    "example": true,
+    "plan": {
+      "mission": "survey",
+      "zone": "center",
+      "robot_count": 1,
+      "robot_selection": "nearest",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): survey, center.",
+      "detected_language": "en-IN"
+    }
+  },
+  {
+    "text": "Stop all robots immediately.",
+    "label": "English · hold · all",
+    "language": "en-IN",
+    "example": true,
+    "plan": {
+      "mission": "hold",
+      "zone": "all",
+      "robot_count": 2,
+      "robot_selection": "both",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): hold, all.",
+      "detected_language": "en-IN"
+    }
+  },
+  {
+    "text": "Replan when an obstacle appears.",
+    "label": "English · replan · all",
+    "language": "en-IN",
+    "example": true,
+    "plan": {
+      "mission": "replan",
+      "zone": "all",
+      "robot_count": 0,
+      "robot_selection": "active",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): replan, all.",
+      "detected_language": "en-IN"
+    }
+  },
+  {
+    "text": "North zone ku poi thirumbi va.",
+    "label": "Tamil · round trip · north",
+    "language": "ta-IN",
+    "example": true,
+    "plan": {
+      "mission": "round_trip",
+      "zone": "north",
+      "robot_count": 1,
+      "robot_selection": "nearest",
+      "return_to_origin": true,
+      "summary": "Offline preset (not AI): round_trip, north.",
+      "detected_language": "ta-IN"
+    }
+  },
+  {
+    "text": "வடக்கு பகுதிக்குச் சென்று திரும்பி வா.",
+    "label": "Tamil · round trip · north",
+    "language": "ta-IN",
+    "example": true,
+    "plan": {
+      "mission": "round_trip",
+      "zone": "north",
+      "robot_count": 1,
+      "robot_selection": "nearest",
+      "return_to_origin": true,
+      "summary": "Offline preset (not AI): round_trip, north.",
+      "detected_language": "ta-IN"
+    }
+  },
+  {
+    "text": "Closest robot ah center ku anuppu.",
+    "label": "Tamil · survey · center",
+    "language": "ta-IN",
+    "example": true,
+    "plan": {
+      "mission": "survey",
+      "zone": "center",
+      "robot_count": 1,
+      "robot_selection": "nearest",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): survey, center.",
+      "detected_language": "ta-IN"
+    }
+  },
+  {
+    "text": "North zone jaake wapas aao.",
+    "label": "Hindi · round trip · north",
+    "language": "hi-IN",
+    "example": true,
+    "plan": {
+      "mission": "round_trip",
+      "zone": "north",
+      "robot_count": 1,
+      "robot_selection": "nearest",
+      "return_to_origin": true,
+      "summary": "Offline preset (not AI): round_trip, north.",
+      "detected_language": "hi-IN"
+    }
+  },
+  {
+    "text": "Uttara zone ge hogi vaapas baa.",
+    "label": "Kannada · round trip · north",
+    "language": "kn-IN",
+    "example": true,
+    "plan": {
+      "mission": "round_trip",
+      "zone": "north",
+      "robot_count": 1,
+      "robot_selection": "nearest",
+      "return_to_origin": true,
+      "summary": "Offline preset (not AI): round_trip, north.",
+      "detected_language": "kn-IN"
+    }
+  },
+  {
+    "text": "North zone ki velli tirigi raa.",
+    "label": "Telugu · round trip · north",
+    "language": "te-IN",
+    "example": true,
+    "plan": {
+      "mission": "round_trip",
+      "zone": "north",
+      "robot_count": 1,
+      "robot_selection": "nearest",
+      "return_to_origin": true,
+      "summary": "Offline preset (not AI): round_trip, north.",
+      "detected_language": "te-IN"
+    }
+  },
+  {
+    "text": "North zone il poyi thirichu varu.",
+    "label": "Malayalam · round trip · north",
+    "language": "ml-IN",
+    "example": true,
+    "plan": {
+      "mission": "round_trip",
+      "zone": "north",
+      "robot_count": 1,
+      "robot_selection": "nearest",
+      "return_to_origin": true,
+      "summary": "Offline preset (not AI): round_trip, north.",
+      "detected_language": "ml-IN"
+    }
+  },
+  {
+    "text": "demo survey",
+    "label": "Demo survey",
+    "language": "en-IN",
+    "example": false,
+    "plan": {
+      "mission": "survey",
+      "zone": "all",
+      "robot_count": 2,
+      "robot_selection": "both",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): Survey the northern and southern zones.",
+      "detected_language": "en-IN"
+    }
+  },
+  {
+    "text": "demo round_trip",
+    "label": "Demo round_trip",
+    "language": "en-IN",
+    "example": false,
+    "plan": {
+      "mission": "round_trip",
+      "zone": "all",
+      "robot_count": 2,
+      "robot_selection": "both",
+      "return_to_origin": true,
+      "summary": "Offline preset (not AI): Visit the northern and southern zones, then return to your starting positions.",
+      "detected_language": "en-IN"
+    }
+  },
+  {
+    "text": "demo return",
+    "label": "Demo return",
+    "language": "en-IN",
+    "example": false,
+    "plan": {
+      "mission": "return",
+      "zone": "all",
+      "robot_count": 2,
+      "robot_selection": "both",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): Return both robots to base.",
+      "detected_language": "en-IN"
+    }
+  },
+  {
+    "text": "demo hold",
+    "label": "Demo hold",
+    "language": "en-IN",
+    "example": false,
+    "plan": {
+      "mission": "hold",
+      "zone": "all",
+      "robot_count": 2,
+      "robot_selection": "both",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): Hold both robots at their current positions.",
+      "detected_language": "en-IN"
+    }
+  },
+  {
+    "text": "demo pause",
+    "label": "Demo pause",
+    "language": "en-IN",
+    "example": false,
+    "plan": {
+      "mission": "pause",
+      "zone": "all",
+      "robot_count": 0,
+      "robot_selection": "active",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): Pause the mission.",
+      "detected_language": "en-IN"
+    }
+  },
+  {
+    "text": "demo return_origin",
+    "label": "Demo return_origin",
+    "language": "en-IN",
+    "example": false,
+    "plan": {
+      "mission": "return_origin",
+      "zone": "all",
+      "robot_count": 0,
+      "robot_selection": "active",
+      "return_to_origin": true,
+      "summary": "Offline preset (not AI): Return to your starting positions.",
+      "detected_language": "en-IN"
+    }
+  },
+  {
+    "text": "demo resume",
+    "label": "Demo resume",
+    "language": "en-IN",
+    "example": false,
+    "plan": {
+      "mission": "resume",
+      "zone": "all",
+      "robot_count": 0,
+      "robot_selection": "active",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): Resume the paused mission.",
+      "detected_language": "en-IN"
+    }
+  },
+  {
+    "text": "demo replan",
+    "label": "Demo replan",
+    "language": "en-IN",
+    "example": false,
+    "plan": {
+      "mission": "replan",
+      "zone": "all",
+      "robot_count": 0,
+      "robot_selection": "active",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): Replan the route around the obstacle.",
+      "detected_language": "en-IN"
+    }
+  },
+  {
+    "text": "demo survey all",
+    "label": "Demo survey all",
+    "language": "en-IN",
+    "example": false,
+    "plan": {
+      "mission": "survey",
+      "zone": "all",
+      "robot_count": 2,
+      "robot_selection": "both",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): survey, all.",
+      "detected_language": "en-IN"
+    }
+  },
+  {
+    "text": "demo survey north",
+    "label": "Demo survey north",
+    "language": "en-IN",
+    "example": false,
+    "plan": {
+      "mission": "survey",
+      "zone": "north",
+      "robot_count": 1,
+      "robot_selection": "nearest",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): survey, north.",
+      "detected_language": "en-IN"
+    }
+  },
+  {
+    "text": "demo survey south",
+    "label": "Demo survey south",
+    "language": "en-IN",
+    "example": false,
+    "plan": {
+      "mission": "survey",
+      "zone": "south",
+      "robot_count": 1,
+      "robot_selection": "nearest",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): survey, south.",
+      "detected_language": "en-IN"
+    }
+  },
+  {
+    "text": "demo survey center",
+    "label": "Demo survey center",
+    "language": "en-IN",
+    "example": false,
+    "plan": {
+      "mission": "survey",
+      "zone": "center",
+      "robot_count": 1,
+      "robot_selection": "nearest",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): survey, center.",
+      "detected_language": "en-IN"
+    }
+  },
+  {
+    "text": "demo round_trip all",
+    "label": "Demo round_trip all",
+    "language": "en-IN",
+    "example": false,
+    "plan": {
+      "mission": "round_trip",
+      "zone": "all",
+      "robot_count": 2,
+      "robot_selection": "both",
+      "return_to_origin": true,
+      "summary": "Offline preset (not AI): round_trip, all.",
+      "detected_language": "en-IN"
+    }
+  },
+  {
+    "text": "demo round_trip north",
+    "label": "Demo round_trip north",
+    "language": "en-IN",
+    "example": false,
+    "plan": {
+      "mission": "round_trip",
+      "zone": "north",
+      "robot_count": 1,
+      "robot_selection": "nearest",
+      "return_to_origin": true,
+      "summary": "Offline preset (not AI): round_trip, north.",
+      "detected_language": "en-IN"
+    }
+  },
+  {
+    "text": "demo round_trip south",
+    "label": "Demo round_trip south",
+    "language": "en-IN",
+    "example": false,
+    "plan": {
+      "mission": "round_trip",
+      "zone": "south",
+      "robot_count": 1,
+      "robot_selection": "nearest",
+      "return_to_origin": true,
+      "summary": "Offline preset (not AI): round_trip, south.",
+      "detected_language": "en-IN"
+    }
+  },
+  {
+    "text": "demo round_trip center",
+    "label": "Demo round_trip center",
+    "language": "en-IN",
+    "example": false,
+    "plan": {
+      "mission": "round_trip",
+      "zone": "center",
+      "robot_count": 1,
+      "robot_selection": "nearest",
+      "return_to_origin": true,
+      "summary": "Offline preset (not AI): round_trip, center.",
+      "detected_language": "en-IN"
+    }
+  },
+  {
+    "text": "come back",
+    "label": "Clarification needed",
+    "language": "en-IN",
+    "example": false,
+    "plan": {
+      "mission": "none",
+      "zone": "all",
+      "robot_count": 0,
+      "robot_selection": "none",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): Clarification needed: do you want both robots to return to base, or visit a zone and return to their starting positions?",
+      "detected_language": "en-IN"
+    }
+  },
+  {
+    "text": "return",
+    "label": "Clarification needed",
+    "language": "en-IN",
+    "example": false,
+    "plan": {
+      "mission": "none",
+      "zone": "all",
+      "robot_count": 0,
+      "robot_selection": "none",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): Clarification needed: specify whether robots should return to base or perform a round trip to a named zone.",
+      "detected_language": "en-IN"
+    }
+  },
+  {
+    "text": "go",
+    "label": "Clarification needed",
+    "language": "en-IN",
+    "example": false,
+    "plan": {
+      "mission": "none",
+      "zone": "all",
+      "robot_count": 0,
+      "robot_selection": "none",
+      "return_to_origin": false,
+      "summary": "Offline preset (not AI): Clarification needed: please specify a supported destination zone (north, south, center, or all).",
+      "detected_language": "en-IN"
+    }
+  }
+]
