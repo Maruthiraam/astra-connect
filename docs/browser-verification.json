@@ -1,0 +1,125 @@
+{
+  "target": "https://astra-connect.vercel.app",
+  "browser": "Playwright Chromium",
+  "stats": {
+    "startTime": "2026-12-28T18:00:41.962Z",
+    "duration": 18287.907,
+    "expected": 11,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "tests": [
+    {
+      "title": "website loads without browser errors and first dual mission requires approval",
+      "passed": true,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 3934
+        }
+      ]
+    },
+    {
+      "title": "R2-only destination, pause/resume, and approved return to origin",
+      "passed": true,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1160
+        }
+      ]
+    },
+    {
+      "title": "dynamic obstacles replan, pause stays paused, hold cancels and reset restores",
+      "passed": true,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 925
+        }
+      ]
+    },
+    {
+      "title": "emergency stop latches motion and invalidates preview",
+      "passed": true,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 888
+        }
+      ]
+    },
+    {
+      "title": "invalid whole commands never execute, exact multilingual presets work offline",
+      "passed": true,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 2807
+        }
+      ]
+    },
+    {
+      "title": "map destinations and obstacle editing are functional and invalidate approval",
+      "passed": true,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1008
+        }
+      ]
+    },
+    {
+      "title": "visitors have isolated state and live mode is locked without paid requests",
+      "passed": true,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1177
+        }
+      ]
+    },
+    {
+      "title": "mobile has no horizontal overflow and completes first mission",
+      "passed": true,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1281
+        }
+      ]
+    },
+    {
+      "title": "mocked live proposal uses private auth and still requires human approval",
+      "passed": true,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 766
+        }
+      ]
+    },
+    {
+      "title": "late mocked live planning cannot restore a preview after emergency stop",
+      "passed": true,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 643
+        }
+      ]
+    },
+    {
+      "title": "malformed live plans and rate limits leave robots stationary with useful errors",
+      "passed": true,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 2512
+        }
+      ]
+    }
+  ],
+  "note": "Eight production demo scenarios plus three intercepted/mock live-mode scenarios; no paid API calls."
+}

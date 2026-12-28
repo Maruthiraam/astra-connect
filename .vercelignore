@@ -1,0 +1,9 @@
+ros2_ws/
+node_modules/
+.git/
+.env*
+__pycache__/
+*.pyc
+playwright-report/
+test-results/
+.vercel/

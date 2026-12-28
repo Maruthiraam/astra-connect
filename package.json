@@ -1,0 +1,14 @@
+{
+  "name": "astra-connect-public",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node tools/build-web.mjs",
+    "dev": "node tools/serve-web.mjs",
+    "test": "node --test web-tests/*.test.mjs",
+    "test:browser": "playwright test",
+    "check": "node --check web/app.mjs && node --check web/simulation.mjs && node --check api/sarvam.mjs"
+  },
+  "devDependencies": { "@playwright/test": "1.58.2" }
+}

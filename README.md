@@ -6,10 +6,39 @@ ASTRA Connect is a multilingual, approval-gated mission coordinator for two **si
 
 Built for the Sarvam Year-End Hackathon, Open Initiative track. **Simulation only: nothing here operates physical hardware.**
 
+## Public browser demo — no installation
+
+**[Launch ASTRA Connect → https://astra-connect.vercel.app](https://astra-connect.vercel.app)**
+
+The public Vercel website is a separate, browser-only demonstration. No account, API key, Python, ROS 2 or software installation is required. Each visitor has an isolated simulation; it does not connect to the developer's robotics workspace or physical hardware.
+
+### Your first mission in 30 seconds
+
+1. Open the website and select **Try demo**.
+2. Click **Both robots · round trip**, or use the default builder and **Preview mission**.
+3. Review the dashed routes and R1/R2 assignments. Neither robot moves yet.
+4. Click **Approve & execute**. R1 Scout visits north and R2 Support visits south, then each returns to its captured starting position.
+5. Try **Pause**, **Inject obstacle**, **Replan**, and **Resume**. **Emergency stop** latches motion off until **Reset**.
+
+For an individual mission, choose **R1 · Scout only** or **R2 · Support only** and a destination. Uncheck **Return to starting position** to stay at the destination; after completion, **Return to origin** creates a new approval-gated return proposal. Labeled map zones select destinations. **Edit obstacles** lets you toggle eligible grid cells.
+
+**Offline demo is free and deterministic, not AI.** It reuses 79 exact curated commands from `commands.py` and ports the standalone grid geometry and A* behavior from `mission.py`. Arbitrary/unsafe text is rejected rather than guessed. Once loaded, the simulator continues without network access; a fresh offline page load is not promised. Refreshing resets its in-memory state.
+
+**Live Sarvam AI is disabled on the public deployment.** The separate server-side endpoint supports Saaras v4 auto-detect transcription, Sarvam 105B mission proposals, and Bulbul v3 voice feedback, but requires explicit owner configuration, private operator authorization, an exact HTTPS origin and durable shared request budgets. No paid calls were made for this deployment. See [live-mode security and configuration](docs/LIVE_SARVAM.md).
+
+![Verified public ASTRA Connect website](docs/screenshots/desktop.png)
+
+![Browser mission-control dashboard with approval-gated route preview](docs/screenshots/dashboard.png)
+
+[Mobile arena screenshot](docs/screenshots/mobile.png) · [Deployment and verification details](docs/PUBLIC_WEB.md) · [Production HTTP evidence](docs/production-verification.json) · [Production browser-test evidence](docs/browser-verification.json)
+
+The comprehensive local Python, ROS 2, Gazebo and RViz2 documentation below remains applicable to the **local stack**, not the Vercel runtime.
+
 ![Gazebo simulation with two robots, zone markers, walls and an injected obstacle](evidence/gazebo_estop_obstacle_20261227.png)
 
 ## Contents
 
+- [Public browser demo](#public-browser-demo--no-installation)
 - [Why it exists](#why-it-exists)
 - [Try it in two minutes](#try-it-in-two-minutes)
 - [What is implemented](#what-is-implemented)

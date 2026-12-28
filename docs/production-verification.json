@@ -1,0 +1,77 @@
+{
+  "verifiedAt": "2026-12-28T18:01:38.381Z",
+  "origin": "https://astra-connect.vercel.app",
+  "checks": [
+    {
+      "path": "/",
+      "status": 200
+    },
+    {
+      "path": "/api/sarvam",
+      "status": 200
+    },
+    {
+      "path": "/api/sarvam",
+      "method": "POST",
+      "status": 503,
+      "paidAccess": "disabled"
+    },
+    {
+      "path": "/index.html",
+      "status": 200,
+      "matchesLocalBuild": true
+    },
+    {
+      "path": "/styles.css",
+      "status": 200,
+      "matchesLocalBuild": true
+    },
+    {
+      "path": "/app.mjs",
+      "status": 200,
+      "matchesLocalBuild": true
+    },
+    {
+      "path": "/simulation.mjs",
+      "status": 200,
+      "matchesLocalBuild": true
+    },
+    {
+      "path": "/icon.svg",
+      "status": 200,
+      "matchesLocalBuild": true
+    },
+    {
+      "path": "/presets.json",
+      "status": 200,
+      "matchesLocalBuild": true
+    },
+    {
+      "path": "/live-sarvam.txt",
+      "status": 200,
+      "matchesLocalBuild": true
+    },
+    {
+      "path": "/gazebo.png",
+      "status": 200,
+      "matchesLocalBuild": true
+    },
+    {
+      "path": "/mission.py",
+      "status": 404
+    },
+    {
+      "path": "/connect.py",
+      "status": 404
+    },
+    {
+      "path": "/.env",
+      "status": 404
+    },
+    {
+      "path": "/api/ros/commands",
+      "status": 404
+    }
+  ],
+  "paidCalls": 0
+}
