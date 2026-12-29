@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Readable } from 'node:stream';
 import handler, { createHandler, LIMITS, validatePlan } from '../api/sarvam.mjs';
+import { validatePlan as validateBrowserPlan } from '../web/simulation.mjs';
 
 // Every handler exercised below receives an explicit mock fetch. No network or paid API calls.
 const ENV = { LIVE_SARVAM_ENABLED: 'true', SARVAM_API_KEY: 'offline-provider-secret',
@@ -216,6 +217,7 @@ test('strict mission cross-field rules reject all malformed or unsafe provider e
     { ...PLAN, robot_selection: 'both' }, { ...PLAN, robot_count: 2 }, { ...PLAN, zone: 'all' },
     { ...PLAN, robot_count: 2, robot_selection: 'both' }, { ...PLAN, return_to_origin: true },
     { ...PLAN, mission: 'round_trip' }, { ...PLAN, mission: 'return', zone: 'all' },
+    { ...PLAN, mission: 'return_origin', zone: 'all', return_to_origin: true },
     { ...PLAN, mission: 'pause', zone: 'all' }, { ...PLAN, mission: 'none', zone: 'all' },
     { ...PLAN, robot_count: 0, robot_selection: 'active' }, { ...PLAN, detected_language: 'xx-IN' },
     ...[null, '', ' ', '\0', '\ud800', 'x'.repeat(1001)].map((summary) => ({ ...PLAN, summary }))];
@@ -237,6 +239,24 @@ test('strict mission cross-field rules reject all malformed or unsafe provider e
     ...['return', 'hold'].map((mission) => ({ ...PLAN, mission, zone: 'all', robot_count: 2, robot_selection: 'both' })),
     { ...PLAN, mission: 'none', zone: 'all', robot_count: 0, robot_selection: 'none' }])
     assert.deepEqual(validatePlan(plan), plan);
+});
+
+test('server and browser agree on every mission/zone/selection/count/return combination', () => {
+  const accepts = (validate, plan) => {
+    try { validate(plan); return true; } catch { return false; }
+  };
+  for (const mission of ['survey', 'round_trip', 'return', 'return_origin', 'pause', 'hold', 'resume', 'replan', 'none']) {
+    for (const zone of ['all', 'north', 'south', 'center']) {
+      for (const robot_selection of ['nearest', 'r1', 'r2', 'both', 'active', 'none']) {
+        for (const robot_count of [0, 1, 2]) {
+          for (const return_to_origin of [false, true]) {
+            const plan = { ...PLAN, mission, zone, robot_selection, robot_count, return_to_origin };
+            assert.equal(accepts(validatePlan, plan), accepts(validateBrowserPlan, plan), JSON.stringify(plan));
+          }
+        }
+      }
+    }
+  }
 });
 
 test('malformed provider JSON/envelopes, unsafe finish reasons and duplicate plan keys are sanitized', async () => {

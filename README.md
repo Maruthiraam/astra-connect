@@ -12,7 +12,7 @@ Built for the Sarvam Year-End Hackathon, Open Initiative track. **Simulation onl
 
 The public Vercel website is a separate, browser-only demonstration. No account, API key, Python, ROS 2 or software installation is required. Each visitor has an isolated simulation; it does not connect to the developer's robotics workspace or physical hardware.
 
-### Your first mission in 30 seconds
+### Your first mission
 
 1. Open the website and select **Try demo**.
 2. Click **Both robots · round trip**, or use the default builder and **Preview mission**.
@@ -32,7 +32,18 @@ For an individual mission, choose **R1 · Scout only** or **R2 · Support only**
 
 [Mobile arena screenshot](docs/screenshots/mobile.png) · [Deployment and verification details](docs/PUBLIC_WEB.md) · [Production HTTP evidence](docs/production-verification.json) · [Production browser-test evidence](docs/browser-verification.json)
 
-The comprehensive local Python, ROS 2, Gazebo and RViz2 documentation below remains applicable to the **local stack**, not the Vercel runtime.
+### Key design contributions
+
+- **Language proposes; humans authorize.** Structured mission validation and a visible approval gate separate interpretation from execution; the model never drives motors.
+- **Explicit fleet assignment.** R1, R2, nearest or both, with no silent expansion of a single-robot request.
+- **Deterministic, inspectable execution.** A* routes, obstacle replanning, captured-origin round trips, telemetry and an event log expose what the simulator actually does.
+- **Free public access without an open paid proxy.** Isolated browser sessions and exact multilingual presets work without credentials; optional live access is private and budget-gated.
+
+These are implemented design choices, not claims of research novelty, certified safety or measured superiority.
+
+**For judges and first-time testers:** [three-minute public-demo walkthrough](DEMO_SCRIPT.md) · [submission checklist and genuine-feedback protocol](docs/EVALUATION.md) · [current checkpoint verification](docs/EVALUATION_VERIFICATION.md).
+
+The comprehensive local Python, ROS 2, Gazebo and RViz2 documentation below remains applicable to the **local stack**, not the Vercel runtime. In particular, local button labels, axis orientation, approval-token expiry and Gazebo stop behavior differ. On the public website North is drawn at the top and Emergency stop requires **Reset**.
 
 ![Gazebo simulation with two robots, zone markers, walls and an injected obstacle](evidence/gazebo_estop_obstacle_20261227.png)
 
@@ -368,7 +379,7 @@ Other limitations:
 - Gazebo shows slow idle creep despite zero velocity commands. Earlier notes report about 1.24 m over 16 minutes; no dedicated evidence file for that figure was found.
 - Repeated missions can accumulate position offset, since each captures the current position.
 - Gazebo Classic 11 is past end of life (January 2025).
-- The server is for local use, not public deployment.
+- The Python `connect.py` server is for local use, not public deployment. The separate browser website and gated Node function are the public deployment.
 
 ## Possible applications
 
@@ -496,10 +507,10 @@ python3 -m unittest -v
 `python3 verify_live.py` makes **billable** API calls.
 
 - **Platforms:** standalone needs Python 3.10+ (CI runs on Ubuntu with 3.10 and 3.12); the full simulation targets Ubuntu 22.04 with Humble. Other systems are untested.
-- **Dependencies:** standalone uses only the Python standard library. ROS dependencies are listed in [`package.xml`](ros2_ws/src/astra_connect_sim/package.xml); apt versions are not pinned. Node is only for the dashboard tests.
+- **Dependencies:** standalone uses only the Python standard library. ROS dependencies are listed in [`package.xml`](ros2_ws/src/astra_connect_sim/package.xml); apt versions are not pinned. Node.js 22+ also builds and tests the public website and runs its optional serverless Sarvam endpoint; it is not required to run the standalone Python demo.
 - **Contributing:** no formal guide yet. Open an issue or pull request, add tests for behaviour changes, and never commit keys or audio.
 - **License:** there is **no `LICENSE` file**. The ROS package metadata says MIT, but that does not clearly license the whole repository.
 
-The [demo script](DEMO_SCRIPT.md) predates the current dashboard, so some steps no longer match. No demo video link is published here.
+The [demo script](DEMO_SCRIPT.md) starts with a current, no-cost three-minute public-browser walkthrough and retains the older local-stack script as a clearly labeled archive. No demo video link is published here.
 
 Sarvam API docs: [speech to text](https://docs.sarvam.ai/api-reference/speech-to-text/transcribe) · [chat completions](https://docs.sarvam.ai/api-reference/chat/chat-completions-v2) · [text to speech](https://docs.sarvam.ai/api-reference/text-to-speech/convert)

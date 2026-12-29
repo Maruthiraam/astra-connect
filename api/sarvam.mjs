@@ -266,7 +266,7 @@ export function validatePlan(plan) {
     if (selection === 'both' && count !== 2) invalid();
     if (selection === 'active' && (count !== 0 || !['pause', 'resume', 'replan', 'return_origin'].includes(kind))) invalid();
     if (['survey', 'round_trip'].includes(kind) && (count === 0 || (count === 1 && zone === 'all') || (count === 2 && zone !== 'all'))) invalid();
-    if (['return', 'hold'].includes(kind) && selection === 'nearest') invalid();
+    if (['return', 'return_origin', 'hold'].includes(kind) && selection === 'nearest') invalid();
     if (['pause', 'resume', 'replan'].includes(kind) && !['active', 'both', 'r1', 'r2'].includes(selection)) invalid();
   }
   // No selected_robots, motion instructions or other provider-controlled extensions are accepted.

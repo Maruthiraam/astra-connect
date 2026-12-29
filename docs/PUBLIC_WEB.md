@@ -1,6 +1,10 @@
 # Public website deployment
 
-## Verified production
+## Current evaluation follow-up
+
+PR #1 was already merged as `f905870c94de443c9c5f11c5fcb1ecd28ab8ba1d` when the deployment checkpoint was resumed. See [current verification](EVALUATION_VERIFICATION.md), the [submission and stranger-testing guide](EVALUATION.md), and the [three-minute walkthrough](../DEMO_SCRIPT.md). The sections below preserve the original deployment record; their test counts and deployment-specific URL are historical.
+
+## Original verified production
 
 - Public website: **https://astra-connect.vercel.app**
 - Vercel project: `astra-connect`, scope `hare-shri-raams-projects`.

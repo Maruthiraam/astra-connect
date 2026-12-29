@@ -49,6 +49,40 @@ test('late mocked live planning cannot restore a preview after emergency stop', 
   await expect(page.locator('[data-robot="R1"]')).toHaveAttribute('data-position', '1,1');
 });
 
+test('delayed speech explicitly describes a request-time snapshot, not current telemetry', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.audioPlays = 0;
+    window.Audio = class {
+      play() { window.audioPlays += 1; return Promise.resolve(); }
+      pause() {}
+      removeAttribute() {}
+      load() {}
+    };
+  });
+  let release;
+  const pending = new Promise(resolve => { release = resolve; });
+  let requestSeen;
+  const seen = new Promise(resolve => { requestSeen = resolve; });
+  let spoken;
+  await prepare(page, async route => {
+    spoken = route.request().postDataJSON();
+    requestSeen(); await pending;
+    await route.fulfill({ json: { audio: 'AA==', language: 'en-IN' } });
+  });
+  await page.locator('#preview').click(); await page.locator('#approve').click();
+  await page.getByRole('button', { name: 'Speak status snapshot', exact: true }).click();
+  await seen;
+  expect(spoken.action).toBe('speak');
+  expect(spoken.text).toContain('Snapshot when requested, not a live update.');
+  const captured = spoken.text.match(/R1: [^,]+, position \((\d+), (\d+)\)\./);
+  expect(captured).not.toBeNull();
+  await page.clock.runFor(1000);
+  await expect(page.locator('[data-robot="R1"]')).not.toHaveAttribute('data-position', `${captured[1]},${captured[2]}`);
+  release();
+  await expect.poll(() => page.evaluate(() => window.audioPlays)).toBe(1);
+  await expect(page.locator('#feedback')).toContainText('snapshot captured when requested, not live telemetry');
+});
+
 test('malformed live plans and rate limits leave robots stationary with useful errors', async ({ page }) => {
   await prepare(page, route => route.fulfill({ json: { plan: { ...plan, speed: 100 } } }));
   await page.locator('#compile').click(); await expect(page.locator('#feedback')).toHaveClass('error');

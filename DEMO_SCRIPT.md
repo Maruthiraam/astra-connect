@@ -1,7 +1,56 @@
-# Astra Connect — 3-Minute Hackathon Demonstration Script
+# ASTRA Connect — three-minute public demonstration
 
-**Track:** Sarvam Year-End Hackathon · Open Initiative  
-**Goal:** Show multilingual speech input → Sarvam structured mission compilation → human approval → autonomous navigation → dynamic obstacle avoidance → return to mission origin → emergency safety → localized voice feedback.
+**Open:** https://astra-connect.vercel.app
+
+**Mode:** Offline demo / FREE. No installations, microphone, credentials or paid calls.
+
+**Preparation:** Use a fresh browser tab, confirm Ready and Live Sarvam AI LOCKED, and keep the page visible. On mobile, scroll between the composer and the arena/controls. Rehearse once without hiding failures. The timeline is a presenter schedule, not a measured first-user completion time.
+
+## 0:00–0:25 — Purpose and boundaries
+
+Show the landing page and select **Try demo**.
+
+> “ASTRA Connect is an approval-gated coordinator for two simulated robots. Language interpretation is separate from execution: a person reviews the mission, and deterministic code plans the route. This public version is a browser simulation, not physical hardware. Today's free commands are curated presets, not live AI.”
+
+## 0:25–0:50 — Preview is not execution
+
+Select **Both robots · round trip**. Point out R1 → north, R2 → south and the dashed routes. Do not approve immediately; show that both remain at their bases. Explain that each assigned robot returns to the position captured when the mission starts. Then select **Approve & execute**.
+
+## 0:50–1:20 — Obstacle recovery without releasing pause
+
+While moving, select **Pause**, **Inject obstacle**, then **Replan**. Show that positions stay fixed while routes update and the replan counter increases. Select **Resume** and watch for **Completed**, both origins and 100% progress.
+
+If the mission is blocked, show the actual status and explain recovery rather than claiming completion. Remove an editable obstacle and Replan, or Reset and demonstrate a fresh route. Sequential A* is not a completeness-guaranteed multi-agent planner.
+
+## 1:20–1:55 — One robot, explicit return
+
+Select **Reset**. Choose **R2 · Support only**, **South zone**, and uncheck **Return to starting position**. Select **Preview mission**, review that R1 stays stationary, then **Approve & execute**. After Completed, select **Return to origin**. It creates a new proposal, not instant movement; approve it and show R2 returning while R1 stays still.
+
+## 1:55–2:25 — Latched stop and refusal
+
+Reset, select **Both robots · round trip**, approve, and press **Emergency stop** while moving. Show **Emergency stopped**, cleared assignments and disabled Resume. Explain that Reset is required. Reset; enter `come back` and choose **Preview command**. Show the clarification/error and absence of an executable proposal; do not claim the system inferred a destination.
+
+## 2:25–2:45 — Multilingual boundary and Sarvam roles
+
+Select **தமிழ் · North & return** and inspect its proposal without claiming a live model call. Select **Discard proposal**, then **Live Sarvam AI LOCKED** to show the disabled notice.
+
+> “Optional private live mode uses Saaras v4 for transcription, Sarvam 105B for structured proposals and Bulbul v3 for explicitly labeled status snapshots. Provider keys stay server-side; private operator authorization and shared budgets gate paid requests. It is disabled today. Mocked tests do not establish real speech accuracy.”
+
+## 2:45–3:00 — Evidence and next step
+
+Show the README's public link, screenshots and [current verification](docs/EVALUATION_VERIFICATION.md). Distinguish public grid checks from historical local ROS/Gazebo evidence. Close with: “No physical safety certification or real deployment is claimed. We are now collecting consented first-use feedback about clarity, approval and recovery.” Use the [feedback protocol](docs/EVALUATION.md); do not imply that participants have already been tested.
+
+**Recording checklist:** hide credentials and notifications; show the real outcome; keep the public URL visible at least once; disclose any cut or accelerated segment; verify the final video is accessible before attaching it. No video URL is claimed until a real recording is published.
+
+---
+
+## Historical local-stack script — retained for reference only
+
+**Not the current public-demo instructions.** The archive below predates auto-language detection and later verification: its language-dropdown step, selected-language wording and test counts are obsolete. It also describes optional paid/local tooling not enabled by this walkthrough. Consult the current README before using that stack; a paid trial requires separate owner approval. The original text is retained to preserve documentation history.
+
+**Historical track:** Sarvam Year-End Hackathon · Open Initiative
+
+**Historical goal:** Show multilingual speech input → Sarvam structured mission compilation → human approval → autonomous navigation → dynamic obstacle avoidance → return to mission origin → emergency safety → localized voice feedback.
 
 ---
 

@@ -312,13 +312,13 @@ $('speak').onclick = async () => {
   const state = fleet.snapshot();
   const language = voiceLanguages.has(detectedLanguage) ? detectedLanguage : 'en-IN';
   try {
-    const result = await paidRequest({ action: 'speak', text: `Simulation status: ${state.status}. ${state.robots.map(robot => `${robot.id}: ${robot.status}, position ${position(robot.pos)}.`).join(' ')}`, language });
+    const result = await paidRequest({ action: 'speak', text: `Snapshot when requested, not a live update. Simulation status: ${state.status}. ${state.robots.map(robot => `${robot.id}: ${robot.status}, position ${position(robot.pos)}.`).join(' ')}`, language });
     if (requestEpoch !== epoch) return;
     const bytes = Uint8Array.from(atob(result.audio), char => char.charCodeAt(0));
     audioURL = URL.createObjectURL(new Blob([bytes], { type: 'audio/wav' }));
     audio = new Audio(audioURL); audio.onended = stopAudio;
     await audio.play();
-    if (requestEpoch === epoch) message(`Voice feedback language: ${result.language}.${language !== detectedLanguage ? ' Unsupported detected language; using English fallback.' : ''}`);
+    if (requestEpoch === epoch) message(`Speaking the snapshot captured when requested, not live telemetry. Voice feedback language: ${result.language}.${language !== detectedLanguage ? ' Unsupported detected language; using English fallback.' : ''}`);
   } catch (error) { if (requestEpoch === epoch) { stopAudio(); message(error.message, true); } }
 };
 document.addEventListener('visibilitychange', () => {
