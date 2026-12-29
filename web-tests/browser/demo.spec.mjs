@@ -40,6 +40,27 @@ test('website loads without browser errors and first dual mission requires appro
   expect(errors).toEqual([]);
 });
 
+test('navigation and setup sections are reachable on desktop and mobile', async ({ page }) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const [name, id] of [['How it works', 'how-it-works'], ['Technology', 'technology'], ['Setup', 'setup']]) {
+      const link = page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name, exact: true });
+      // Small layouts retain in-page sections even when the compact header hides navigation.
+      if (await link.isVisible()) {
+        await link.click();
+        await expect(page).toHaveURL(new RegExp(`#${id}$`));
+      }
+      await page.locator(`#${id}`).scrollIntoViewIfNeeded();
+      await expect(page.locator(`#${id}`)).toBeInViewport();
+    }
+    await page.getByText('04 · Honest limitations', { exact: true }).click();
+    await expect(page.getByText('This is a grid simulation, not a physical safety certification.', { exact: false })).toBeVisible();
+    await page.getByText('04 · Honest limitations', { exact: true }).click();
+    await page.getByRole('link', { name: 'Try demo' }).click();
+    await expect(page).toHaveURL(/#demo$/);
+  }
+});
+
 test('R2-only destination, pause/resume, and approved return to origin', async ({ page }) => {
   await page.locator('#robot-select').selectOption('r2');
   await page.locator('#zone-select').selectOption('south');
@@ -118,7 +139,7 @@ test('visitors have isolated state and live mode is locked without paid requests
   expect(await pos(other, 'R1')).toBe('1,1'); expect(paid).toEqual([]); await context.close();
 });
 
-test('mobile has no horizontal overflow and completes first mission', async ({ page }) => {
+test('mobile has no horizontal overflow and completes first mission', async ({ page }, testInfo) => {
   for (const width of [360, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 844 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -126,5 +147,5 @@ test('mobile has no horizontal overflow and completes first mission', async ({ p
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator('[data-example="0"]').click(); await approve(page); await completed(page);
   await page.locator('#demo').scrollIntoViewIfNeeded();
-  await page.screenshot({ path: 'docs/screenshots/mobile.png', fullPage: true });
+  await page.screenshot({ path: testInfo.outputPath('mobile.png'), fullPage: true });
 });
