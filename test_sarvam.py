@@ -79,6 +79,52 @@ class TestSarvam(unittest.TestCase):
                 lambda: self.api.transcribe(self.audio, "audio/wav", "ta-IN"),
                 lambda: self.api.speak("வணக்கம்", "ta-IN")]
 
+    def test_call_limit_counts_all_services_and_blocks_before_network(self):
+        api = Sarvam('dummy-offline-key', max_calls=3)
+        self.respond(completion())
+        api.plan('Go north')
+        self.respond({'transcript': 'Go north', 'language_code': 'en-IN'})
+        api.transcribe(self.audio, 'audio/wav')
+        self.respond({'audios': [base64.b64encode(self.audio).decode()]})
+        api.speak('Fleet ready', 'en-IN')
+        with self.assertRaisesRegex(Rejected, 'Local Sarvam call limit reached'):
+            api.speak('Fleet ready', 'en-IN')
+        self.assertEqual(self.urlopen.call_count, 3)
+        self.assertEqual(api.attempted_calls, 3)
+
+    def test_call_limit_counts_failures_but_not_invalid_local_inputs(self):
+        api = Sarvam('dummy-offline-key', max_calls=1)
+        with self.assertRaises(Rejected):
+            api.transcribe(b'', 'audio/wav')
+        self.assertEqual(api.attempted_calls, 0)
+        self.urlopen.side_effect = urllib.error.URLError('private-secret')
+        with self.assertRaisesRegex(Rejected, 'Could not reach Sarvam'):
+            api.speak('Fleet ready', 'en-IN')
+        with self.assertRaisesRegex(Rejected, 'No request sent'):
+            api.speak('Fleet ready', 'en-IN')
+        self.assertEqual(self.urlopen.call_count, 1)
+
+    def test_call_limit_is_atomic_and_zero_disables_network(self):
+        from concurrent.futures import ThreadPoolExecutor
+        api = Sarvam('dummy-offline-key', max_calls=2)
+        self.urlopen.side_effect = lambda *a, **kw: io.BytesIO(b'{}')
+        def attempt(_):
+            try:
+                api.call('/v2/chat/completions', {})
+                return True
+            except Rejected:
+                return False
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            results = list(pool.map(attempt, range(20)))
+        self.assertEqual(sum(results), 2)
+        self.assertEqual(self.urlopen.call_count, 2)
+        with self.assertRaisesRegex(Rejected, 'No request sent'):
+            Sarvam('dummy-offline-key', max_calls=0).call('/v2/chat/completions', {})
+        self.assertEqual(self.urlopen.call_count, 2)
+        for limit in (-1, True, 1.5, '2'):
+            with self.subTest(limit=limit), self.assertRaises(ValueError):
+                Sarvam('dummy-offline-key', max_calls=limit)
+
     def test_plan_http_utf8_schema(self):
         self.respond(completion())
         self.assertEqual(self.api.plan("வடக்குப் பகுதிக்குச் செல்", "ta-IN"), mission())
@@ -190,6 +236,23 @@ class TestSarvam(unittest.TestCase):
                     self.assertIsNone(raised.exception.__cause__)
         self.urlopen.side_effect = None
 
+    def test_http_errors_have_actionable_status_specific_messages(self):
+        cases={401:'authentication',403:'authentication',402:'credits are exhausted',
+               429:'rate limit or quota',500:'temporarily unavailable',503:'temporarily unavailable',
+               400:'supported language',422:'supported language'}
+        for service in self.services():
+            for code,expected in cases.items():
+                with self.subTest(code=code):
+                    self.urlopen.side_effect=urllib.error.HTTPError(
+                        'https://private-secret',code,'private-secret',{},io.BytesIO(b'private-secret'))
+                    with self.assertRaisesRegex(Rejected,expected) as raised:
+                        service()
+                    self.assertNotIn('private-secret',str(raised.exception))
+        self.urlopen.side_effect=urllib.error.URLError('private-secret')
+        with self.assertRaisesRegex(Rejected,'Could not reach Sarvam'):
+            self.api.speak('Hello','en-IN')
+        self.urlopen.side_effect=None
+
     def test_invalid_wire_responses_for_all_services(self):
         for service in self.services():
             for raw in (b"not json private-secret", b"\xff", b"null", b"[]", b"42", b'"text"',
@@ -231,12 +294,23 @@ class TestSarvam(unittest.TestCase):
             self.assertEqual(self.api.plan("Request interpreted by mocked model", "en-IN"), mission(kind, zone))
         # These assert prompt wiring only, NOT translation or model accuracy.
         for text in ("Tamil", "Hindi", "Kannada", "Telugu", "Malayalam", "code-mixing",
-                     "nearest reachable robot", "captured at this mission's start",
+                     "nearest reachable robot", "preserve an explicit r1 or r2 request exactly",
+                     "Zone A, Zone B or Zone C have NO mapping", "Send Robot 1 to Zone B and return => none",
+                     "captured at this mission's start",
                      "Do not go north => none", "Visit the kitchen => none",
                      "Go south and come back => round_trip", "Never classify a round-trip",
                      "Resume the paused mission => resume", "Replan when an obstacle appears => replan",
                      "வடக்குப்", "उत्तर", "ಉತ್ತರ", "ఉత్తర", "വടക്കോട്ട്"):
             self.assertIn(text, PROMPT)
+        self.assertNotIn('Do not promise a particular robot',PROMPT)
+
+    def test_unknown_zone_model_output_is_not_mapped(self):
+        self.respond(completion(mission('round_trip','Zone B',1,'r1',True)))
+        with self.assertRaisesRegex(Rejected,'Invalid mission response; nothing moved'):
+            self.api.plan('Send Robot 1 to Zone B and return','en-IN')
+        clarification=mission('none','all')
+        self.respond(completion(clarification))
+        self.assertEqual(self.api.plan('Send Robot 1 to Zone B and return','en-IN'),clarification)
 
     def test_invalid_transcriptions(self):
         for out in (None, [], {}, {"transcript": None}, {"transcript": []}, {"transcript": " "},

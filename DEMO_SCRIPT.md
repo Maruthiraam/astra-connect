@@ -1,62 +1,71 @@
-# Astra Connect — 3-Minute Hackathon Demonstration Script
+# ASTRA Connect — two-minute final recording
 
-**Track:** Sarvam Year-End Hackathon · Open Initiative  
-**Goal:** Show multilingual speech input → Sarvam structured mission compilation → human approval → autonomous navigation → dynamic obstacle avoidance → return to mission origin → emergency safety → localized voice feedback.
+**Simulation only. Record genuine local footage, not the public preview as live AI.**
+The separate original voxel explainer may precede this footage; label it an illustration. Do not let it replace evidence of microphone capture, Sarvam interpretation or actual Gazebo movement.
 
----
+## Launch once, before recording
 
-## Pre-demo setup (before recording)
+Use the URL printed by the running launcher (the recovery tests use **http://127.0.0.1:8787**); do not launch a duplicate. Check its mode: `--demo` deliberately disables live speech. Stop the owned offline launcher before launching the live stack below. Never run two control bridges in one ROS domain.
 
-1. Launch everything with one command (auto-detects port, ROS 2 Humble, Gazebo Classic 11, RViz2, and display):
-   - **Live Sarvam + Gazebo + RViz2 (recommended for final video):** Export `SARVAM_API_KEY` privately in a terminal off-camera, then run `./start_astra.sh --live`.
-   - **Offline demo + Gazebo + RViz2 (no API key needed):** Run `./start_astra.sh` and state clearly on camera that mission presets are offline curated phrases.
-   - **Standalone 2-D grid only:** Run `./start_astra.sh --standalone`.
-2. Open the printed URL (default `http://127.0.0.1:8770`) at desktop width alongside Gazebo Classic and RViz2. Confirm the header shows `LIVE GAZEBO · gazebo_classic` (or `Standalone 2-D grid`) and `Ready`.
-3. Do **not** show any terminal containing API keys or credentials.
+Fresh launch from a desktop Bash terminal:
 
----
+```bash
+cd ~/Projects/astra-connect
+# Only if the ignored .env does not already exist; hidden input, off-camera:
+python3 tools/configure_sarvam.py
+export GAZEBO_MASTER_URI=http://127.0.0.1:11366
+export GAZEBO_MODEL_DATABASE_URI=""
+# Only after approving this paid-request allowance:
+export SARVAM_MAX_CALLS=6
+./start_astra.sh --live --ros --port 8787 --domain 66
+```
 
-## Script timeline (3:00 total)
+The helper deliberately refuses to overwrite an existing `.env`. For an already-configured machine skip that helper. The launcher prints its actual port and logs directory. Ctrl+C stops only its own stack. On another installation build first:
 
-### 0:00 – 0:25 | Problem & Safety Architecture
-- **Show:** Astra Connect dashboard header, Interactive Fleet Map, and ROS 2 / Gazebo Bridge panel.
-- **Say:**  
-  *"Astra Connect is a multilingual, approval-gated mission coordinator for multi-robot fleets. Instead of letting an LLM directly drive motors, it compiles spoken Indian-language intent into a strictly validated mission proposal, previews robot assignments, and waits for explicit human approval before executing deterministic A\* navigation."*
+```bash
+source /opt/ros/humble/setup.bash
+cd ~/Projects/astra-connect/ros2_ws
+colcon build --symlink-install
+```
 
-### 0:25 – 0:55 | Multilingual Speech Input & Sarvam Compilation
-- **Action:**
-  1. Select **தமிழ் (ta-IN)** (or Hindi/Kannada/Telugu/Malayalam).
-  2. Click **Record voice** and speak: *"வடக்கு பகுதிக்குச் சென்று திரும்பி வா"* (or *"North zone ku poi thirumbi va"*). *(In offline mode, click the **Code-mixed TA/EN** quick scenario prompt.)*
-  3. Review the Saaras v4 transcript in the text box.
-  4. Click **Compile mission**.
-- **Point out:** Sarvam 105B returns `{mission: "round_trip", zone: "north", summary: "..."}` — **not** immediate return-to-base (`return`). Highlight the deterministic assignment preview: *"R1 (closest) → north (10,1); R2 → standby. Then each assigned robot returns to its position captured at approval."*
+Before capture: close the key-entry terminal, show dashboard + Gazebo/RViz2, confirm **Sarvam live**, **LIVE GAZEBO**, fresh R1/R2 telemetry and `Ready`. Select the actual microphone, allow browser permission, test speaker volume and screen-recording audio. Avoid simultaneous control from another browser or verification script.
 
-### 0:55 – 1:15 | Clarification & Safety Refusal Check
-- **Action:** Briefly click **Reject / Discard**, then click **Ambiguous check** (`Come back`) and **Compile mission**.
-- **Point out:** The review card turns amber (**Clarification Needed**), `mission` is `none`, and **Approve & deploy** is disabled. Ambiguous or negated requests never execute an unsafe mission. Click **Reject / Discard**.
+## Exact live command
 
-### 1:15 – 2:05 | Approval, Autonomous Navigation & Dynamic Obstacle Replanning
-- **Action:**
-  1. Select **Round trip** preset (all zones) → **Compile mission** → **Approve & deploy**.
-  2. Wait ~1 second until both `R1` and `R2` are moving outbound.
-  3. Click **Inject obstacle**.
-  4. Point to the hatched orange obstacle on the fleet map, the updated dashed A\* replanned paths, and the live event log entry.
-  5. *(Optional)* If Gazebo + RViz2 are open, show both namespaced robots (`/r1`, `/r2`) physically driving around the spawned obstacle and streaming live `/odom` and `/scan` markers back to the dashboard.
-- **Say:**  
-  *"Notice the outbound phase badges, recorded trajectories, and dynamic obstacle marker. On the next tick, A\* recomputes collision-checked routes around the injected obstacle while checking robot-to-robot separation."*
+Default language: **Automatic detection**. For a clear English baseline say:
 
-### 2:05 – 2:30 | Return to Mission Origin & Emergency Stop
-- **Action:**
-  1. Let both robots reach `north (10,1)` and `south (10,6)`, transition to **`returning`**, display the dashed white **origin rings**, and finish at **`Completed`** back at their individual starting positions.
-  2. Start a second short mission (e.g., `Survey all`) and click **EMERGENCY STOP** mid-run.
-- **Point out:** **E-STOP** immediately halts both robots, clears goals and pending approvals, logs `EMERGENCY STOP` in red, and does not require a confirmation dialog.
+> Send only robot one to the north zone, then return it to its starting position. Keep robot two stationary.
 
-### 2:30 – 2:50 | Localized Voice Feedback (Bulbul v3)
-- **Action:** Click **Speak fleet status** (live mode only).
-- **Say:**  
-  *"Bulbul v3 reads back status derived directly from the verified fleet snapshot in the operator's selected language — never a hallucinated completion claim."*
+For a Hindi/English code-mixed take, a speaker fluent in that mix can say:
 
-### 2:50 – 3:00 | Verification & Limitations Close
-- **Show:** `README.md` verified test section (`46/46` offline tests, `15/15` Checkpoint 2 live API checks, ROS 2 Humble + Gazebo Classic 11 headless verification).
-- **Say:**  
-  *"Everything runs reproducibly offline or with live Sarvam models, with optional ROS 2 Humble and Gazebo Classic 11 integration. It is simulation-only — no physical hardware commands."*
+> Sirf robot two ko south zone mein bhejo, phir usi starting position par wapas lao.
+
+These are test instructions, not claims that a particular human recording passed. Keep the unedited transcript visible. If recognition is wrong, show the failure or record a clearly identified new take; do not present edited text as successful untouched STT.
+
+## 2:00 live-footage timeline
+
+| Time | Genuine on-screen action | Narration |
+|---|---|---|
+| 0:00–0:10 | Show local dashboard and Gazebo, both robots stationary. | “ASTRA Connect turns multilingual speech into a reviewed mission for two simulated robots. AI proposes; a person approves.” |
+| 0:10–0:25 | Click **Record voice**, speak the command above, then **Stop recording**. Show local recording playback and actual Saaras transcript. | “Saaras v4 transcribes my microphone recording. I can inspect the recognized speech before it controls anything.” |
+| 0:25–0:40 | **Compile mission** once. Show selected robot, `round_trip`, destination and return requirement; click **Approve & deploy** only if correct. | “Sarvam 105B produces this validated plan. Only R1 is selected; R2 stays idle. Nothing moves before approval.” |
+| 0:40–1:35 | Keep Gazebo and dashboard visible throughout outbound → returning → done. Briefly Pause/Resume only if timing permits. | “The deterministic ROS 2 controller follows A* routes. These positions come from Gazebo odometry, not an animated prediction. It reaches the destination and returns to the position captured at approval.” |
+| 1:35–1:50 | Wait for actual `Completed`, then click **Speak fleet status**, or capture already-enabled automatic feedback. | “Bulbul v3 speaks the observed fleet status. Completion is not announced until telemetry confirms it.” |
+| 1:50–2:00 | Show Emergency Stop and limitations; if pressed after completion, describe it only as a latched stop. | “Emergency stop clears goals. Dashboard loss also stops motion through a steady-clock watchdog. This is simulation, not physical robot hardware.” |
+
+**Do not cut before actual return to origin to meet a timestamp.** If latency or motion exceeds the window, retain the full take, or explicitly label any time compression. A shorter original intro is preferable to fabricated completion. Do not play music over the speech evidence.
+
+For bounded verification leave **Speak mission status changes** off. Click **Speak fleet status** once after telemetry confirms completion. One compilation may use several provider requests; `SARVAM_MAX_CALLS` counts all requests, including failures, rather than UI clicks. If the allowance is exhausted, stop and obtain approval before any new allowance or restart. A six-request cap does not guarantee two complete speech trials.
+
+## Short safety appendix, if time remains
+
+After the full live trip, select **Use offline presets (no API calls)** and visibly label this separate safety test as offline planning + live Gazebo. Click **Survey all → Compile mission → Approve & deploy**, wait for real movement, then **EMERGENCY STOP**. Press **Resume**: it must remain Held. **Reset** clears the latch but does not teleport robots. Do not claim a moving-stop test when the robots were already stationary.
+
+## Recording and submission checks
+
+- Include actual microphone audio and browser Bulbul playback; a valid WAV file alone does not prove audible output.
+- Keep keys, `.env`, authentication prompts and private information out of frame.
+- Show selected and unselected robots, destination arrival, return and real completion.
+- Inspect the exported video, upload it, and test the view link signed out.
+- [SUBMISSION.md](SUBMISSION.md) is a historical submission worksheet; its December 2026 deadlines are not current instructions. Confirm any submission requirements independently. The public preview remains separate from the local robotics application.
+- If any live stage fails, retain the failed evidence and state the limitation rather than substituting mock responses.

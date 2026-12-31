@@ -19,6 +19,8 @@ jobs:
         run: python -m unittest -v
       - name: Python syntax
         run: python -m compileall -q connect.py commands.py mission.py sarvam_client.py ros_telemetry.py verify_live.py
+      - name: Dashboard behavior regressions (mocked browser and providers)
+        run: node test_dashboard.js
       - name: Dashboard JavaScript syntax
         run: |
           python - <<'PY'

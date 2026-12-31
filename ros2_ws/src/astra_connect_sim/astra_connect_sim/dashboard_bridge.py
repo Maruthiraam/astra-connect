@@ -26,6 +26,7 @@ class DashboardBridge(Node):
         self.pause_pub = self.create_publisher(Bool, "/astra_connect/pause", 10)
         self.obs_pub = self.create_publisher(String, "/astra_connect/obstacle_cmd", 10)
         self.reset_pub = self.create_publisher(Empty, "/astra_connect/reset_cmd", 10)
+        self.heartbeat_pub = self.create_publisher(Empty, "/astra_connect/dashboard_heartbeat", 1)
 
         self.create_subscription(String, "/astra_connect/fleet_status", self.on_ros_status, 10)
         self.create_timer(0.2, self.poll_commands)
@@ -79,6 +80,7 @@ class DashboardBridge(Node):
                     "replans": int(st.get("replans", 0)),
                     "last_event": st.get("last_event", ""),
                     "robots": st.get("robots", {}),
+                    "active_robots": st.get("active_robots", []),
                     "obstacles": st.get("dynamic_obstacles", []),
                 },
             )
@@ -92,9 +94,12 @@ class DashboardBridge(Node):
         except Exception:
             self.token = None
             return
-        if not data:
+        if not isinstance(data, dict) or not isinstance(data.get("commands"), list):
             return
-        for cmd in data.get("commands", []):
+        # Only successful authenticated dashboard contact renews the navigator's
+        # lease. A running bridge with an unreachable dashboard is not healthy.
+        self.heartbeat_pub.publish(Empty())
+        for cmd in data["commands"]:
             ctype = cmd.get("type")
             if ctype == "mission":
                 out = String()
@@ -108,7 +113,8 @@ class DashboardBridge(Node):
                 self.pause_pub.publish(Bool(data=bool(cmd.get("value"))))
                 self.get_logger().info(f"Forwarded pause={bool(cmd.get('value'))}.")
             elif ctype == "obstacle":
-                self.obs_pub.publish(String(data=""))
+                payload = {"cell": cmd["cell"]} if "cell" in cmd else None
+                self.obs_pub.publish(String(data=json.dumps(payload) if payload else ""))
                 self.get_logger().info("Forwarded dynamic obstacle request.")
             elif ctype == "reset":
                 self.reset_pub.publish(Empty())

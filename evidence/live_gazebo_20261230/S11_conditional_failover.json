@@ -1,0 +1,3173 @@
+{
+  "id": "S11_conditional_failover",
+  "title": "Phase 4 G3: simulated R1 failure triggers conditional reassignment to R2",
+  "command": "If the first robot cannot reach its goal, assign the remaining task to the other robot.",
+  "provenance": "offline_presets survey + G4 return-to-origin + G3 conditional phrase + live obstacle trap + live Gazebo",
+  "started_utc": "2026-12-30T18:09:57Z",
+  "plan": {
+    "mission": "survey",
+    "mission_type": "conditional",
+    "zone": "all",
+    "robot_count": 2,
+    "robot_selection": "both",
+    "selected_robots": [
+      "R1",
+      "R2"
+    ],
+    "return_to_origin": false,
+    "objective": "R1 attempts its task; R2 takes over if R1 cannot reach the goal",
+    "summary": "Assign R1 to [10.0, 1.0], with R2 automatically taking over the task if R1 fails or is blocked.",
+    "explanation": "Conditional failover: R1 navigates first; if blocked/failed, R2 is assigned the same target.",
+    "selection_rationale": "Assigned tasks to R1, R2.",
+    "resolved_references": {},
+    "tasks": [
+      {
+        "task_id": "task_primary",
+        "robot_id": "R1",
+        "action": "navigate",
+        "target": [
+          10.0,
+          1.0
+        ],
+        "target_label": "assigned_goal",
+        "depends_on": [],
+        "condition": null,
+        "return_after": false
+      },
+      {
+        "task_id": "task_failover",
+        "robot_id": "R2",
+        "action": "navigate",
+        "target": [
+          10.0,
+          1.0
+        ],
+        "target_label": "failover_target",
+        "depends_on": [],
+        "condition": "if_r1_blocked",
+        "return_after": false
+      }
+    ],
+    "source": "offline_presets",
+    "execution_source": "ros2_gazebo",
+    "detected_language": "en-IN",
+    "language_label": "English",
+    "mission_id": "m_1798654256172_45e54d",
+    "assignment": "Conditional failover: R1 navigates first; if blocked/failed, R2 is assigned the same target."
+  },
+  "world_state_before": {
+    "timestamp": "2026-12-30T18:10:56Z",
+    "authoritative_source": "ros2_gazebo",
+    "fleet_status": "Ready",
+    "robots": {
+      "R1": {
+        "position": [
+          0.989,
+          1.207
+        ],
+        "yaw": -1.514,
+        "phase": "idle",
+        "status": "Standby",
+        "goal": null,
+        "origin": [
+          0.99,
+          1.21
+        ],
+        "paused": false,
+        "stalled": false,
+        "lidar_min": 1.462,
+        "front_blocked": false
+      },
+      "R2": {
+        "position": [
+          1.03,
+          6.207
+        ],
+        "yaw": -1.717,
+        "phase": "idle",
+        "status": "Standby",
+        "goal": null,
+        "origin": [
+          1.03,
+          6.21
+        ],
+        "paused": false,
+        "stalled": false,
+        "lidar_min": 1.293,
+        "front_blocked": false
+      }
+    },
+    "obstacles": [],
+    "replans": 0,
+    "active_robots": [],
+    "last_event": "Gazebo navigator reset; dynamic obstacles cleared.",
+    "mission_memory": {
+      "active_mission_id": null,
+      "robots": {
+        "R1": {
+          "current_destination": null,
+          "previous_destination": {
+            "x": 10.0,
+            "y": 1.0,
+            "label": null
+          },
+          "original_position": null
+        },
+        "R2": {
+          "current_destination": null,
+          "previous_destination": {
+            "x": 10.0,
+            "y": 6.0,
+            "label": null
+          },
+          "original_position": null
+        }
+      }
+    }
+  },
+  "passed": true,
+  "failure_reasons": [],
+  "setup": {
+    "skipped": true,
+    "reason": "already at bases within 0.25 m",
+    "errors_m": {
+      "R1": 0.001,
+      "R2": 0.001
+    }
+  },
+  "initial_survey_plan": {
+    "mission": "survey",
+    "mission_type": "survey",
+    "zone": "all",
+    "robot_count": 2,
+    "robot_selection": "both",
+    "selected_robots": [
+      "R1",
+      "R2"
+    ],
+    "return_to_origin": false,
+    "objective": "Offline preset (not AI): Survey the northern and southern zones.",
+    "summary": "Offline preset (not AI): Survey the northern and southern zones.",
+    "explanation": "Compiled from offline preset.",
+    "selection_rationale": "Policy: both",
+    "resolved_references": {},
+    "tasks": [],
+    "source": "offline_presets",
+    "execution_source": "ros2_gazebo",
+    "detected_language": "en-IN",
+    "language_label": "English",
+    "mission_id": "m_1798654197275_3e5d89",
+    "assignment": "Compiled from offline preset."
+  },
+  "setup_return_to_origins": {
+    "command": "Send both robots back to where they originally started.",
+    "plan": {
+      "mission": "return_origin",
+      "mission_type": "return_origin",
+      "zone": "all",
+      "robot_count": 2,
+      "robot_selection": "both",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "return_to_origin": true,
+      "objective": "Return both robots to where they originally started",
+      "summary": "Return both robots to their original starting positions.",
+      "explanation": "Each robot returns to its captured mission-start origin without visiting another destination.",
+      "selection_rationale": "Robot selection policy: both.",
+      "resolved_references": {},
+      "tasks": [],
+      "source": "offline_presets",
+      "execution_source": "ros2_gazebo",
+      "detected_language": "en-IN",
+      "language_label": "English",
+      "mission_id": "m_1798654226323_9a6552",
+      "assignment": "Selected robot(s) return directly to previously captured Gazebo mission origin(s) (not fixed bases). Rejected by the navigator if no mission origin exists after reset."
+    },
+    "expected_origins": {
+      "R1": [
+        1.0,
+        1.0
+      ],
+      "R2": [
+        1.0,
+        6.0
+      ]
+    },
+    "final_status": "Completed",
+    "errors_m": {
+      "R1": 0.207,
+      "R2": 0.209
+    },
+    "duration_s": 29.07
+  },
+  "resolved_target": [
+    10.0,
+    1.0
+  ],
+  "failure_injection": {
+    "method": "four /api/obstacle cell commands around R1 base cell before conditional mission",
+    "R1_cell": [
+      1,
+      1
+    ],
+    "neighbour_cells": [
+      [
+        2,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "all_obstacles_observed": true
+  },
+  "failed_robot_state": {
+    "timestamp": "2026-12-30T18:11:00Z",
+    "authoritative_source": "ros2_gazebo",
+    "fleet_status": "Running",
+    "robots": {
+      "R1": {
+        "position": [
+          0.989,
+          1.207
+        ],
+        "yaw": -1.514,
+        "phase": "failed",
+        "status": "Waiting: blocked",
+        "goal": [
+          10.0,
+          1.0
+        ],
+        "origin": [
+          0.99,
+          1.21
+        ],
+        "paused": false,
+        "stalled": true,
+        "lidar_min": 0.523,
+        "front_blocked": false
+      },
+      "R2": {
+        "position": [
+          1.024,
+          6.169
+        ],
+        "yaw": -1.702,
+        "phase": "outbound",
+        "status": "Moving",
+        "goal": [
+          10.0,
+          1.0
+        ],
+        "origin": [
+          1.03,
+          6.21
+        ],
+        "paused": false,
+        "stalled": false,
+        "lidar_min": 1.292,
+        "front_blocked": false
+      }
+    },
+    "obstacles": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "replans": 4,
+    "active_robots": [
+      "R1",
+      "R2"
+    ],
+    "last_event": "R2 assigned task task_failover -> (10.0, 1.0).",
+    "mission_memory": {
+      "active_mission_id": "m_1798654256172_45e54d",
+      "robots": {
+        "R1": {
+          "current_destination": {
+            "x": 10.0,
+            "y": 1.0,
+            "label": null
+          },
+          "previous_destination": {
+            "x": 10.0,
+            "y": 1.0,
+            "label": null
+          },
+          "original_position": {
+            "x": 0.989,
+            "y": 1.207,
+            "label": null
+          }
+        },
+        "R2": {
+          "current_destination": null,
+          "previous_destination": {
+            "x": 10.0,
+            "y": 6.0,
+            "label": null
+          },
+          "original_position": {
+            "x": 1.03,
+            "y": 6.207,
+            "label": null
+          }
+        }
+      }
+    }
+  },
+  "duration_s": 32.15,
+  "trajectory_sample_count": 128,
+  "trajectory": [
+    {
+      "t": 0.01,
+      "status": "Ready",
+      "R1": [
+        0.989,
+        1.207,
+        "idle",
+        "Standby"
+      ],
+      "R2": [
+        1.03,
+        6.207,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 5.0
+    },
+    {
+      "t": 0.27,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "outbound",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        1.03,
+        6.207,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 5.0
+    },
+    {
+      "t": 0.52,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "outbound",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        1.03,
+        6.207,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 5.0
+    },
+    {
+      "t": 0.78,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "outbound",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        1.03,
+        6.207,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 5.0
+    },
+    {
+      "t": 1.03,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "outbound",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        1.03,
+        6.207,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 5.0
+    },
+    {
+      "t": 1.29,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "outbound",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        1.03,
+        6.207,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 5.0
+    },
+    {
+      "t": 1.54,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "outbound",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        1.03,
+        6.207,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 5.0
+    },
+    {
+      "t": 1.8,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "outbound",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        1.03,
+        6.207,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 5.0
+    },
+    {
+      "t": 2.06,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "outbound",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        1.03,
+        6.207,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 5.0
+    },
+    {
+      "t": 2.31,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        1.024,
+        6.169,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 4.962
+    },
+    {
+      "t": 2.31,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        1.024,
+        6.169,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 4.962
+    },
+    {
+      "t": 2.57,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        1.0,
+        5.914,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 4.707
+    },
+    {
+      "t": 2.82,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        0.992,
+        5.776,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 4.569
+    },
+    {
+      "t": 3.08,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        0.987,
+        5.624,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 4.417
+    },
+    {
+      "t": 3.33,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        0.984,
+        5.488,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 4.281
+    },
+    {
+      "t": 3.59,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        0.986,
+        5.216,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 4.009
+    },
+    {
+      "t": 3.84,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        0.989,
+        5.08,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 3.873
+    },
+    {
+      "t": 4.1,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        0.991,
+        4.944,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 3.737
+    },
+    {
+      "t": 4.35,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        0.994,
+        4.672,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 3.465
+    },
+    {
+      "t": 4.61,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        0.996,
+        4.536,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 3.329
+    },
+    {
+      "t": 4.86,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        0.997,
+        4.4,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 3.193
+    },
+    {
+      "t": 5.12,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        0.998,
+        4.264,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 3.057
+    },
+    {
+      "t": 5.37,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        1.0,
+        3.992,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 2.785
+    },
+    {
+      "t": 5.63,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        1.0,
+        3.856,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 2.649
+    },
+    {
+      "t": 5.89,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        1.001,
+        3.72,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 2.513
+    },
+    {
+      "t": 6.15,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        1.001,
+        3.584,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 2.377
+    },
+    {
+      "t": 6.4,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        1.001,
+        3.312,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 2.105
+    },
+    {
+      "t": 6.66,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        1.001,
+        3.19,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 1.983
+    },
+    {
+      "t": 6.91,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        1.006,
+        3.18,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 1.973
+    },
+    {
+      "t": 7.17,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        1.019,
+        3.187,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 1.98
+    },
+    {
+      "t": 7.42,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        1.024,
+        3.192,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 1.985
+    },
+    {
+      "t": 7.68,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        1.027,
+        3.196,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 1.989
+    },
+    {
+      "t": 7.93,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        1.125,
+        3.155,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 1.953
+    },
+    {
+      "t": 8.19,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        1.368,
+        3.073,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 1.904
+    },
+    {
+      "t": 8.44,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        1.511,
+        3.039,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 1.905
+    },
+    {
+      "t": 8.7,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        1.644,
+        3.013,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 1.921
+    },
+    {
+      "t": 8.95,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        1.913,
+        2.982,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 2.001
+    },
+    {
+      "t": 9.21,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        2.048,
+        2.975,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 2.061
+    },
+    {
+      "t": 9.46,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        2.183,
+        2.971,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 2.13
+    },
+    {
+      "t": 9.71,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        2.319,
+        2.97,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 2.208
+    },
+    {
+      "t": 9.97,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        2.591,
+        2.974,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 2.385
+    },
+    {
+      "t": 10.22,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        2.727,
+        2.979,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 2.482
+    },
+    {
+      "t": 10.48,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        2.863,
+        2.985,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 2.583
+    },
+    {
+      "t": 10.73,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        2.999,
+        2.989,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 2.686
+    },
+    {
+      "t": 10.99,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        3.271,
+        2.995,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 2.899
+    },
+    {
+      "t": 11.24,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        3.407,
+        2.997,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 3.008
+    },
+    {
+      "t": 11.5,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        3.543,
+        2.998,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 3.119
+    },
+    {
+      "t": 11.75,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        3.815,
+        3.0,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 3.347
+    },
+    {
+      "t": 12.01,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        3.951,
+        3.001,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 3.463
+    },
+    {
+      "t": 12.26,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        4.087,
+        3.001,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 3.58
+    },
+    {
+      "t": 12.52,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        4.223,
+        3.001,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 3.698
+    },
+    {
+      "t": 12.77,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        4.495,
+        3.002,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 3.939
+    },
+    {
+      "t": 13.03,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        4.631,
+        3.001,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 4.06
+    },
+    {
+      "t": 13.28,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        4.767,
+        3.001,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 4.182
+    },
+    {
+      "t": 13.54,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        4.831,
+        2.999,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 4.239
+    },
+    {
+      "t": 13.79,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        4.827,
+        2.985,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 4.23
+    },
+    {
+      "t": 14.04,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        4.822,
+        2.98,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 4.223
+    },
+    {
+      "t": 14.3,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        4.817,
+        2.976,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 4.217
+    },
+    {
+      "t": 14.55,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        4.873,
+        2.825,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 4.208
+    },
+    {
+      "t": 14.81,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        4.913,
+        2.697,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 4.197
+    },
+    {
+      "t": 15.06,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        4.946,
+        2.564,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 4.183
+    },
+    {
+      "t": 15.32,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        4.978,
+        2.409,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 4.166
+    },
+    {
+      "t": 15.57,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        5.013,
+        2.141,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 4.131
+    },
+    {
+      "t": 15.83,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        5.021,
+        2.006,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 4.11
+    },
+    {
+      "t": 16.08,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        5.026,
+        1.87,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 4.091
+    },
+    {
+      "t": 16.33,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        5.028,
+        1.735,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 4.073
+    },
+    {
+      "t": 16.59,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        5.025,
+        1.463,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 4.044
+    },
+    {
+      "t": 16.84,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        5.021,
+        1.327,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 4.034
+    },
+    {
+      "t": 17.1,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        5.017,
+        1.206,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 4.028
+    },
+    {
+      "t": 17.35,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        5.03,
+        1.202,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 4.041
+    },
+    {
+      "t": 17.61,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        5.037,
+        1.206,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 4.048
+    },
+    {
+      "t": 17.86,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        5.042,
+        1.21,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 4.053
+    },
+    {
+      "t": 18.12,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        5.044,
+        1.215,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 4.055
+    },
+    {
+      "t": 18.37,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        5.251,
+        1.128,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 4.263
+    },
+    {
+      "t": 18.63,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        5.381,
+        1.086,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 4.394
+    },
+    {
+      "t": 18.88,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        5.523,
+        1.049,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 4.537
+    },
+    {
+      "t": 19.14,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        5.66,
+        1.019,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 4.675
+    },
+    {
+      "t": 19.39,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        5.784,
+        0.994,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 4.8
+    },
+    {
+      "t": 19.64,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        5.78,
+        0.988,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 4.796
+    },
+    {
+      "t": 19.9,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        5.775,
+        0.983,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 4.791
+    },
+    {
+      "t": 20.16,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        5.771,
+        0.98,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 4.787
+    },
+    {
+      "t": 20.41,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        5.858,
+        0.769,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 4.889
+    },
+    {
+      "t": 20.67,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        5.9,
+        0.639,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 4.944
+    },
+    {
+      "t": 20.93,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        5.938,
+        0.494,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 5.0
+    },
+    {
+      "t": 21.18,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        5.991,
+        0.229,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 5.097
+    },
+    {
+      "t": 21.44,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        6.0,
+        0.176,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 5.116
+    },
+    {
+      "t": 21.69,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        6.007,
+        0.179,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 5.122
+    },
+    {
+      "t": 21.95,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        6.013,
+        0.183,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 5.127
+    },
+    {
+      "t": 22.2,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        6.019,
+        0.192,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 5.131
+    },
+    {
+      "t": 22.46,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        6.118,
+        0.153,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 5.236
+    },
+    {
+      "t": 22.72,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        6.236,
+        0.115,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 5.359
+    },
+    {
+      "t": 22.97,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        6.514,
+        0.047,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 5.645
+    },
+    {
+      "t": 23.23,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        6.647,
+        0.021,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 5.781
+    },
+    {
+      "t": 23.48,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        6.781,
+        0.002,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 5.916
+    },
+    {
+      "t": 23.74,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        6.916,
+        -0.012,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 6.051
+    },
+    {
+      "t": 23.99,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        7.186,
+        -0.026,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 6.318
+    },
+    {
+      "t": 24.24,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        7.322,
+        -0.027,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 6.452
+    },
+    {
+      "t": 24.5,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        7.458,
+        -0.027,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 6.586
+    },
+    {
+      "t": 24.75,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        7.594,
+        -0.024,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 6.719
+    },
+    {
+      "t": 25.01,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        7.779,
+        -0.015,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 6.899
+    },
+    {
+      "t": 25.26,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        7.777,
+        -0.008,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 6.896
+    },
+    {
+      "t": 25.52,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        7.773,
+        -0.001,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 6.891
+    },
+    {
+      "t": 25.77,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        7.764,
+        0.006,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 6.881
+    },
+    {
+      "t": 26.03,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        7.808,
+        0.103,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 6.908
+    },
+    {
+      "t": 26.28,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        7.854,
+        0.221,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 6.935
+    },
+    {
+      "t": 26.54,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        7.896,
+        0.352,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 6.96
+    },
+    {
+      "t": 26.79,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        7.964,
+        0.627,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 6.999
+    },
+    {
+      "t": 27.05,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        7.988,
+        0.76,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 7.013
+    },
+    {
+      "t": 27.3,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        7.996,
+        0.818,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 7.018
+    },
+    {
+      "t": 27.56,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        8.003,
+        0.815,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 7.025
+    },
+    {
+      "t": 27.81,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        8.013,
+        0.806,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 7.035
+    },
+    {
+      "t": 28.06,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        8.016,
+        0.802,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 7.039
+    },
+    {
+      "t": 28.32,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        8.114,
+        0.841,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 7.134
+    },
+    {
+      "t": 28.57,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        8.358,
+        0.921,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 7.375
+    },
+    {
+      "t": 28.83,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        8.501,
+        0.955,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 7.516
+    },
+    {
+      "t": 29.09,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        8.638,
+        0.981,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 7.652
+    },
+    {
+      "t": 29.35,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        8.771,
+        1.001,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 7.785
+    },
+    {
+      "t": 29.6,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        9.041,
+        1.022,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 8.054
+    },
+    {
+      "t": 29.86,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        9.164,
+        1.027,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 8.177
+    },
+    {
+      "t": 30.11,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        9.254,
+        1.028,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 8.267
+    },
+    {
+      "t": 30.37,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        9.428,
+        1.025,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 8.441
+    },
+    {
+      "t": 30.62,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        9.501,
+        1.023,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 8.514
+    },
+    {
+      "t": 30.88,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        9.565,
+        1.021,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 8.578
+    },
+    {
+      "t": 31.13,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        9.621,
+        1.019,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 8.634
+    },
+    {
+      "t": 31.39,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        9.712,
+        1.015,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 8.725
+    },
+    {
+      "t": 31.64,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        9.749,
+        1.013,
+        "outbound",
+        "Moving"
+      ],
+      "min_dist": 8.762
+    },
+    {
+      "t": 31.9,
+      "status": "Running",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        9.781,
+        1.011,
+        "done",
+        "Arrived"
+      ],
+      "min_dist": 8.794
+    },
+    {
+      "t": 32.15,
+      "status": "Completed",
+      "R1": [
+        0.989,
+        1.207,
+        "failed",
+        "Waiting: blocked"
+      ],
+      "R2": [
+        9.787,
+        1.011,
+        "done",
+        "Arrived"
+      ],
+      "min_dist": 8.8
+    }
+  ],
+  "safety": {
+    "min_inter_robot_m": 1.904,
+    "min_lidar_min_m": 0.185,
+    "wall_cell_intrusions": 0,
+    "max_observer_linear_vel_mps": 1.008
+  },
+  "final_status": "Completed",
+  "final_poses": {
+    "R1": [
+      0.989,
+      1.207
+    ],
+    "R2": [
+      9.787,
+      1.011
+    ]
+  },
+  "final_state": {
+    "fleet_status": "Completed",
+    "last_event": "Conditional reassignment completed task after R1 failed.",
+    "replans": 4,
+    "obstacles": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "robots": {
+      "R1": {
+        "x": 0.989,
+        "y": 1.207,
+        "phase": "failed",
+        "status": "Waiting: blocked",
+        "goal": [
+          10.0,
+          1.0
+        ],
+        "origin": [
+          0.99,
+          1.21
+        ],
+        "stalled": true,
+        "trail": [
+          [
+            0.989,
+            1.207
+          ]
+        ]
+      },
+      "R2": {
+        "x": 9.787,
+        "y": 1.011,
+        "phase": "done",
+        "status": "Arrived",
+        "goal": [
+          10.0,
+          1.0
+        ],
+        "origin": [
+          1.03,
+          6.21
+        ],
+        "stalled": false,
+        "trail": [
+          [
+            1.03,
+            6.207
+          ],
+          [
+            1.013,
+            6.06
+          ],
+          [
+            1.0,
+            5.914
+          ],
+          [
+            0.992,
+            5.759
+          ],
+          [
+            0.986,
+            5.607
+          ],
+          [
+            0.984,
+            5.454
+          ],
+          [
+            0.985,
+            5.301
+          ],
+          [
+            0.988,
+            5.148
+          ],
+          [
+            0.99,
+            4.995
+          ],
+          [
+            0.992,
+            4.842
+          ],
+          [
+            0.994,
+            4.689
+          ],
+          [
+            0.996,
+            4.536
+          ],
+          [
+            0.997,
+            4.383
+          ],
+          [
+            0.999,
+            4.23
+          ],
+          [
+            1.0,
+            4.077
+          ],
+          [
+            1.0,
+            3.924
+          ],
+          [
+            1.0,
+            3.771
+          ],
+          [
+            1.001,
+            3.618
+          ],
+          [
+            1.001,
+            3.465
+          ],
+          [
+            1.001,
+            3.312
+          ],
+          [
+            1.064,
+            3.178
+          ],
+          [
+            1.205,
+            3.124
+          ],
+          [
+            1.351,
+            3.078
+          ],
+          [
+            1.489,
+            3.044
+          ],
+          [
+            1.628,
+            3.016
+          ],
+          [
+            1.778,
+            2.995
+          ],
+          [
+            1.929,
+            2.981
+          ],
+          [
+            2.082,
+            2.973
+          ],
+          [
+            2.234,
+            2.97
+          ],
+          [
+            2.387,
+            2.97
+          ],
+          [
+            2.54,
+            2.973
+          ],
+          [
+            2.693,
+            2.978
+          ],
+          [
+            2.846,
+            2.984
+          ],
+          [
+            2.999,
+            2.989
+          ],
+          [
+            3.152,
+            2.992
+          ],
+          [
+            3.305,
+            2.995
+          ],
+          [
+            3.458,
+            2.997
+          ],
+          [
+            3.611,
+            2.999
+          ],
+          [
+            3.764,
+            3.0
+          ],
+          [
+            3.917,
+            3.001
+          ],
+          [
+            4.07,
+            3.001
+          ],
+          [
+            4.223,
+            3.001
+          ],
+          [
+            4.376,
+            3.002
+          ],
+          [
+            4.529,
+            3.001
+          ],
+          [
+            4.682,
+            3.001
+          ],
+          [
+            4.827,
+            3.001
+          ],
+          [
+            4.861,
+            2.862
+          ],
+          [
+            4.909,
+            2.713
+          ],
+          [
+            4.946,
+            2.564
+          ],
+          [
+            4.975,
+            2.425
+          ],
+          [
+            4.999,
+            2.275
+          ],
+          [
+            5.014,
+            2.124
+          ],
+          [
+            5.023,
+            1.972
+          ],
+          [
+            5.027,
+            1.819
+          ],
+          [
+            5.028,
+            1.667
+          ],
+          [
+            5.026,
+            1.514
+          ],
+          [
+            5.022,
+            1.361
+          ],
+          [
+            5.017,
+            1.214
+          ],
+          [
+            5.156,
+            1.165
+          ],
+          [
+            5.299,
+            1.111
+          ],
+          [
+            5.447,
+            1.068
+          ],
+          [
+            5.594,
+            1.032
+          ],
+          [
+            5.743,
+            1.004
+          ],
+          [
+            5.821,
+            0.869
+          ],
+          [
+            5.869,
+            0.737
+          ],
+          [
+            5.914,
+            0.589
+          ],
+          [
+            5.95,
+            0.445
+          ],
+          [
+            5.98,
+            0.296
+          ],
+          [
+            6.057,
+            0.176
+          ],
+          [
+            6.204,
+            0.125
+          ],
+          [
+            6.352,
+            0.083
+          ],
+          [
+            6.495,
+            0.051
+          ],
+          [
+            6.647,
+            0.021
+          ],
+          [
+            6.798,
+            -0.001
+          ],
+          [
+            6.949,
+            -0.015
+          ],
+          [
+            7.102,
+            -0.023
+          ],
+          [
+            7.254,
+            -0.027
+          ],
+          [
+            7.407,
+            -0.027
+          ],
+          [
+            7.56,
+            -0.025
+          ],
+          [
+            7.713,
+            -0.02
+          ],
+          [
+            7.808,
+            0.103
+          ],
+          [
+            7.86,
+            0.237
+          ],
+          [
+            7.905,
+            0.385
+          ],
+          [
+            7.942,
+            0.528
+          ],
+          [
+            7.974,
+            0.676
+          ],
+          [
+            7.994,
+            0.817
+          ],
+          [
+            8.144,
+            0.851
+          ],
+          [
+            8.292,
+            0.902
+          ],
+          [
+            8.441,
+            0.942
+          ],
+          [
+            8.588,
+            0.973
+          ],
+          [
+            8.738,
+            0.997
+          ],
+          [
+            8.889,
+            1.013
+          ],
+          [
+            9.041,
+            1.022
+          ],
+          [
+            9.186,
+            1.027
+          ],
+          [
+            9.332,
+            1.027
+          ],
+          [
+            9.475,
+            1.024
+          ],
+          [
+            9.621,
+            1.019
+          ],
+          [
+            9.761,
+            1.012
+          ]
+        ]
+      }
+    }
+  },
+  "world_state_after": {
+    "timestamp": "2026-12-30T18:11:29Z",
+    "authoritative_source": "ros2_gazebo",
+    "fleet_status": "Completed",
+    "robots": {
+      "R1": {
+        "position": [
+          0.989,
+          1.207
+        ],
+        "yaw": -1.514,
+        "phase": "failed",
+        "status": "Waiting: blocked",
+        "goal": [
+          10.0,
+          1.0
+        ],
+        "origin": [
+          0.99,
+          1.21
+        ],
+        "paused": false,
+        "stalled": true,
+        "lidar_min": 0.523,
+        "front_blocked": false
+      },
+      "R2": {
+        "position": [
+          9.787,
+          1.011
+        ],
+        "yaw": -0.052,
+        "phase": "done",
+        "status": "Arrived",
+        "goal": [
+          10.0,
+          1.0
+        ],
+        "origin": [
+          1.03,
+          6.21
+        ],
+        "paused": false,
+        "stalled": false,
+        "lidar_min": 1.48,
+        "front_blocked": false
+      }
+    },
+    "obstacles": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "replans": 4,
+    "active_robots": [
+      "R1",
+      "R2"
+    ],
+    "last_event": "Conditional reassignment completed task after R1 failed.",
+    "mission_memory": {
+      "active_mission_id": null,
+      "robots": {
+        "R1": {
+          "current_destination": {
+            "x": 10.0,
+            "y": 1.0,
+            "label": null
+          },
+          "previous_destination": {
+            "x": 10.0,
+            "y": 1.0,
+            "label": null
+          },
+          "original_position": {
+            "x": 0.989,
+            "y": 1.207,
+            "label": null
+          }
+        },
+        "R2": {
+          "current_destination": null,
+          "previous_destination": {
+            "x": 10.0,
+            "y": 6.0,
+            "label": null
+          },
+          "original_position": {
+            "x": 1.03,
+            "y": 6.207,
+            "label": null
+          }
+        }
+      }
+    }
+  },
+  "errors_m": {
+    "R2": 0.213
+  },
+  "conditional_plan": {
+    "mission": "survey",
+    "mission_type": "conditional",
+    "zone": "all",
+    "robot_count": 2,
+    "robot_selection": "both",
+    "selected_robots": [
+      "R1",
+      "R2"
+    ],
+    "return_to_origin": false,
+    "objective": "R1 attempts its task; R2 takes over if R1 cannot reach the goal",
+    "summary": "Assign R1 to [10.0, 1.0], with R2 automatically taking over the task if R1 fails or is blocked.",
+    "explanation": "Conditional failover: R1 navigates first; if blocked/failed, R2 is assigned the same target.",
+    "selection_rationale": "Assigned tasks to R1, R2.",
+    "resolved_references": {},
+    "tasks": [
+      {
+        "task_id": "task_primary",
+        "robot_id": "R1",
+        "action": "navigate",
+        "target": [
+          10.0,
+          1.0
+        ],
+        "target_label": "assigned_goal",
+        "depends_on": [],
+        "condition": null,
+        "return_after": false
+      },
+      {
+        "task_id": "task_failover",
+        "robot_id": "R2",
+        "action": "navigate",
+        "target": [
+          10.0,
+          1.0
+        ],
+        "target_label": "failover_target",
+        "depends_on": [],
+        "condition": "if_r1_blocked",
+        "return_after": false
+      }
+    ],
+    "source": "offline_presets",
+    "execution_source": "ros2_gazebo",
+    "detected_language": "en-IN",
+    "language_label": "English",
+    "mission_id": "m_1798654256172_45e54d",
+    "assignment": "Conditional failover: R1 navigates first; if blocked/failed, R2 is assigned the same target."
+  },
+  "conditional_outcome": {
+    "R1_phase": "failed",
+    "R1_stalled": true,
+    "R2_final_pose": [
+      9.787,
+      1.011
+    ],
+    "last_event": "Conditional reassignment completed task after R1 failed."
+  },
+  "screenshots": {
+    "trap_gazebo": "/home/shri/Projects/astra-connect/evidence/live_gazebo_20261230/S11_conditional_failover_trap_gazebo.png",
+    "trap_rviz": "/home/shri/Projects/astra-connect/evidence/live_gazebo_20261230/S11_conditional_failover_trap_rviz.png",
+    "gazebo": "/home/shri/Projects/astra-connect/evidence/live_gazebo_20261230/S11_conditional_failover_final_gazebo.png",
+    "rviz": "/home/shri/Projects/astra-connect/evidence/live_gazebo_20261230/S11_conditional_failover_final_rviz.png",
+    "dashboard": "/home/shri/Projects/astra-connect/evidence/live_gazebo_20261230/S11_conditional_failover_final_dashboard.png"
+  }
+}

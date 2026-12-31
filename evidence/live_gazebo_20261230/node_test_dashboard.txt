@@ -1,0 +1,292 @@
+TAP version 13
+# Subtest: delayed compile cannot restore a proposal after emergency stop
+ok 1 - delayed compile cannot restore a proposal after emergency stop
+  ---
+  duration_ms: 9.918141
+  type: 'test'
+  ...
+# Subtest: pause bypasses busy compilation and resume remains usable
+ok 2 - pause bypasses busy compilation and resume remains usable
+  ---
+  duration_ms: 6.72805
+  type: 'test'
+  ...
+# Subtest: delayed approval and stale refresh cannot overwrite safety state
+ok 3 - delayed approval and stale refresh cannot overwrite safety state
+  ---
+  duration_ms: 3.119638
+  type: 'test'
+  ...
+# Subtest: offline selection reaches backend and blocks both speech services
+ok 4 - offline selection reaches backend and blocks both speech services
+  ---
+  duration_ms: 4.235901
+  type: 'test'
+  ...
+# Subtest: server demo cannot be toggled into paid mode
+ok 5 - server demo cannot be toggled into paid mode
+  ---
+  duration_ms: 2.551742
+  type: 'test'
+  ...
+# Subtest: late microphone permission is cleaned up after emergency stop
+ok 6 - late microphone permission is cleaned up after emergency stop
+  ---
+  duration_ms: 2.819159
+  type: 'test'
+  ...
+# Subtest: pause stops active recording and releases its timer and stream
+ok 7 - pause stops active recording and releases its timer and stream
+  ---
+  duration_ms: 2.98889
+  type: 'test'
+  ...
+# Subtest: transcription completion cannot overwrite text after switching offline
+ok 8 - transcription completion cannot overwrite text after switching offline
+  ---
+  duration_ms: 2.488002
+  type: 'test'
+  ...
+# Subtest: microphone errors and oversized recordings clean up without transcription
+ok 9 - microphone errors and oversized recordings clean up without transcription
+  ---
+  duration_ms: 7.368193
+  type: 'test'
+  ...
+# Subtest: failed playback releases the audio element and object URL
+ok 10 - failed playback releases the audio element and object URL
+  ---
+  duration_ms: 3.871612
+  type: 'test'
+  ...
+# Subtest: emergency stop cancels active speech playback
+ok 11 - emergency stop cancels active speech playback
+  ---
+  duration_ms: 2.272183
+  type: 'test'
+  ...
+# Subtest: late speech response cannot play after reset
+ok 12 - late speech response cannot play after reset
+  ---
+  duration_ms: 3.010501
+  type: 'test'
+  ...
+# Subtest: old work cannot release the busy guard of a newer operation
+ok 13 - old work cannot release the busy guard of a newer operation
+  ---
+  duration_ms: 2.656942
+  type: 'test'
+  ...
+# Subtest: manual language hint offers auto default and all eleven Bulbul languages
+ok 14 - manual language hint offers auto default and all eleven Bulbul languages
+  ---
+  duration_ms: 0.386552
+  type: 'test'
+  ...
+# Subtest: successful microphone transcription uses auto-detect and updates indicator
+ok 15 - successful microphone transcription uses auto-detect and updates indicator
+  ---
+  duration_ms: 2.508571
+  type: 'test'
+  ...
+# Subtest: plan defaults to auto hint and updates detected language indicator
+ok 16 - plan defaults to auto hint and updates detected language indicator
+  ---
+  duration_ms: 2.046204
+  type: 'test'
+  ...
+# Subtest: denied microphone permission recovers the controls
+ok 17 - denied microphone permission recovers the controls
+  ---
+  duration_ms: 2.209755
+  type: 'test'
+  ...
+# Subtest: normal audio completion cleans up and leaves truthful feedback
+ok 18 - normal audio completion cleans up and leaves truthful feedback
+  ---
+  duration_ms: 1.488018
+  type: 'test'
+  ...
+# Subtest: audio cleanup failure cannot prevent emergency-stop dispatch
+ok 19 - audio cleanup failure cannot prevent emergency-stop dispatch
+  ---
+  duration_ms: 2.504512
+  type: 'test'
+  ...
+# Subtest: failed safety request reports failure rather than claiming robots stopped
+ok 20 - failed safety request reports failure rather than claiming robots stopped
+  ---
+  duration_ms: 2.180098
+  type: 'test'
+  ...
+# Subtest: leaving the page cleans up active microphone recording
+ok 21 - leaving the page cleans up active microphone recording
+  ---
+  duration_ms: 2.392882
+  type: 'test'
+  ...
+# Subtest: chosen language is sent to transcription, planning and explicit speech
+ok 22 - chosen language is sent to transcription, planning and explicit speech
+  ---
+  duration_ms: 4.919245
+  type: 'test'
+  ...
+# Subtest: recording preview remains local and is revoked by emergency stop
+ok 23 - recording preview remains local and is revoked by emergency stop
+  ---
+  duration_ms: 2.713208
+  type: 'test'
+  ...
+# Subtest: a new recording replaces its predecessor without leaking URLs
+ok 24 - a new recording replaces its predecessor without leaking URLs
+  ---
+  duration_ms: 1.950934
+  type: 'test'
+  ...
+# Subtest: changing the language cancels a delayed transcription and recording preview
+ok 25 - changing the language cancels a delayed transcription and recording preview
+  ---
+  duration_ms: 2.812225
+  type: 'test'
+  ...
+# Subtest: changing language invalidates a previously reviewed mission
+ok 26 - changing language invalidates a previously reviewed mission
+  ---
+  duration_ms: 1.960453
+  type: 'test'
+  ...
+# Subtest: browser permission and device errors give actionable messages
+ok 27 - browser permission and device errors give actionable messages
+  ---
+  duration_ms: 4.163564
+  type: 'test'
+  ...
+# Subtest: automatic speech is opt-in and enabling it does not call Sarvam
+ok 28 - automatic speech is opt-in and enabling it does not call Sarvam
+  ---
+  duration_ms: 4.50413
+  type: 'test'
+  ...
+# Subtest: opted-in spoken acknowledgement, completion and failure follow observed transitions once
+ok 29 - opted-in spoken acknowledgement, completion and failure follow observed transitions once
+  ---
+  duration_ms: 5.642395
+  type: 'test'
+  ...
+# Subtest: approval acknowledgement waits for actual mission status instead of command publication
+ok 30 - approval acknowledgement waits for actual mission status instead of command publication
+  ---
+  duration_ms: 4.374924
+  type: 'test'
+  ...
+# Subtest: turning feedback off cancels a pending paid response before playback
+ok 31 - turning feedback off cancels a pending paid response before playback
+  ---
+  duration_ms: 3.099239
+  type: 'test'
+  ...
+# Subtest: terminal telemetry supersedes a delayed acknowledgement without playing it
+ok 32 - terminal telemetry supersedes a delayed acknowledgement without playing it
+  ---
+  duration_ms: 8.613462
+  type: 'test'
+  ...
+# Subtest: automatic speech failure is visible and never retried on unchanged telemetry
+ok 33 - automatic speech failure is visible and never retried on unchanged telemetry
+  ---
+  duration_ms: 2.658163
+  type: 'test'
+  ...
+# Subtest: offline selection clears spoken-feedback consent and prevents automatic calls
+ok 34 - offline selection clears spoken-feedback consent and prevents automatic calls
+  ---
+  duration_ms: 2.515945
+  type: 'test'
+  ...
+# Subtest: recording preview survives a transcription failure without inventing a transcript
+ok 35 - recording preview survives a transcription failure without inventing a transcript
+  ---
+  duration_ms: 1.96975
+  type: 'test'
+  ...
+# Subtest: changing language while permission is pending closes the late microphone stream
+ok 36 - changing language while permission is pending closes the late microphone stream
+  ---
+  duration_ms: 2.794272
+  type: 'test'
+  ...
+# Subtest: switching telemetry sources cannot fabricate spoken completion
+ok 37 - switching telemetry sources cannot fabricate spoken completion
+  ---
+  duration_ms: 2.556912
+  type: 'test'
+  ...
+# Subtest: ROS disconnect clears live indicators and never substitutes grid robots
+ok 38 - ROS disconnect clears live indicators and never substitutes grid robots
+  ---
+  duration_ms: 5.365291
+  type: 'test'
+  ...
+# Subtest: ever-connected fallback and explicit disconnected authority both prevent grid fallback
+ok 39 - ever-connected fallback and explicit disconnected authority both prevent grid fallback
+  ---
+  duration_ms: 5.425945
+  type: 'test'
+  ...
+# Subtest: reconnected safety latch stays blocked until reset while showing current ROS poses
+ok 40 - reconnected safety latch stays blocked until reset while showing current ROS poses
+  ---
+  duration_ms: 6.066127
+  type: 'test'
+  ...
+# Subtest: state fetch failures invalidate live displays and successful refresh restores them
+ok 41 - state fetch failures invalidate live displays and successful refresh restores them
+  ---
+  duration_ms: 12.345859
+  type: 'test'
+  ...
+# Subtest: late failed state fetch cannot invalidate a newer successful snapshot
+ok 42 - late failed state fetch cannot invalidate a newer successful snapshot
+  ---
+  duration_ms: 2.302039
+  type: 'test'
+  ...
+# Subtest: lost server telemetry cancels delayed speech and pending approval
+ok 43 - lost server telemetry cancels delayed speech and pending approval
+  ---
+  duration_ms: 6.302425
+  type: 'test'
+  ...
+# Subtest: ROS loss cancels audible feedback without spending on unconfirmed status
+ok 44 - ROS loss cancels audible feedback without spending on unconfirmed status
+  ---
+  duration_ms: 3.272658
+  type: 'test'
+  ...
+# Subtest: explicit speech also discards a response superseded by observed status
+ok 45 - explicit speech also discards a response superseded by observed status
+  ---
+  duration_ms: 2.098954
+  type: 'test'
+  ...
+# Subtest: execution-source changes invalidate previously reviewed plans
+ok 46 - execution-source changes invalidate previously reviewed plans
+  ---
+  duration_ms: 2.984372
+  type: 'test'
+  ...
+# Subtest: never-connected standalone source remains correctly labeled
+ok 47 - never-connected standalone source remains correctly labeled
+  ---
+  duration_ms: 3.734883
+  type: 'test'
+  ...
+1..47
+# tests 47
+# suites 0
+# pass 47
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 200.210171

@@ -51,8 +51,14 @@ if ! command -v python3 >/dev/null 2>&1; then
   exit 1
 fi
 
+# Load the operator's ignored local credentials only for explicitly live mode.
+if [[ "$MODE" == "live" && -z "${SARVAM_API_KEY:-}" && -f "$ROOT/.env" ]]; then
+  set -a
+  source "$ROOT/.env"
+  set +a
+fi
 if [[ "$MODE" == "live" && -z "${SARVAM_API_KEY:-}" ]]; then
-  echo "ERROR: --live requires SARVAM_API_KEY to be set in your environment." >&2
+  echo "ERROR: run python3 tools/configure_sarvam.py or export SARVAM_API_KEY first." >&2
   exit 1
 fi
 

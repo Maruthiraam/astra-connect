@@ -1,0 +1,1089 @@
+[
+  {
+    "id": "S1_tamil_exchange",
+    "command": "ஆர் 1, ஆர் 2-வோட டெஸ்டினேஷனுக்கு போகணும். ஆர் 2, ஆர் 1-ஓட டெஸ்டினேஷனுக்கு போகணும்.",
+    "latency_s": 2.71,
+    "detected_language": "ta-IN",
+    "tool_trace": [
+      "coordinate_robots"
+    ],
+    "plan": {
+      "mission": "survey",
+      "zone": "all",
+      "robot_count": 2,
+      "robot_selection": "both",
+      "return_to_origin": false,
+      "summary": "R1 மற்றும் R2 தங்கள் தற்போதைய டெஸ்டினேஷன்களை பரிமாறிக்கொள்ளும் பணி திட்டமிடப்பட்டுள்ளது: R1, R2-இன் டெஸ்டினேஷனான (10, 6)-க்கும், R2, R1-இன் டெஸ்டினேஷனான (10, 1)-க்கும் செல்ல வேண்டும்.",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "mission_type": "exchange_destinations",
+      "objective": "Exchange destinations between R1 and R2 simultaneously.",
+      "explanation": "Both robots' current destinations were snapshotted before swapping to prevent overwrite, and independent navigation tasks were assigned to each robot.",
+      "selection_rationale": "Both R1 and R2 are required to exchange their snapshotted destinations.",
+      "resolved_references": {
+        "R1_new_target_from_R2": {
+          "x": 10.0,
+          "y": 6.0,
+          "label": null
+        },
+        "R2_new_target_from_R1": {
+          "x": 10.0,
+          "y": 1.0,
+          "label": null
+        }
+      },
+      "tasks": [
+        {
+          "task_id": "swap_r1",
+          "robot_id": "R1",
+          "action": "navigate",
+          "target": [
+            10.0,
+            6.0
+          ],
+          "target_label": "(10.0, 6.0)",
+          "depends_on": [],
+          "condition": null,
+          "return_after": false
+        },
+        {
+          "task_id": "swap_r2",
+          "robot_id": "R2",
+          "action": "navigate",
+          "target": [
+            10.0,
+            1.0
+          ],
+          "target_label": "(10.0, 1.0)",
+          "depends_on": [],
+          "condition": null,
+          "return_after": false
+        }
+      ]
+    },
+    "status": "OK",
+    "world_state": {
+      "authoritative_source": "standalone",
+      "fleet_status": "Ready",
+      "safety_latched": false,
+      "zones": {
+        "north": [
+          10,
+          1
+        ],
+        "south": [
+          10,
+          6
+        ],
+        "center": [
+          6,
+          4
+        ]
+      },
+      "bases": {
+        "R1": [
+          1,
+          1
+        ],
+        "R2": [
+          1,
+          6
+        ]
+      },
+      "dynamic_obstacles": [],
+      "robots": {
+        "R1": {
+          "id": "R1",
+          "role": "Scout",
+          "capabilities": [
+            "navigation",
+            "lidar_2d",
+            "survey",
+            "assist",
+            "exploration"
+          ],
+          "position": [
+            10,
+            1
+          ],
+          "position_provenance": "simulated",
+          "original_position": [
+            1.0,
+            1.0
+          ],
+          "current_destination": {
+            "x": 10.0,
+            "y": 1.0,
+            "label": null
+          },
+          "previous_destination": null,
+          "battery_percent": null,
+          "battery_provenance": "unavailable",
+          "connection_status": "simulated",
+          "states": {
+            "paused": false,
+            "stopped": true,
+            "blocked": false,
+            "emergency_stop": false,
+            "stalled": false
+          },
+          "phase": "idle",
+          "progress": 0.0
+        },
+        "R2": {
+          "id": "R2",
+          "role": "Support",
+          "capabilities": [
+            "navigation",
+            "lidar_2d",
+            "survey",
+            "assist",
+            "exploration"
+          ],
+          "position": [
+            10,
+            6
+          ],
+          "position_provenance": "simulated",
+          "original_position": [
+            1.0,
+            6.0
+          ],
+          "current_destination": {
+            "x": 10.0,
+            "y": 6.0,
+            "label": null
+          },
+          "previous_destination": null,
+          "battery_percent": null,
+          "battery_provenance": "unavailable",
+          "connection_status": "simulated",
+          "states": {
+            "paused": false,
+            "stopped": true,
+            "blocked": false,
+            "emergency_stop": false,
+            "stalled": false
+          },
+          "phase": "idle",
+          "progress": 0.0
+        }
+      }
+    }
+  },
+  {
+    "id": "S2_tanglish_compound",
+    "command": "R1 north zone ku poi check pannitu, apram R2 south zone ku poganum.",
+    "latency_s": 2.96,
+    "detected_language": "ta-IN",
+    "tool_trace": [
+      "assign_goals"
+    ],
+    "plan": {
+      "mission": "survey",
+      "zone": "all",
+      "robot_count": 2,
+      "robot_selection": "both",
+      "return_to_origin": false,
+      "summary": "R1 வடக்கு மண்டலத்திற்குச் சென்று ஆய்வு செய்த பின், R2 தெற்கு மண்டலத்திற்குச் செல்லும் பணி வரிசைப்படுத்தப்பட்டுள்ளது.",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "mission_type": "sequential",
+      "objective": "R1 surveys the north zone, then R2 navigates to the south zone sequentially.",
+      "explanation": "R1 is assigned to navigate to the north zone first. R2's navigation to the south zone depends on R1 completing its task.",
+      "selection_rationale": "Assigned tasks to R1, R2.",
+      "resolved_references": {},
+      "tasks": [
+        {
+          "task_id": "r1_north",
+          "robot_id": "R1",
+          "action": "navigate",
+          "target": [
+            10.0,
+            1.0
+          ],
+          "target_label": "north zone",
+          "depends_on": [],
+          "condition": null,
+          "return_after": false
+        },
+        {
+          "task_id": "r2_south",
+          "robot_id": "R2",
+          "action": "navigate",
+          "target": [
+            10.0,
+            6.0
+          ],
+          "target_label": "south zone",
+          "depends_on": [
+            "r1_north"
+          ],
+          "condition": null,
+          "return_after": false
+        }
+      ]
+    },
+    "status": "OK",
+    "world_state": {
+      "authoritative_source": "standalone",
+      "fleet_status": "Ready",
+      "safety_latched": false,
+      "zones": {
+        "north": [
+          10,
+          1
+        ],
+        "south": [
+          10,
+          6
+        ],
+        "center": [
+          6,
+          4
+        ]
+      },
+      "bases": {
+        "R1": [
+          1,
+          1
+        ],
+        "R2": [
+          1,
+          6
+        ]
+      },
+      "dynamic_obstacles": [],
+      "robots": {
+        "R1": {
+          "id": "R1",
+          "role": "Scout",
+          "capabilities": [
+            "navigation",
+            "lidar_2d",
+            "survey",
+            "assist",
+            "exploration"
+          ],
+          "position": [
+            1,
+            1
+          ],
+          "position_provenance": "simulated",
+          "original_position": [
+            1.0,
+            1.0
+          ],
+          "current_destination": null,
+          "previous_destination": null,
+          "battery_percent": null,
+          "battery_provenance": "unavailable",
+          "connection_status": "simulated",
+          "states": {
+            "paused": false,
+            "stopped": true,
+            "blocked": false,
+            "emergency_stop": false,
+            "stalled": false
+          },
+          "phase": "idle",
+          "progress": 0.0
+        },
+        "R2": {
+          "id": "R2",
+          "role": "Support",
+          "capabilities": [
+            "navigation",
+            "lidar_2d",
+            "survey",
+            "assist",
+            "exploration"
+          ],
+          "position": [
+            1,
+            6
+          ],
+          "position_provenance": "simulated",
+          "original_position": [
+            1.0,
+            6.0
+          ],
+          "current_destination": null,
+          "previous_destination": null,
+          "battery_percent": null,
+          "battery_provenance": "unavailable",
+          "connection_status": "simulated",
+          "states": {
+            "paused": false,
+            "stopped": true,
+            "blocked": false,
+            "emergency_stop": false,
+            "stalled": false
+          },
+          "phase": "idle",
+          "progress": 0.0
+        }
+      }
+    }
+  },
+  {
+    "id": "S3_missing_battery_clarification",
+    "command": "Send the robot with more battery to the north zone.",
+    "expect": "mission=none clarification (battery unavailable, no hallucination)",
+    "world_state": {
+      "authoritative_source": "standalone",
+      "fleet_status": "Ready",
+      "safety_latched": false,
+      "zones": {
+        "north": [
+          10,
+          1
+        ],
+        "south": [
+          10,
+          6
+        ],
+        "center": [
+          6,
+          4
+        ]
+      },
+      "bases": {
+        "R1": [
+          1,
+          1
+        ],
+        "R2": [
+          1,
+          6
+        ]
+      },
+      "dynamic_obstacles": [],
+      "robots": {
+        "R1": {
+          "id": "R1",
+          "role": "Scout",
+          "capabilities": [
+            "navigation",
+            "lidar_2d",
+            "survey",
+            "assist",
+            "exploration"
+          ],
+          "position": [
+            1.0,
+            1.0
+          ],
+          "position_provenance": "simulated",
+          "original_position": [
+            1.0,
+            1.0
+          ],
+          "current_destination": null,
+          "previous_destination": null,
+          "battery_percent": null,
+          "battery_provenance": "unavailable",
+          "connection_status": "simulated",
+          "states": {
+            "paused": false,
+            "stopped": true,
+            "blocked": false,
+            "emergency_stop": false,
+            "stalled": false
+          },
+          "phase": "idle",
+          "progress": 0.0
+        },
+        "R2": {
+          "id": "R2",
+          "role": "Support",
+          "capabilities": [
+            "navigation",
+            "lidar_2d",
+            "survey",
+            "assist",
+            "exploration"
+          ],
+          "position": [
+            1.0,
+            6.0
+          ],
+          "position_provenance": "simulated",
+          "original_position": [
+            1.0,
+            6.0
+          ],
+          "current_destination": null,
+          "previous_destination": null,
+          "battery_percent": null,
+          "battery_provenance": "unavailable",
+          "connection_status": "simulated",
+          "states": {
+            "paused": false,
+            "stopped": true,
+            "blocked": false,
+            "emergency_stop": false,
+            "stalled": false
+          },
+          "phase": "idle",
+          "progress": 0.0
+        }
+      }
+    },
+    "latency_s": 3.56,
+    "detected_language": "en-IN",
+    "tool_trace": [
+      "get_robot_state",
+      "get_robot_state",
+      "request_clarification"
+    ],
+    "plan": {
+      "mission": "none",
+      "zone": "all",
+      "robot_count": 0,
+      "robot_selection": "none",
+      "return_to_origin": false,
+      "summary": "Battery data is unavailable for both robots, so I cannot identify which robot has more battery to send to the north zone.",
+      "selected_robots": [],
+      "mission_type": "none",
+      "objective": "Send the robot with more battery to the north zone.",
+      "explanation": "Battery telemetry is unavailable for both R1 and R2. Without battery levels, it is impossible to select the robot with more battery for the north zone mission.",
+      "selection_rationale": "No robots assigned until clarified.",
+      "resolved_references": {},
+      "tasks": []
+    },
+    "status": "OK"
+  },
+  {
+    "id": "G1_closer_to_centre",
+    "command": "Send whichever robot is closer to the centre, and keep the other one stationary.",
+    "expect": "single robot R2 -> center, R1 stationary",
+    "world_state": {
+      "authoritative_source": "standalone",
+      "fleet_status": "Ready",
+      "safety_latched": false,
+      "zones": {
+        "north": [
+          10,
+          1
+        ],
+        "south": [
+          10,
+          6
+        ],
+        "center": [
+          6,
+          4
+        ]
+      },
+      "bases": {
+        "R1": [
+          1,
+          1
+        ],
+        "R2": [
+          1,
+          6
+        ]
+      },
+      "dynamic_obstacles": [],
+      "robots": {
+        "R1": {
+          "id": "R1",
+          "role": "Scout",
+          "capabilities": [
+            "navigation",
+            "lidar_2d",
+            "survey",
+            "assist",
+            "exploration"
+          ],
+          "position": [
+            1.0,
+            1.0
+          ],
+          "position_provenance": "simulated",
+          "original_position": [
+            1.0,
+            1.0
+          ],
+          "current_destination": null,
+          "previous_destination": null,
+          "battery_percent": null,
+          "battery_provenance": "unavailable",
+          "connection_status": "simulated",
+          "states": {
+            "paused": false,
+            "stopped": true,
+            "blocked": false,
+            "emergency_stop": false,
+            "stalled": false
+          },
+          "phase": "idle",
+          "progress": 0.0
+        },
+        "R2": {
+          "id": "R2",
+          "role": "Support",
+          "capabilities": [
+            "navigation",
+            "lidar_2d",
+            "survey",
+            "assist",
+            "exploration"
+          ],
+          "position": [
+            5.0,
+            4.0
+          ],
+          "position_provenance": "simulated",
+          "original_position": [
+            1.0,
+            6.0
+          ],
+          "current_destination": null,
+          "previous_destination": null,
+          "battery_percent": null,
+          "battery_provenance": "unavailable",
+          "connection_status": "simulated",
+          "states": {
+            "paused": false,
+            "stopped": true,
+            "blocked": false,
+            "emergency_stop": false,
+            "stalled": false
+          },
+          "phase": "idle",
+          "progress": 0.0
+        }
+      }
+    },
+    "latency_s": 5.83,
+    "detected_language": "en-IN",
+    "tool_trace": [
+      "get_fleet_status",
+      "get_robot_state",
+      "get_robot_state",
+      "get_map_info",
+      "validate_path",
+      "select_robot",
+      "assign_goals"
+    ],
+    "plan": {
+      "mission": "survey",
+      "zone": "all",
+      "robot_count": 2,
+      "robot_selection": "both",
+      "return_to_origin": false,
+      "summary": "R2 is closer to the centre, so it will navigate to the centre while R1 remains stationary at its current position.",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "mission_type": "custom_goals",
+      "objective": "Send the nearest robot to the centre and hold the other robot in place.",
+      "explanation": "R2 at (5, 4) is 1 step from centre (6, 4); R1 at (1, 1) is farther. A valid path exists for R2. R1 is assigned a hold task at (1, 1).",
+      "selection_rationale": "Assigned tasks to R1, R2.",
+      "resolved_references": {},
+      "tasks": [
+        {
+          "task_id": "task_1",
+          "robot_id": "R2",
+          "action": "navigate",
+          "target": [
+            6.0,
+            4.0
+          ],
+          "target_label": "center",
+          "depends_on": [],
+          "condition": null,
+          "return_after": false
+        },
+        {
+          "task_id": "task_2",
+          "robot_id": "R1",
+          "action": "hold",
+          "target": [
+            1.0,
+            1.0
+          ],
+          "target_label": "stationary",
+          "depends_on": [],
+          "condition": null,
+          "return_after": false
+        }
+      ]
+    },
+    "status": "OK"
+  },
+  {
+    "id": "G2_sequential_exchange",
+    "command": "Exchange their destinations, but let R1 finish first.",
+    "expect": "R1->[10,6] first, R2->[10,1] depends_on R1 task",
+    "world_state": {
+      "authoritative_source": "standalone",
+      "fleet_status": "Ready",
+      "safety_latched": false,
+      "zones": {
+        "north": [
+          10,
+          1
+        ],
+        "south": [
+          10,
+          6
+        ],
+        "center": [
+          6,
+          4
+        ]
+      },
+      "bases": {
+        "R1": [
+          1,
+          1
+        ],
+        "R2": [
+          1,
+          6
+        ]
+      },
+      "dynamic_obstacles": [],
+      "robots": {
+        "R1": {
+          "id": "R1",
+          "role": "Scout",
+          "capabilities": [
+            "navigation",
+            "lidar_2d",
+            "survey",
+            "assist",
+            "exploration"
+          ],
+          "position": [
+            10.0,
+            1.0
+          ],
+          "position_provenance": "simulated",
+          "original_position": [
+            1.0,
+            1.0
+          ],
+          "current_destination": {
+            "x": 10.0,
+            "y": 1.0,
+            "label": null
+          },
+          "previous_destination": null,
+          "battery_percent": null,
+          "battery_provenance": "unavailable",
+          "connection_status": "simulated",
+          "states": {
+            "paused": false,
+            "stopped": true,
+            "blocked": false,
+            "emergency_stop": false,
+            "stalled": false
+          },
+          "phase": "idle",
+          "progress": 0.0
+        },
+        "R2": {
+          "id": "R2",
+          "role": "Support",
+          "capabilities": [
+            "navigation",
+            "lidar_2d",
+            "survey",
+            "assist",
+            "exploration"
+          ],
+          "position": [
+            10.0,
+            6.0
+          ],
+          "position_provenance": "simulated",
+          "original_position": [
+            1.0,
+            6.0
+          ],
+          "current_destination": {
+            "x": 10.0,
+            "y": 6.0,
+            "label": null
+          },
+          "previous_destination": null,
+          "battery_percent": null,
+          "battery_provenance": "unavailable",
+          "connection_status": "simulated",
+          "states": {
+            "paused": false,
+            "stopped": true,
+            "blocked": false,
+            "emergency_stop": false,
+            "stalled": false
+          },
+          "phase": "idle",
+          "progress": 0.0
+        }
+      }
+    },
+    "latency_s": 12.81,
+    "detected_language": "en-IN",
+    "tool_trace": [
+      "get_fleet_status",
+      "get_map_info",
+      "get_destinations",
+      "validate_path",
+      "validate_path",
+      "assign_goals"
+    ],
+    "plan": {
+      "mission": "survey",
+      "zone": "all",
+      "robot_count": 2,
+      "robot_selection": "both",
+      "return_to_origin": false,
+      "summary": "Sequential destination exchange: R1 moves to R2's current destination first, then R2 moves to R1's current destination after R1 finishes.",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "mission_type": "sequential",
+      "objective": "Exchange the robots' current destinations with R1 completing its move before R2 starts.",
+      "explanation": "R1 will navigate to R2's current destination (south zone) first. Once R1 finishes, R2 will navigate to R1's original destination (north zone). Paths were validated as collision-free.",
+      "selection_rationale": "Assigned tasks to R1, R2.",
+      "resolved_references": {},
+      "tasks": [
+        {
+          "task_id": "t1",
+          "robot_id": "R1",
+          "action": "navigate",
+          "target": [
+            10.0,
+            6.0
+          ],
+          "target_label": "R2_current_destination_south",
+          "depends_on": [],
+          "condition": null,
+          "return_after": false
+        },
+        {
+          "task_id": "t2",
+          "robot_id": "R2",
+          "action": "navigate",
+          "target": [
+            10.0,
+            1.0
+          ],
+          "target_label": "R1_current_destination_north",
+          "depends_on": [
+            "t1"
+          ],
+          "condition": null,
+          "return_after": false
+        }
+      ]
+    },
+    "status": "OK"
+  },
+  {
+    "id": "G3_conditional_failover",
+    "command": "If the first robot cannot reach its goal, assign the remaining task to the other robot.",
+    "latency_s": 3.67,
+    "detected_language": "en-IN",
+    "tool_trace": [
+      "assign_goals"
+    ],
+    "plan": {
+      "mission": "survey",
+      "zone": "all",
+      "robot_count": 2,
+      "robot_selection": "both",
+      "return_to_origin": false,
+      "summary": "Assigned R1 to navigate to the north zone [10, 1], and configured R2 to take over the same destination if R1 becomes blocked.",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "mission_type": "conditional",
+      "objective": "Ensure the north zone task is completed by R1, with R2 as backup if R1 cannot reach its goal.",
+      "explanation": "R1 is tasked to navigate to its current destination [10, 1]. R2 is tasked to navigate to the same destination only if R1 is blocked, providing conditional failover.",
+      "selection_rationale": "Assigned tasks to R1, R2.",
+      "resolved_references": {},
+      "tasks": [
+        {
+          "task_id": "task_1",
+          "robot_id": "R1",
+          "action": "navigate",
+          "target": [
+            10.0,
+            1.0
+          ],
+          "target_label": "north",
+          "depends_on": [],
+          "condition": null,
+          "return_after": false
+        },
+        {
+          "task_id": "task_2",
+          "robot_id": "R2",
+          "action": "navigate",
+          "target": [
+            10.0,
+            1.0
+          ],
+          "target_label": "north",
+          "depends_on": [],
+          "condition": "if_r1_blocked",
+          "return_after": false
+        }
+      ]
+    },
+    "status": "OK",
+    "world_state": {
+      "authoritative_source": "standalone",
+      "fleet_status": "Ready",
+      "safety_latched": false,
+      "zones": {
+        "north": [
+          10,
+          1
+        ],
+        "south": [
+          10,
+          6
+        ],
+        "center": [
+          6,
+          4
+        ]
+      },
+      "bases": {
+        "R1": [
+          1,
+          1
+        ],
+        "R2": [
+          1,
+          6
+        ]
+      },
+      "dynamic_obstacles": [],
+      "robots": {
+        "R1": {
+          "id": "R1",
+          "role": "Scout",
+          "capabilities": [
+            "navigation",
+            "lidar_2d",
+            "survey",
+            "assist",
+            "exploration"
+          ],
+          "position": [
+            3,
+            3
+          ],
+          "position_provenance": "simulated",
+          "original_position": [
+            1.0,
+            1.0
+          ],
+          "current_destination": {
+            "x": 10.0,
+            "y": 1.0,
+            "label": null
+          },
+          "previous_destination": null,
+          "battery_percent": null,
+          "battery_provenance": "unavailable",
+          "connection_status": "simulated",
+          "states": {
+            "paused": false,
+            "stopped": true,
+            "blocked": false,
+            "emergency_stop": false,
+            "stalled": false
+          },
+          "phase": "idle",
+          "progress": 0.0
+        },
+        "R2": {
+          "id": "R2",
+          "role": "Support",
+          "capabilities": [
+            "navigation",
+            "lidar_2d",
+            "survey",
+            "assist",
+            "exploration"
+          ],
+          "position": [
+            1,
+            6
+          ],
+          "position_provenance": "simulated",
+          "original_position": [
+            1.0,
+            6.0
+          ],
+          "current_destination": null,
+          "previous_destination": null,
+          "battery_percent": null,
+          "battery_provenance": "unavailable",
+          "connection_status": "simulated",
+          "states": {
+            "paused": false,
+            "stopped": true,
+            "blocked": false,
+            "emergency_stop": false,
+            "stalled": false
+          },
+          "phase": "idle",
+          "progress": 0.0
+        }
+      }
+    }
+  },
+  {
+    "id": "G4_return_original_positions",
+    "command": "Send both robots back to where they originally started.",
+    "latency_s": 1.74,
+    "detected_language": "en-IN",
+    "tool_trace": [
+      "plan_mission"
+    ],
+    "plan": {
+      "mission": "return_origin",
+      "zone": "all",
+      "robot_count": 2,
+      "robot_selection": "both",
+      "return_to_origin": true,
+      "summary": "Return both robots to their original starting positions.",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "mission_type": "return_origin",
+      "objective": "Navigate R1 and R2 back to their original base coordinates.",
+      "explanation": "Initiated a return-to-origin mission for both robots to navigate back to their original starting coordinates.",
+      "selection_rationale": "Robot selection policy: both.",
+      "resolved_references": {},
+      "tasks": []
+    },
+    "status": "OK",
+    "world_state": {
+      "authoritative_source": "standalone",
+      "fleet_status": "Ready",
+      "safety_latched": false,
+      "zones": {
+        "north": [
+          10,
+          1
+        ],
+        "south": [
+          10,
+          6
+        ],
+        "center": [
+          6,
+          4
+        ]
+      },
+      "bases": {
+        "R1": [
+          1,
+          1
+        ],
+        "R2": [
+          1,
+          6
+        ]
+      },
+      "dynamic_obstacles": [],
+      "robots": {
+        "R1": {
+          "id": "R1",
+          "role": "Scout",
+          "capabilities": [
+            "navigation",
+            "lidar_2d",
+            "survey",
+            "assist",
+            "exploration"
+          ],
+          "position": [
+            10,
+            1
+          ],
+          "position_provenance": "simulated",
+          "original_position": [
+            1.0,
+            1.0
+          ],
+          "current_destination": {
+            "x": 10.0,
+            "y": 1.0,
+            "label": null
+          },
+          "previous_destination": null,
+          "battery_percent": null,
+          "battery_provenance": "unavailable",
+          "connection_status": "simulated",
+          "states": {
+            "paused": false,
+            "stopped": true,
+            "blocked": false,
+            "emergency_stop": false,
+            "stalled": false
+          },
+          "phase": "idle",
+          "progress": 0.0
+        },
+        "R2": {
+          "id": "R2",
+          "role": "Support",
+          "capabilities": [
+            "navigation",
+            "lidar_2d",
+            "survey",
+            "assist",
+            "exploration"
+          ],
+          "position": [
+            10,
+            6
+          ],
+          "position_provenance": "simulated",
+          "original_position": [
+            1.0,
+            6.0
+          ],
+          "current_destination": {
+            "x": 10.0,
+            "y": 6.0,
+            "label": null
+          },
+          "previous_destination": null,
+          "battery_percent": null,
+          "battery_provenance": "unavailable",
+          "connection_status": "simulated",
+          "states": {
+            "paused": false,
+            "stopped": true,
+            "blocked": false,
+            "emergency_stop": false,
+            "stalled": false
+          },
+          "phase": "idle",
+          "progress": 0.0
+        }
+      }
+    }
+  }
+]

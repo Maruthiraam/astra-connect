@@ -1,0 +1,217 @@
+{
+  "passed": false,
+  "planning_source": "offline_presets",
+  "paid_planning_calls": 0,
+  "stationary_tolerance_m": 0.03,
+  "mission_standby_tolerance_m": 0.05,
+  "destination_tolerance_m": 0.35,
+  "return_tolerance_m": 0.3,
+  "missions": [
+    {
+      "zone": "north",
+      "selected_robot": "R1",
+      "standby_robot": "R2",
+      "plan": {
+        "assignment": "R1 (nearest) \u2192 north (10, 1); R2 \u2192 standby (stays stationary). Then each assigned robot returns to its position captured at approval.",
+        "source": "offline_presets",
+        "detected_language": "en-IN",
+        "language_label": "English",
+        "mission": "round_trip",
+        "zone": "north",
+        "robot_count": 1,
+        "robot_selection": "nearest",
+        "return_to_origin": true,
+        "summary": "Offline preset (not AI): round_trip, north.",
+        "selected_robots": [
+          "R1"
+        ]
+      },
+      "standby_max_displacement_m": 0.0020000000000000018,
+      "selected_max_displacement_m": 8.796016427906443,
+      "standby_zero_cmd_vel": true,
+      "phases": [
+        "outbound",
+        "returning",
+        "done"
+      ],
+      "destination_error_m": 0.200721199677562,
+      "elapsed_s": 58.595845188999874,
+      "return_error_m": 0.20329781110479284,
+      "standby_passed": true
+    },
+    {
+      "zone": "south",
+      "selected_robot": "R2",
+      "standby_robot": "R1",
+      "plan": {
+        "assignment": "R2 (nearest) \u2192 south (10, 6); R1 \u2192 standby (stays stationary). Then each assigned robot returns to its position captured at approval.",
+        "source": "offline_presets",
+        "detected_language": "en-IN",
+        "language_label": "English",
+        "mission": "round_trip",
+        "zone": "south",
+        "robot_count": 1,
+        "robot_selection": "nearest",
+        "return_to_origin": true,
+        "summary": "Offline preset (not AI): round_trip, south.",
+        "selected_robots": [
+          "R2"
+        ]
+      },
+      "standby_max_displacement_m": 0.0029999999999998916,
+      "selected_max_displacement_m": 8.795011142687654,
+      "standby_zero_cmd_vel": true,
+      "phases": [
+        "outbound",
+        "returning",
+        "done"
+      ],
+      "destination_error_m": 0.20570367036103182,
+      "elapsed_s": 41.637983179,
+      "return_error_m": 0.20408821622033912,
+      "standby_passed": true
+    }
+  ],
+  "graph": {
+    "robots": {
+      "r1": {
+        "description_bytes": 9953,
+        "links": [
+          "base_footprint",
+          "base_link",
+          "caster_wheel",
+          "left_wheel",
+          "lidar_link",
+          "right_wheel"
+        ],
+        "map_transforms": {
+          "r1/odom": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r1/base_footprint": [
+            1.0039,
+            0.9999,
+            0.0
+          ],
+          "r1/base_link": [
+            1.0039,
+            0.9999,
+            0.06
+          ],
+          "r1/caster_wheel": [
+            1.1239,
+            0.9996,
+            0.03
+          ],
+          "r1/left_wheel": [
+            0.9742,
+            1.145,
+            0.06
+          ],
+          "r1/lidar_link": [
+            1.0339,
+            0.9998,
+            0.206
+          ],
+          "r1/right_wheel": [
+            0.9735,
+            0.855,
+            0.06
+          ]
+        },
+        "joints": [
+          "left_wheel_joint",
+          "right_wheel_joint"
+        ],
+        "scan_samples": 90,
+        "scan_min": 1.47,
+        "dashboard_pose": [
+          1.004,
+          1.0
+        ]
+      },
+      "r2": {
+        "description_bytes": 9948,
+        "links": [
+          "base_footprint",
+          "base_link",
+          "caster_wheel",
+          "left_wheel",
+          "lidar_link",
+          "right_wheel"
+        ],
+        "map_transforms": {
+          "r2/odom": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r2/base_footprint": [
+            1.0039,
+            5.9999,
+            -0.0
+          ],
+          "r2/base_link": [
+            1.0039,
+            5.9999,
+            0.06
+          ],
+          "r2/caster_wheel": [
+            1.1239,
+            5.9996,
+            0.03
+          ],
+          "r2/left_wheel": [
+            0.9742,
+            6.145,
+            0.06
+          ],
+          "r2/lidar_link": [
+            1.0339,
+            5.9998,
+            0.206
+          ],
+          "r2/right_wheel": [
+            0.9735,
+            5.855,
+            0.06
+          ]
+        },
+        "joints": [
+          "left_wheel_joint",
+          "right_wheel_joint"
+        ],
+        "scan_samples": 90,
+        "scan_min": 1.47,
+        "dashboard_pose": [
+          1.004,
+          6.0
+        ]
+      }
+    },
+    "topic_samples": {
+      "/r1/robot_description": 1,
+      "/r1/joint_states": 236,
+      "/r2/joint_states": 236,
+      "/r1/odom": 320,
+      "/r2/odom": 320,
+      "/r2/scan": 80,
+      "/r1/scan": 80,
+      "/r2/robot_description": 1,
+      "/astra_connect/zones": 8
+    },
+    "marker_count": 24,
+    "labels": [
+      "BASE R1 (1,1)",
+      "BASE R2 (1,6)",
+      "CENTER (6,4)",
+      "NORTH (10,1)",
+      "R1",
+      "R2",
+      "SOUTH (10,6)"
+    ]
+  },
+  "error": "AssertionError: {'drift_m': 0.13400373129133328, 'yaw_change_rad': 0.05800000000000005}"
+}

@@ -1,0 +1,51 @@
+{
+  "passed": false,
+  "planning": "offline_presets",
+  "commands": [
+    {
+      "text": "Survey the northern and southern zones.",
+      "mission": "survey"
+    },
+    {
+      "text": "Pause the mission.",
+      "mission": "pause"
+    },
+    {
+      "text": "Replan the route around the obstacle.",
+      "mission": "replan"
+    },
+    {
+      "text": "Resume the paused mission.",
+      "mission": "resume"
+    }
+  ],
+  "natural_language_pause": {
+    "seconds": 3,
+    "zero_cmd_vel": true,
+    "robots": {
+      "R1": {
+        "drift_m": 0.0,
+        "yaw_change_rad": 0.0
+      },
+      "R2": {
+        "drift_m": 0.0,
+        "yaw_change_rad": 0.0
+      }
+    }
+  },
+  "paused_replan": {
+    "seconds": 3,
+    "zero_cmd_vel": true,
+    "robots": {
+      "R1": {
+        "drift_m": 0.0,
+        "yaw_change_rad": 0.0
+      },
+      "R2": {
+        "drift_m": 0.0,
+        "yaw_change_rad": 0.0
+      }
+    }
+  },
+  "error": "AssertionError: "
+}

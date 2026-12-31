@@ -1,0 +1,334 @@
+FFFFFF                                                                   [100%]
+=================================== FAILURES ===================================
+_ TestSafetyControls.test_failed_proactive_peer_detour_stops_without_indexing_empty_path _
+
+self = <test_ros_navigator.TestSafetyControls testMethod=test_failed_proactive_peer_detour_stops_without_indexing_empty_path>
+
+    def test_failed_proactive_peer_detour_stops_without_indexing_empty_path(self):
+        self.node.cmd_pubs = {ns: Mock() for ns in ('r1', 'r2')}
+        self.node.robots['r1'].update(x=10.0, y=3.0, goal=(10.0, 6.0),
+                                    path=[(10, 4), (10, 6)], yaw=1.57, front_blocked=False)
+        self.node.robots['r2'].update(x=10.0, y=4.0, goal=None, phase='idle')
+        self.node.active_robots = {'r1'}
+        def no_detour(ns, goal, peer_cell):
+            self.node.robots[ns]['path'] = []
+            return []
+        self.node._peer_detour = Mock(side_effect=no_detour)
+>       self.node.control_loop()
+
+../test_ros_navigator.py:278: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <astra_connect_sim.mission_navigator.AstraMissionNavigator object at 0x7034b4fe57e0>
+
+    def control_loop(self):
+        if not self.check_dashboard_watchdog():
+            return
+        if self.status not in {"Running", "Blocked"} or self.estop_latched or getattr(self, "dashboard_fault_latched", False):
+            self._stop_all()
+            return
+        any_pending = False
+        any_moved = False
+        r1, r2 = self.robots["r1"], self.robots["r2"]
+        inter_robot_dist = math.hypot(r1["x"] - r2["x"], r1["y"] - r2["y"])
+        for ns in ("r1", "r2"):
+            r = self.robots[ns]
+            if r.get("paused"):
+                self._stop_robot(ns)
+                r["status"] = "Paused"
+                any_pending = True
+                continue
+            if r["goal"] is None or r["phase"] in ("done", "failed"):
+                self._stop_robot(ns)
+                continue
+            any_pending = True
+            if not r["odom_received"]:
+                self._stop_robot(ns)
+                r["status"] = "Waiting for Gazebo odom"
+                continue
+            gx, gy = r["goal"]
+            goal_dist = math.hypot(gx - r["x"], gy - r["y"])
+            if goal_dist <= ARRIVAL_TOLERANCE_M:
+                self._stop_robot(ns)
+                if ((self.mission and self.mission["mission"] == "round_trip") or r.get("return_after")) and r["phase"] == "outbound":
+                    r["goal"] = r["origin"]
+                    r["phase"] = "returning"
+                    r["status"] = "Returning to origin"
+                    r["blocked_since"] = None
+                    self._plan_robot(ns, r["goal"])
+                    self._log(f"{r['id']} reached destination ({gx:.2f}, {gy:.2f}); returning to origin ({r['origin'][0]:.2f}, {r['origin'][1]:.2f}).")
+                else:
+                    tid = r.get("active_task_id")
+                    if tid:
+                        self.completed_task_ids.add(tid)
+                        r["active_task_id"] = None
+                    r["phase"] = "done"
+                    r["status"] = "Arrived"
+                    r["return_after"] = False
+                    r["path"] = []
+                    r["blocked_since"] = None
+                    self._publish_path(ns, [])
+                    self._log(f"{r['id']} arrived at ({r['x']:.2f}, {r['y']:.2f}) (target {gx:.2f}, {gy:.2f}, err={goal_dist:.2f}m).")
+                    if self.pending_tasks:
+                        r["goal"] = None
+                        self._dispatch_ready_tasks()
+                any_moved = True
+                continue
+    
+            if not r["path"]:
+                self._plan_robot(ns, r["goal"])
+            if not r["path"]:
+                self._stop_robot(ns)
+                r["status"] = "Waiting: blocked"
+                now_t = time.monotonic()
+                if r["blocked_since"] is None:
+                    r["blocked_since"] = now_t
+                elif now_t - r["blocked_since"] >= 2.0:
+                    self._mark_failed(ns, "no path to assigned goal")
+                continue
+            r["blocked_since"] = None
+    
+            # A sequential task may target a cell currently occupied by an idle
+            # peer waiting on a dependency. The idle peer moves aside first.
+            if self._yield_idle_peer(ns, r["goal"], r["path"]):
+                r["path"] = self._plan_robot(ns, r["goal"]) or r["path"]
+    
+            # Advance past reached intermediate cell waypoints before decisions so
+            # steering targets the next actual waypoint.
+            while len(r["path"]) > 1:
+                wx, wy = r["path"][0]
+                if math.hypot(wx - r["x"], wy - r["y"]) < 0.28:
+                    r["path"].pop(0)
+                else:
+                    break
+    
+            other = self.robots["r2" if ns == "r1" else "r1"]
+            other_cell = self._cell(other)
+            r1_moving = r1["goal"] is not None and r1["phase"] not in ("done", "failed") and not r1.get("paused")
+            # Lower-priority R2 yields early to an active R1; stopping before
+            # close approach leaves room for braking/ODE coasting.
+            if ns == "r2" and r1_moving and inter_robot_dist < 1.15 and not r1.get("stalled"):
+                self._stop_robot(ns)
+                r["status"] = "Yielding to R1"
+                any_moved = True
+                continue
+            path_cells = {(clamp(int(round(float(px))), 0, W - 1), clamp(int(round(float(py))), 0, H - 1))
+                          for px, py in r["path"]}
+            # Proactively route around a nearby peer's cell before LiDAR contact,
+            # including a paused or idle robot that blocks the current route.
+            if other_cell in path_cells and inter_robot_dist < 1.35:
+                detour = self._peer_detour(ns, r["goal"], other_cell)
+                if detour:
+                    r["path"] = detour
+                    r["status"] = "Detouring around peer"
+                    self._log(f"{r['id']} proactively detouring around {other['id']} at {other_cell}.")
+                    path_cells = {(clamp(int(round(float(px))), 0, W - 1), clamp(int(round(float(py))), 0, H - 1))
+                                  for px, py in r["path"]}
+    
+>           tx, ty = float(r["path"][0][0]), float(r["path"][0][1])
+E           IndexError: list index out of range
+
+src/astra_connect_sim/astra_connect_sim/mission_navigator.py:839: IndexError
+_ TestSafetyControls.test_lidar_wait_replans_after_deadline_and_clear_scan_releases_timer _
+
+self = <test_ros_navigator.TestSafetyControls testMethod=test_lidar_wait_replans_after_deadline_and_clear_scan_releases_timer>
+
+    def test_lidar_wait_replans_after_deadline_and_clear_scan_releases_timer(self):
+        self.node.cmd_pubs = {ns: Mock() for ns in ('r1', 'r2')}
+        self.node.replans = 0
+        self.node._replan_all = Mock()
+        self.node.robots['r2'].update(goal=None, phase='idle')
+        robot = self.node.robots['r1']
+        robot.update(yaw=0.0, front_blocked=True, front_min=0.2, replan_attempts=0)
+        with patch('astra_connect_sim.mission_navigator.time.monotonic', return_value=100.5):
+            self.node.control_loop()
+        self.assertEqual(robot['blocked_since'], 100.5)
+        with patch('astra_connect_sim.mission_navigator.time.monotonic', return_value=102.2):
+            self.node.control_loop()
+>       self.assertIn((3, 1), self.node.dynamic_obstacles)
+E       AssertionError: (3, 1) not found in set()
+
+../test_ros_navigator.py:259: AssertionError
+__________ TestSafetyControls.test_unselected_idle_peer_never_yields ___________
+
+self = <test_ros_navigator.TestSafetyControls testMethod=test_unselected_idle_peer_never_yields>
+
+    def test_unselected_idle_peer_never_yields(self):
+        self.node.active_robots = {'r1'}
+        self.node._plan_robot = Mock()
+        self.node.robots['r1'].update(x=10.0, y=4.0, goal=(10.0, 6.0))
+        self.node.robots['r2'].update(x=10.0, y=6.0, goal=None, phase='idle')
+>       self.assertIsNone(self.node._yield_idle_peer('r1', (10.0, 6.0), [(10, 5), (10, 6)]))
+E       AssertionError: (9.0, 6.0) is not None
+
+../test_ros_navigator.py:242: AssertionError
+_ TestDashboardWatchdog.test_failed_proactive_peer_detour_stops_without_indexing_empty_path _
+
+self = <test_ros_navigator.TestDashboardWatchdog testMethod=test_failed_proactive_peer_detour_stops_without_indexing_empty_path>
+
+    def test_failed_proactive_peer_detour_stops_without_indexing_empty_path(self):
+        self.node.cmd_pubs = {ns: Mock() for ns in ('r1', 'r2')}
+        self.node.robots['r1'].update(x=10.0, y=3.0, goal=(10.0, 6.0),
+                                    path=[(10, 4), (10, 6)], yaw=1.57, front_blocked=False)
+        self.node.robots['r2'].update(x=10.0, y=4.0, goal=None, phase='idle')
+        self.node.active_robots = {'r1'}
+        def no_detour(ns, goal, peer_cell):
+            self.node.robots[ns]['path'] = []
+            return []
+        self.node._peer_detour = Mock(side_effect=no_detour)
+>       self.node.control_loop()
+
+../test_ros_navigator.py:278: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <astra_connect_sim.mission_navigator.AstraMissionNavigator object at 0x7034b4e96a70>
+
+    def control_loop(self):
+        if not self.check_dashboard_watchdog():
+            return
+        if self.status not in {"Running", "Blocked"} or self.estop_latched or getattr(self, "dashboard_fault_latched", False):
+            self._stop_all()
+            return
+        any_pending = False
+        any_moved = False
+        r1, r2 = self.robots["r1"], self.robots["r2"]
+        inter_robot_dist = math.hypot(r1["x"] - r2["x"], r1["y"] - r2["y"])
+        for ns in ("r1", "r2"):
+            r = self.robots[ns]
+            if r.get("paused"):
+                self._stop_robot(ns)
+                r["status"] = "Paused"
+                any_pending = True
+                continue
+            if r["goal"] is None or r["phase"] in ("done", "failed"):
+                self._stop_robot(ns)
+                continue
+            any_pending = True
+            if not r["odom_received"]:
+                self._stop_robot(ns)
+                r["status"] = "Waiting for Gazebo odom"
+                continue
+            gx, gy = r["goal"]
+            goal_dist = math.hypot(gx - r["x"], gy - r["y"])
+            if goal_dist <= ARRIVAL_TOLERANCE_M:
+                self._stop_robot(ns)
+                if ((self.mission and self.mission["mission"] == "round_trip") or r.get("return_after")) and r["phase"] == "outbound":
+                    r["goal"] = r["origin"]
+                    r["phase"] = "returning"
+                    r["status"] = "Returning to origin"
+                    r["blocked_since"] = None
+                    self._plan_robot(ns, r["goal"])
+                    self._log(f"{r['id']} reached destination ({gx:.2f}, {gy:.2f}); returning to origin ({r['origin'][0]:.2f}, {r['origin'][1]:.2f}).")
+                else:
+                    tid = r.get("active_task_id")
+                    if tid:
+                        self.completed_task_ids.add(tid)
+                        r["active_task_id"] = None
+                    r["phase"] = "done"
+                    r["status"] = "Arrived"
+                    r["return_after"] = False
+                    r["path"] = []
+                    r["blocked_since"] = None
+                    self._publish_path(ns, [])
+                    self._log(f"{r['id']} arrived at ({r['x']:.2f}, {r['y']:.2f}) (target {gx:.2f}, {gy:.2f}, err={goal_dist:.2f}m).")
+                    if self.pending_tasks:
+                        r["goal"] = None
+                        self._dispatch_ready_tasks()
+                any_moved = True
+                continue
+    
+            if not r["path"]:
+                self._plan_robot(ns, r["goal"])
+            if not r["path"]:
+                self._stop_robot(ns)
+                r["status"] = "Waiting: blocked"
+                now_t = time.monotonic()
+                if r["blocked_since"] is None:
+                    r["blocked_since"] = now_t
+                elif now_t - r["blocked_since"] >= 2.0:
+                    self._mark_failed(ns, "no path to assigned goal")
+                continue
+            r["blocked_since"] = None
+    
+            # A sequential task may target a cell currently occupied by an idle
+            # peer waiting on a dependency. The idle peer moves aside first.
+            if self._yield_idle_peer(ns, r["goal"], r["path"]):
+                r["path"] = self._plan_robot(ns, r["goal"]) or r["path"]
+    
+            # Advance past reached intermediate cell waypoints before decisions so
+            # steering targets the next actual waypoint.
+            while len(r["path"]) > 1:
+                wx, wy = r["path"][0]
+                if math.hypot(wx - r["x"], wy - r["y"]) < 0.28:
+                    r["path"].pop(0)
+                else:
+                    break
+    
+            other = self.robots["r2" if ns == "r1" else "r1"]
+            other_cell = self._cell(other)
+            r1_moving = r1["goal"] is not None and r1["phase"] not in ("done", "failed") and not r1.get("paused")
+            # Lower-priority R2 yields early to an active R1; stopping before
+            # close approach leaves room for braking/ODE coasting.
+            if ns == "r2" and r1_moving and inter_robot_dist < 1.15 and not r1.get("stalled"):
+                self._stop_robot(ns)
+                r["status"] = "Yielding to R1"
+                any_moved = True
+                continue
+            path_cells = {(clamp(int(round(float(px))), 0, W - 1), clamp(int(round(float(py))), 0, H - 1))
+                          for px, py in r["path"]}
+            # Proactively route around a nearby peer's cell before LiDAR contact,
+            # including a paused or idle robot that blocks the current route.
+            if other_cell in path_cells and inter_robot_dist < 1.35:
+                detour = self._peer_detour(ns, r["goal"], other_cell)
+                if detour:
+                    r["path"] = detour
+                    r["status"] = "Detouring around peer"
+                    self._log(f"{r['id']} proactively detouring around {other['id']} at {other_cell}.")
+                    path_cells = {(clamp(int(round(float(px))), 0, W - 1), clamp(int(round(float(py))), 0, H - 1))
+                                  for px, py in r["path"]}
+    
+>           tx, ty = float(r["path"][0][0]), float(r["path"][0][1])
+E           IndexError: list index out of range
+
+src/astra_connect_sim/astra_connect_sim/mission_navigator.py:839: IndexError
+_ TestDashboardWatchdog.test_lidar_wait_replans_after_deadline_and_clear_scan_releases_timer _
+
+self = <test_ros_navigator.TestDashboardWatchdog testMethod=test_lidar_wait_replans_after_deadline_and_clear_scan_releases_timer>
+
+    def test_lidar_wait_replans_after_deadline_and_clear_scan_releases_timer(self):
+        self.node.cmd_pubs = {ns: Mock() for ns in ('r1', 'r2')}
+        self.node.replans = 0
+        self.node._replan_all = Mock()
+        self.node.robots['r2'].update(goal=None, phase='idle')
+        robot = self.node.robots['r1']
+        robot.update(yaw=0.0, front_blocked=True, front_min=0.2, replan_attempts=0)
+        with patch('astra_connect_sim.mission_navigator.time.monotonic', return_value=100.5):
+            self.node.control_loop()
+        self.assertEqual(robot['blocked_since'], 100.5)
+        with patch('astra_connect_sim.mission_navigator.time.monotonic', return_value=102.2):
+            self.node.control_loop()
+>       self.assertIn((3, 1), self.node.dynamic_obstacles)
+E       AssertionError: (3, 1) not found in set()
+
+../test_ros_navigator.py:259: AssertionError
+_________ TestDashboardWatchdog.test_unselected_idle_peer_never_yields _________
+
+self = <test_ros_navigator.TestDashboardWatchdog testMethod=test_unselected_idle_peer_never_yields>
+
+    def test_unselected_idle_peer_never_yields(self):
+        self.node.active_robots = {'r1'}
+        self.node._plan_robot = Mock()
+        self.node.robots['r1'].update(x=10.0, y=4.0, goal=(10.0, 6.0))
+        self.node.robots['r2'].update(x=10.0, y=6.0, goal=None, phase='idle')
+>       self.assertIsNone(self.node._yield_idle_peer('r1', (10.0, 6.0), [(10, 5), (10, 6)]))
+E       AssertionError: (9.0, 6.0) is not None
+
+../test_ros_navigator.py:242: AssertionError
+=========================== short test summary info ============================
+FAILED ../test_ros_navigator.py::TestSafetyControls::test_failed_proactive_peer_detour_stops_without_indexing_empty_path
+FAILED ../test_ros_navigator.py::TestSafetyControls::test_lidar_wait_replans_after_deadline_and_clear_scan_releases_timer
+FAILED ../test_ros_navigator.py::TestSafetyControls::test_unselected_idle_peer_never_yields
+FAILED ../test_ros_navigator.py::TestDashboardWatchdog::test_failed_proactive_peer_detour_stops_without_indexing_empty_path
+FAILED ../test_ros_navigator.py::TestDashboardWatchdog::test_lidar_wait_replans_after_deadline_and_clear_scan_releases_timer
+FAILED ../test_ros_navigator.py::TestDashboardWatchdog::test_unselected_idle_peer_never_yields
+6 failed, 32 deselected in 0.48s

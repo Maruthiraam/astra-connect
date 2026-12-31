@@ -1,0 +1,8 @@
+........................................................................ [ 50%]
+......................................................................   [100%]
+=============================== warnings summary ===============================
+test_ros_config.py::TestROSSubstitution::test_actual_command_and_parameter_value_preserve_colon_xml
+  Warning: private variables, such as '_ConstructUnits__ConstructUnitsValue', will be normal attributes in 3.11
+
+-- Docs: https://docs.pytest.org/en/stable/warnings.html
+142 passed, 1 warning in 13.20s

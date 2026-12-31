@@ -1,0 +1,414 @@
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)
+-- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+-- Found rclcpp: 16.0.19 (/opt/ros/humble/share/rclcpp/cmake)
+-- Found rosidl_generator_c: 3.1.9 (/opt/ros/humble/share/rosidl_generator_c/cmake)
+-- Found rosidl_adapter: 3.1.9 (/opt/ros/humble/share/rosidl_adapter/cmake)
+-- Found rosidl_generator_cpp: 3.1.9 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found rmw_implementation_cmake: 6.1.2 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)
+-- Found rmw_fastrtps_cpp: 6.2.10 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.2")  
+-- Found FastRTPS: /opt/ros/humble/include  
+-- Using RMW implementation 'rmw_fastrtps_cpp' as default
+-- Looking for C++ include pthread.h
+-- Looking for C++ include pthread.h - found
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Found rviz_common: 11.2.27 (/opt/ros/humble/share/rviz_common/cmake)
+-- Setting assimp_DIR to: '/opt/ros/humble/share/rviz_assimp_vendor/cmake/../../../opt/rviz_assimp_vendor/lib/cmake/assimp-4.1'
+-- Setting OGRE_DIR to: '/opt/ros/humble/share/rviz_ogre_vendor/cmake/../../../opt/rviz_ogre_vendor/lib/OGRE/cmake'
+-- Found OGRE
+--   static     : OFF
+--   components : HLMS;MeshLodGenerator;Overlay;Paging;Property;RTShaderSystem;Terrain;Volume
+--   plugins    : Plugin_BSPSceneManager;Plugin_OctreeSceneManager;Plugin_PCZSceneManager;Plugin_ParticleFX;RenderSystem_GL;RenderSystem_GL3Plus;Codec_STBI
+--   media      : /opt/ros/humble/opt/rviz_ogre_vendor/share/OGRE/Media
+-- OGRE_LIBRARIES: OgreHLMS;OgreMeshLodGenerator;OgreOverlay;OgrePaging;OgreProperty;OgreRTShaderSystem;OgreTerrain;OgreVolume;OgreMain
+-- OGRE_LIBRARY_DIRS: /opt/ros/humble/opt/rviz_ogre_vendor/lib
+-- OGRE_PLUGINS: Plugin_BSPSceneManager;Plugin_OctreeSceneManager;Plugin_PCZSceneManager;Plugin_ParticleFX;RenderSystem_GL;RenderSystem_GL3Plus;Codec_STBI
+-- OGRE_PLUGIN_DIR: /opt/ros/humble/opt/rviz_ogre_vendor/lib/OGRE
+-- rviz_ogre_vendor::OgreOverlay for IMPORTED_LOCATION_RELEASE: /opt/ros/humble/opt/rviz_ogre_vendor/lib/libOgreOverlay.so
+-- rviz_ogre_vendor::OgreOverlay for IMPORTED_LOCATION_DEBUG: /opt/ros/humble/opt/rviz_ogre_vendor/lib/libOgreOverlay.so
+-- rviz_ogre_vendor::OgreMain for IMPORTED_LOCATION_RELEASE: /opt/ros/humble/opt/rviz_ogre_vendor/lib/libOgreMain.so
+-- rviz_ogre_vendor::OgreMain for IMPORTED_LOCATION_DEBUG: /opt/ros/humble/opt/rviz_ogre_vendor/lib/libOgreMain.so
+-- Found ZLIB: /usr/lib/x86_64-linux-gnu/libz.so (found version "1.2.11") 
+-- Found OpenGL: /usr/lib/x86_64-linux-gnu/libOpenGL.so   
+-- Found X11: /usr/include   
+-- Looking for XOpenDisplay in /usr/lib/x86_64-linux-gnu/libX11.so;/usr/lib/x86_64-linux-gnu/libXext.so
+-- Looking for XOpenDisplay in /usr/lib/x86_64-linux-gnu/libX11.so;/usr/lib/x86_64-linux-gnu/libXext.so - found
+-- Looking for gethostbyname
+-- Looking for gethostbyname - found
+-- Looking for connect
+-- Looking for connect - found
+-- Looking for remove
+-- Looking for remove - found
+-- Looking for shmat
+-- Looking for shmat - found
+-- Looking for IceConnectionNumber in ICE
+-- Looking for IceConnectionNumber in ICE - found
+-- library: /usr/lib/x86_64-linux-gnu/libcurl.so
+-- Found Eigen3: TRUE (found version "3.4.0") 
+-- Ensuring Eigen3 include directory is part of orocos-kdl CMake target
+-- Found rviz_default_plugins: 11.2.27 (/opt/ros/humble/share/rviz_default_plugins/cmake)
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/astra-rviz-verify-build
+[ 50%] Building CXX object CMakeFiles/astra_rviz_verify.dir/main.cpp.o
+[100%] Linking CXX executable astra_rviz_verify
+[100%] Built target astra_rviz_verify
+EVIDENCE_DIR=/tmp/astra-rviz-evidence.7K7IvC
+CONFIG /home/shri/Projects/astra-connect/ros2_ws/src/astra_connect_sim/rviz/astra_connect.rviz sha256=1199d7de40a0a33da9f4d2c64a9d79660576ca088f4b4e4662d68a06f181ce5e
+ENV ROS_DOMAIN_ID=66 DISPLAY=:1
+[rviz_rendering:debug] Available Renderers(1): OpenGL Rendering Subsystem, at ./src/rviz_rendering/render_system.cpp:301
+[rviz_rendering:info] Stereo is NOT SUPPORTED, at ./src/rviz_rendering/render_system.cpp:543
+[rviz_rendering:info] OpenGl version: 4.6 (GLSL 4.6), at ./src/rviz_rendering/render_system.cpp:284
+[rviz_common:debug] Load pixmap at package://rviz_common/icons/plus.png, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Load pixmap at package://rviz_common/icons/minus.png, at ./src/rviz_common/load_resource.cpp:71
+[rviz_rendering:info] Stereo is NOT SUPPORTED, at ./src/rviz_rendering/render_system.cpp:543
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/TF.svg, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Error retrieving file [file:///opt/ros/humble/share/rviz_default_plugins/icons/classes/TF.svg]: Couldn't open file /opt/ros/humble/share/rviz_default_plugins/icons/classes/TF.svg, at ./src/rviz_common/load_resource.cpp:55
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/TF.png, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Load pixmap at package://rviz_common/icons/classes/Identity.svg, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Error retrieving file [file:///opt/ros/humble/share/rviz_common/icons/classes/Identity.svg]: Couldn't open file /opt/ros/humble/share/rviz_common/icons/classes/Identity.svg, at ./src/rviz_common/load_resource.cpp:55
+[rviz_common:debug] Load pixmap at package://rviz_common/icons/classes/Identity.png, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Error retrieving file [file:///opt/ros/humble/share/rviz_common/icons/classes/Identity.png]: Couldn't open file /opt/ros/humble/share/rviz_common/icons/classes/Identity.png, at ./src/rviz_common/load_resource.cpp:55
+[rviz_common:debug] Load pixmap at package://rviz_common/icons/default_class_icon.png, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Load pixmap at package://rviz_common/icons/options.png, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Load pixmap at package://rviz_common/icons/ok.png, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Load pixmap at package://rviz_common/icons/warning.png, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Load pixmap at package://rviz_common/icons/error.png, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/Orbit.svg, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Error retrieving file [file:///opt/ros/humble/share/rviz_default_plugins/icons/classes/Orbit.svg]: Couldn't open file /opt/ros/humble/share/rviz_default_plugins/icons/classes/Orbit.svg, at ./src/rviz_common/load_resource.cpp:55
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/Orbit.png, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Error retrieving file [file:///opt/ros/humble/share/rviz_default_plugins/icons/classes/Orbit.png]: Couldn't open file /opt/ros/humble/share/rviz_default_plugins/icons/classes/Orbit.png, at ./src/rviz_common/load_resource.cpp:55
+[rviz_common:debug] Load pixmap at package://rviz_common/icons/rotate.svg, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Load pixmap at package://rviz_common/icons/cursor.svg, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Load pixmap at package://rviz_common/icons/rotate_cam.svg, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Load pixmap at package://rviz_common/icons/move2d.svg, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Load pixmap at package://rviz_common/icons/move_z.svg, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Load pixmap at package://rviz_common/icons/zoom.svg, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Load pixmap at package://rviz_common/icons/crosshair.svg, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/FocusCamera.svg, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/Interact.svg, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Error retrieving file [file:///opt/ros/humble/share/rviz_default_plugins/icons/classes/Interact.svg]: Couldn't open file /opt/ros/humble/share/rviz_default_plugins/icons/classes/Interact.svg, at ./src/rviz_common/load_resource.cpp:55
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/Interact.png, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/Measure.svg, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/MoveCamera.svg, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Error retrieving file [file:///opt/ros/humble/share/rviz_default_plugins/icons/classes/MoveCamera.svg]: Couldn't open file /opt/ros/humble/share/rviz_default_plugins/icons/classes/MoveCamera.svg, at ./src/rviz_common/load_resource.cpp:55
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/MoveCamera.png, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/PublishPoint.svg, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/Select.svg, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Error retrieving file [file:///opt/ros/humble/share/rviz_default_plugins/icons/classes/Select.svg]: Couldn't open file /opt/ros/humble/share/rviz_default_plugins/icons/classes/Select.svg, at ./src/rviz_common/load_resource.cpp:55
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/Select.png, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/SetGoal.svg, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Error retrieving file [file:///opt/ros/humble/share/rviz_default_plugins/icons/classes/SetGoal.svg]: Couldn't open file /opt/ros/humble/share/rviz_default_plugins/icons/classes/SetGoal.svg, at ./src/rviz_common/load_resource.cpp:55
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/SetGoal.png, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/SetInitialPose.svg, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Error retrieving file [file:///opt/ros/humble/share/rviz_default_plugins/icons/classes/SetInitialPose.svg]: Couldn't open file /opt/ros/humble/share/rviz_default_plugins/icons/classes/SetInitialPose.svg, at ./src/rviz_common/load_resource.cpp:55
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/SetInitialPose.png, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/Grid.svg, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Error retrieving file [file:///opt/ros/humble/share/rviz_default_plugins/icons/classes/Grid.svg]: Couldn't open file /opt/ros/humble/share/rviz_default_plugins/icons/classes/Grid.svg, at ./src/rviz_common/load_resource.cpp:55
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/Grid.png, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/RobotModel.svg, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Error retrieving file [file:///opt/ros/humble/share/rviz_default_plugins/icons/classes/RobotModel.svg]: Couldn't open file /opt/ros/humble/share/rviz_default_plugins/icons/classes/RobotModel.svg, at ./src/rviz_common/load_resource.cpp:55
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/RobotModel.png, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/MarkerArray.svg, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Error retrieving file [file:///opt/ros/humble/share/rviz_default_plugins/icons/classes/MarkerArray.svg]: Couldn't open file /opt/ros/humble/share/rviz_default_plugins/icons/classes/MarkerArray.svg, at ./src/rviz_common/load_resource.cpp:55
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/MarkerArray.png, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/Path.svg, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Error retrieving file [file:///opt/ros/humble/share/rviz_default_plugins/icons/classes/Path.svg]: Couldn't open file /opt/ros/humble/share/rviz_default_plugins/icons/classes/Path.svg, at ./src/rviz_common/load_resource.cpp:55
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/Path.png, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/LaserScan.svg, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Error retrieving file [file:///opt/ros/humble/share/rviz_default_plugins/icons/classes/LaserScan.svg]: Couldn't open file /opt/ros/humble/share/rviz_default_plugins/icons/classes/LaserScan.svg, at ./src/rviz_common/load_resource.cpp:55
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/LaserScan.png, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/FlatColor.svg, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Error retrieving file [file:///opt/ros/humble/share/rviz_default_plugins/icons/classes/FlatColor.svg]: Couldn't open file /opt/ros/humble/share/rviz_default_plugins/icons/classes/FlatColor.svg, at ./src/rviz_common/load_resource.cpp:55
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/FlatColor.png, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Error retrieving file [file:///opt/ros/humble/share/rviz_default_plugins/icons/classes/FlatColor.png]: Couldn't open file /opt/ros/humble/share/rviz_default_plugins/icons/classes/FlatColor.png, at ./src/rviz_common/load_resource.cpp:55
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/Intensity.svg, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Error retrieving file [file:///opt/ros/humble/share/rviz_default_plugins/icons/classes/Intensity.svg]: Couldn't open file /opt/ros/humble/share/rviz_default_plugins/icons/classes/Intensity.svg, at ./src/rviz_common/load_resource.cpp:55
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/Intensity.png, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Error retrieving file [file:///opt/ros/humble/share/rviz_default_plugins/icons/classes/Intensity.png]: Couldn't open file /opt/ros/humble/share/rviz_default_plugins/icons/classes/Intensity.png, at ./src/rviz_common/load_resource.cpp:55
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/AxisColor.svg, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Error retrieving file [file:///opt/ros/humble/share/rviz_default_plugins/icons/classes/AxisColor.svg]: Couldn't open file /opt/ros/humble/share/rviz_default_plugins/icons/classes/AxisColor.svg, at ./src/rviz_common/load_resource.cpp:55
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/AxisColor.png, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Error retrieving file [file:///opt/ros/humble/share/rviz_default_plugins/icons/classes/AxisColor.png]: Couldn't open file /opt/ros/humble/share/rviz_default_plugins/icons/classes/AxisColor.png, at ./src/rviz_common/load_resource.cpp:55
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/XYZ.svg, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Error retrieving file [file:///opt/ros/humble/share/rviz_default_plugins/icons/classes/XYZ.svg]: Couldn't open file /opt/ros/humble/share/rviz_default_plugins/icons/classes/XYZ.svg, at ./src/rviz_common/load_resource.cpp:55
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/XYZ.png, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Error retrieving file [file:///opt/ros/humble/share/rviz_default_plugins/icons/classes/XYZ.png]: Couldn't open file /opt/ros/humble/share/rviz_default_plugins/icons/classes/XYZ.png, at ./src/rviz_common/load_resource.cpp:55
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/RGBF32.svg, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Error retrieving file [file:///opt/ros/humble/share/rviz_default_plugins/icons/classes/RGBF32.svg]: Couldn't open file /opt/ros/humble/share/rviz_default_plugins/icons/classes/RGBF32.svg, at ./src/rviz_common/load_resource.cpp:55
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/RGBF32.png, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Error retrieving file [file:///opt/ros/humble/share/rviz_default_plugins/icons/classes/RGBF32.png]: Couldn't open file /opt/ros/humble/share/rviz_default_plugins/icons/classes/RGBF32.png, at ./src/rviz_common/load_resource.cpp:55
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/RGB8.svg, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Error retrieving file [file:///opt/ros/humble/share/rviz_default_plugins/icons/classes/RGB8.svg]: Couldn't open file /opt/ros/humble/share/rviz_default_plugins/icons/classes/RGB8.svg, at ./src/rviz_common/load_resource.cpp:55
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/RGB8.png, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Error retrieving file [file:///opt/ros/humble/share/rviz_default_plugins/icons/classes/RGB8.png]: Couldn't open file /opt/ros/humble/share/rviz_default_plugins/icons/classes/RGB8.png, at ./src/rviz_common/load_resource.cpp:55
+[rviz_common:debug] Load pixmap at package://rviz_common/icons/classes/Displays.svg, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Load pixmap at package://rviz_common/icons/close.png, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Load pixmap at package://rviz_common/icons/classes/Views.svg, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/FPS.svg, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Error retrieving file [file:///opt/ros/humble/share/rviz_default_plugins/icons/classes/FPS.svg]: Couldn't open file /opt/ros/humble/share/rviz_default_plugins/icons/classes/FPS.svg, at ./src/rviz_common/load_resource.cpp:55
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/FPS.png, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Error retrieving file [file:///opt/ros/humble/share/rviz_default_plugins/icons/classes/FPS.png]: Couldn't open file /opt/ros/humble/share/rviz_default_plugins/icons/classes/FPS.png, at ./src/rviz_common/load_resource.cpp:55
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/FrameAligned.svg, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Error retrieving file [file:///opt/ros/humble/share/rviz_default_plugins/icons/classes/FrameAligned.svg]: Couldn't open file /opt/ros/humble/share/rviz_default_plugins/icons/classes/FrameAligned.svg, at ./src/rviz_common/load_resource.cpp:55
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/FrameAligned.png, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Error retrieving file [file:///opt/ros/humble/share/rviz_default_plugins/icons/classes/FrameAligned.png]: Couldn't open file /opt/ros/humble/share/rviz_default_plugins/icons/classes/FrameAligned.png, at ./src/rviz_common/load_resource.cpp:55
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/ThirdPersonFollower.svg, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Error retrieving file [file:///opt/ros/humble/share/rviz_default_plugins/icons/classes/ThirdPersonFollower.svg]: Couldn't open file /opt/ros/humble/share/rviz_default_plugins/icons/classes/ThirdPersonFollower.svg, at ./src/rviz_common/load_resource.cpp:55
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/ThirdPersonFollower.png, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Error retrieving file [file:///opt/ros/humble/share/rviz_default_plugins/icons/classes/ThirdPersonFollower.png]: Couldn't open file /opt/ros/humble/share/rviz_default_plugins/icons/classes/ThirdPersonFollower.png, at ./src/rviz_common/load_resource.cpp:55
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/TopDownOrtho.svg, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Error retrieving file [file:///opt/ros/humble/share/rviz_default_plugins/icons/classes/TopDownOrtho.svg]: Couldn't open file /opt/ros/humble/share/rviz_default_plugins/icons/classes/TopDownOrtho.svg, at ./src/rviz_common/load_resource.cpp:55
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/TopDownOrtho.png, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Error retrieving file [file:///opt/ros/humble/share/rviz_default_plugins/icons/classes/TopDownOrtho.png]: Couldn't open file /opt/ros/humble/share/rviz_default_plugins/icons/classes/TopDownOrtho.png, at ./src/rviz_common/load_resource.cpp:55
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/XYOrbit.svg, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Error retrieving file [file:///opt/ros/humble/share/rviz_default_plugins/icons/classes/XYOrbit.svg]: Couldn't open file /opt/ros/humble/share/rviz_default_plugins/icons/classes/XYOrbit.svg, at ./src/rviz_common/load_resource.cpp:55
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/XYOrbit.png, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Error retrieving file [file:///opt/ros/humble/share/rviz_default_plugins/icons/classes/XYOrbit.png]: Couldn't open file /opt/ros/humble/share/rviz_default_plugins/icons/classes/XYOrbit.png, at ./src/rviz_common/load_resource.cpp:55
+WAIT seconds=15 use_sim_time=1
+[WARN] [1798648663.527353118] [tf2_buffer]: Detected time source change. Clearing TF buffer.
+[rviz_common:warning] Detected time source change. Resetting RViz., at ./src/rviz_common/visualization_manager.cpp:462
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/RobotLink.png, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/RobotLinkNoGeom.png, at ./src/rviz_common/load_resource.cpp:71
+[rviz_common:debug] Load pixmap at package://rviz_default_plugins/icons/classes/RobotJoint.png, at ./src/rviz_common/load_resource.cpp:71
+QWidget::setWindowModified: The window title does not contain a '[*]' placeholder
+SNAPSHOT elapsed_wall_seconds=14.3766 ros_time_seconds=528.7
+DISPLAY root enabled=1
+STATUS root/Global Status: Ok level=Ok value=
+STATUS root/Global Status: Ok/Fixed Frame level=Ok value=OK
+DISPLAY root/Arena Grid enabled=1
+STATUS root/Arena Grid/Status: Ok level=Ok value=
+STATUS root/Arena Grid/Status: Ok/Transform level=Ok value=Ok
+DISPLAY root/TF enabled=1
+STATUS root/TF/Status: Ok level=Ok value=
+STATUS root/TF/Status: Ok/map level=Ok value=Transform OK
+STATUS root/TF/Status: Ok/r1/base_footprint level=Ok value=Transform OK
+STATUS root/TF/Status: Ok/r1/base_link level=Ok value=Transform OK
+STATUS root/TF/Status: Ok/r1/caster_wheel level=Ok value=Transform OK
+STATUS root/TF/Status: Ok/r1/left_wheel level=Ok value=Transform OK
+STATUS root/TF/Status: Ok/r1/lidar_link level=Ok value=Transform OK
+STATUS root/TF/Status: Ok/r1/right_wheel level=Ok value=Transform OK
+STATUS root/TF/Status: Ok/r2/base_footprint level=Ok value=Transform OK
+STATUS root/TF/Status: Ok/r2/base_link level=Ok value=Transform OK
+STATUS root/TF/Status: Ok/r2/caster_wheel level=Ok value=Transform OK
+STATUS root/TF/Status: Ok/r2/left_wheel level=Ok value=Transform OK
+STATUS root/TF/Status: Ok/r2/lidar_link level=Ok value=Transform OK
+STATUS root/TF/Status: Ok/r2/odom level=Ok value=Transform OK
+STATUS root/TF/Status: Ok/r2/right_wheel level=Ok value=Transform OK
+STATUS root/TF/Status: Ok/r1/odom level=Ok value=Transform OK
+DISPLAY root/R1 Model enabled=1
+STATUS root/R1 Model/Status: Ok level=Ok value=
+STATUS root/R1 Model/Status: Ok/r1/base_footprint level=Ok value=Transform OK
+STATUS root/R1 Model/Status: Ok/r1/base_link level=Ok value=Transform OK
+STATUS root/R1 Model/Status: Ok/r1/caster_wheel level=Ok value=Transform OK
+STATUS root/R1 Model/Status: Ok/r1/left_wheel level=Ok value=Transform OK
+STATUS root/R1 Model/Status: Ok/r1/lidar_link level=Ok value=Transform OK
+STATUS root/R1 Model/Status: Ok/r1/right_wheel level=Ok value=Transform OK
+LINK_PROPERTY root/R1 Model/Links value=
+LINK_PROPERTY root/R1 Model/Links/Link Tree Style value=Links in Alphabetic Order
+LINK_PROPERTY root/R1 Model/Links/Expand Tree value=false
+LINK_PROPERTY root/R1 Model/Links/Expand Link Details value=false
+LINK_PROPERTY root/R1 Model/Links/Expand Joint Details value=false
+LINK_PROPERTY root/R1 Model/Links/All Links Enabled value=true
+LINK_PROPERTY root/R1 Model/Links/base_footprint value=
+LINK_PROPERTY root/R1 Model/Links/base_footprint/Alpha value=1
+LINK_PROPERTY root/R1 Model/Links/base_footprint/Show Trail value=false
+LINK_PROPERTY root/R1 Model/Links/base_footprint/Show Axes value=false
+LINK_PROPERTY root/R1 Model/Links/base_footprint/Position value=6.0255; 0.17251; -6.0838e-07
+LINK_PROPERTY root/R1 Model/Links/base_footprint/Position/X value=6.02554988861084
+LINK_PROPERTY root/R1 Model/Links/base_footprint/Position/Y value=0.1725090593099594
+LINK_PROPERTY root/R1 Model/Links/base_footprint/Position/Z value=-6.083849370952521e-07
+LINK_PROPERTY root/R1 Model/Links/base_footprint/Orientation value=-1.3379e-06; -2.1534e-06; -0.54093; 0.84107
+LINK_PROPERTY root/R1 Model/Links/base_footprint/Orientation/X value=-1.3379076335695572e-06
+LINK_PROPERTY root/R1 Model/Links/base_footprint/Orientation/Y value=-2.1533794551942265e-06
+LINK_PROPERTY root/R1 Model/Links/base_footprint/Orientation/Z value=-0.5409278869628906
+LINK_PROPERTY root/R1 Model/Links/base_footprint/Orientation/W value=0.8410689830780029
+LINK_PROPERTY root/R1 Model/Links/base_link value=true
+LINK_PROPERTY root/R1 Model/Links/base_link/Alpha value=1
+LINK_PROPERTY root/R1 Model/Links/base_link/Show Trail value=false
+LINK_PROPERTY root/R1 Model/Links/base_link/Show Axes value=false
+LINK_PROPERTY root/R1 Model/Links/base_link/Position value=6.0255; 0.17251; 0.059999
+LINK_PROPERTY root/R1 Model/Links/base_link/Position/X value=6.02554988861084
+LINK_PROPERTY root/R1 Model/Links/base_link/Position/Y value=0.1725093424320221
+LINK_PROPERTY root/R1 Model/Links/base_link/Position/Z value=0.05999939143657684
+LINK_PROPERTY root/R1 Model/Links/base_link/Orientation value=-1.3379e-06; -2.1534e-06; -0.54093; 0.84107
+LINK_PROPERTY root/R1 Model/Links/base_link/Orientation/X value=-1.3379076335695572e-06
+LINK_PROPERTY root/R1 Model/Links/base_link/Orientation/Y value=-2.1533794551942265e-06
+LINK_PROPERTY root/R1 Model/Links/base_link/Orientation/Z value=-0.5409278869628906
+LINK_PROPERTY root/R1 Model/Links/base_link/Orientation/W value=0.8410689830780029
+LINK_PROPERTY root/R1 Model/Links/caster_wheel value=true
+LINK_PROPERTY root/R1 Model/Links/caster_wheel/Alpha value=1
+LINK_PROPERTY root/R1 Model/Links/caster_wheel/Show Trail value=false
+LINK_PROPERTY root/R1 Model/Links/caster_wheel/Show Axes value=false
+LINK_PROPERTY root/R1 Model/Links/caster_wheel/Position value=6.0753; 0.063319; 0.03
+LINK_PROPERTY root/R1 Model/Links/caster_wheel/Position/X value=6.0753254890441895
+LINK_PROPERTY root/R1 Model/Links/caster_wheel/Position/Y value=0.0633193626999855
+LINK_PROPERTY root/R1 Model/Links/caster_wheel/Position/Z value=0.029999999329447746
+LINK_PROPERTY root/R1 Model/Links/caster_wheel/Orientation value=-1.3379e-06; -2.1534e-06; -0.54093; 0.84107
+LINK_PROPERTY root/R1 Model/Links/caster_wheel/Orientation/X value=-1.3379076335695572e-06
+LINK_PROPERTY root/R1 Model/Links/caster_wheel/Orientation/Y value=-2.1533794551942265e-06
+LINK_PROPERTY root/R1 Model/Links/caster_wheel/Orientation/Z value=-0.5409278869628906
+LINK_PROPERTY root/R1 Model/Links/caster_wheel/Orientation/W value=0.8410689830780029
+LINK_PROPERTY root/R1 Model/Links/left_wheel value=true
+LINK_PROPERTY root/R1 Model/Links/left_wheel/Alpha value=1
+LINK_PROPERTY root/R1 Model/Links/left_wheel/Show Trail value=false
+LINK_PROPERTY root/R1 Model/Links/left_wheel/Show Axes value=false
+LINK_PROPERTY root/R1 Model/Links/left_wheel/Position value=6.145; 0.25995; 0.059999
+LINK_PROPERTY root/R1 Model/Links/left_wheel/Position/X value=6.145043849945068
+LINK_PROPERTY root/R1 Model/Links/left_wheel/Position/Y value=0.25995194911956787
+LINK_PROPERTY root/R1 Model/Links/left_wheel/Position/Z value=0.0599992498755455
+LINK_PROPERTY root/R1 Model/Links/left_wheel/Orientation value=0.18848; 0.29306; -0.50703; 0.78836
+LINK_PROPERTY root/R1 Model/Links/left_wheel/Orientation/X value=0.188481405377388
+LINK_PROPERTY root/R1 Model/Links/left_wheel/Orientation/Y value=0.29306280612945557
+LINK_PROPERTY root/R1 Model/Links/left_wheel/Orientation/Z value=-0.5070282816886902
+LINK_PROPERTY root/R1 Model/Links/left_wheel/Orientation/W value=0.7883598208427429
+LINK_PROPERTY root/R1 Model/Links/lidar_link value=true
+LINK_PROPERTY root/R1 Model/Links/lidar_link/Alpha value=1
+LINK_PROPERTY root/R1 Model/Links/lidar_link/Show Trail value=false
+LINK_PROPERTY root/R1 Model/Links/lidar_link/Show Axes value=false
+LINK_PROPERTY root/R1 Model/Links/lidar_link/Position value=6.038; 0.14521; 0.206
+LINK_PROPERTY root/R1 Model/Links/lidar_link/Position/X value=6.037993431091309
+LINK_PROPERTY root/R1 Model/Links/lidar_link/Position/Y value=0.1452125459909439
+LINK_PROPERTY root/R1 Model/Links/lidar_link/Position/Z value=0.20599953830242157
+LINK_PROPERTY root/R1 Model/Links/lidar_link/Orientation value=-1.3379e-06; -2.1534e-06; -0.54093; 0.84107
+LINK_PROPERTY root/R1 Model/Links/lidar_link/Orientation/X value=-1.3379076335695572e-06
+LINK_PROPERTY root/R1 Model/Links/lidar_link/Orientation/Y value=-2.1533794551942265e-06
+LINK_PROPERTY root/R1 Model/Links/lidar_link/Orientation/Z value=-0.5409278869628906
+LINK_PROPERTY root/R1 Model/Links/lidar_link/Orientation/W value=0.8410689830780029
+LINK_PROPERTY root/R1 Model/Links/right_wheel value=true
+LINK_PROPERTY root/R1 Model/Links/right_wheel/Alpha value=1
+LINK_PROPERTY root/R1 Model/Links/right_wheel/Show Trail value=false
+LINK_PROPERTY root/R1 Model/Links/right_wheel/Show Axes value=false
+LINK_PROPERTY root/R1 Model/Links/right_wheel/Position value=5.8812; 0.13966; 0.059999
+LINK_PROPERTY root/R1 Model/Links/right_wheel/Position/X value=5.881168365478516
+LINK_PROPERTY root/R1 Model/Links/right_wheel/Position/Y value=0.13966165482997894
+LINK_PROPERTY root/R1 Model/Links/right_wheel/Position/Z value=0.05999922752380371
+LINK_PROPERTY root/R1 Model/Links/right_wheel/Orientation value=0.46658; 0.72547; -0.27369; 0.42555
+LINK_PROPERTY root/R1 Model/Links/right_wheel/Orientation/X value=0.46658018231391907
+LINK_PROPERTY root/R1 Model/Links/right_wheel/Orientation/Y value=0.7254684567451477
+LINK_PROPERTY root/R1 Model/Links/right_wheel/Orientation/Z value=-0.2736893892288208
+LINK_PROPERTY root/R1 Model/Links/right_wheel/Orientation/W value=0.4255496859550476
+DISPLAY root/R2 Model enabled=1
+STATUS root/R2 Model/Status: Ok level=Ok value=
+STATUS root/R2 Model/Status: Ok/r2/base_footprint level=Ok value=Transform OK
+STATUS root/R2 Model/Status: Ok/r2/base_link level=Ok value=Transform OK
+STATUS root/R2 Model/Status: Ok/r2/caster_wheel level=Ok value=Transform OK
+STATUS root/R2 Model/Status: Ok/r2/left_wheel level=Ok value=Transform OK
+STATUS root/R2 Model/Status: Ok/r2/lidar_link level=Ok value=Transform OK
+STATUS root/R2 Model/Status: Ok/r2/right_wheel level=Ok value=Transform OK
+LINK_PROPERTY root/R2 Model/Links value=
+LINK_PROPERTY root/R2 Model/Links/Link Tree Style value=Links in Alphabetic Order
+LINK_PROPERTY root/R2 Model/Links/Expand Tree value=false
+LINK_PROPERTY root/R2 Model/Links/Expand Link Details value=false
+LINK_PROPERTY root/R2 Model/Links/Expand Joint Details value=false
+LINK_PROPERTY root/R2 Model/Links/All Links Enabled value=true
+LINK_PROPERTY root/R2 Model/Links/base_footprint value=
+LINK_PROPERTY root/R2 Model/Links/base_footprint/Alpha value=1
+LINK_PROPERTY root/R2 Model/Links/base_footprint/Show Trail value=false
+LINK_PROPERTY root/R2 Model/Links/base_footprint/Show Axes value=false
+LINK_PROPERTY root/R2 Model/Links/base_footprint/Position value=8.344; 6.0755; -1.6741e-07
+LINK_PROPERTY root/R2 Model/Links/base_footprint/Position/X value=8.344021797180176
+LINK_PROPERTY root/R2 Model/Links/base_footprint/Position/Y value=6.075496196746826
+LINK_PROPERTY root/R2 Model/Links/base_footprint/Position/Z value=-1.674137735108161e-07
+LINK_PROPERTY root/R2 Model/Links/base_footprint/Orientation value=1.7817e-06; -9.7915e-07; -0.15178; 0.98841
+LINK_PROPERTY root/R2 Model/Links/base_footprint/Orientation/X value=1.7817147863752325e-06
+LINK_PROPERTY root/R2 Model/Links/base_footprint/Orientation/Y value=-9.791549473447958e-07
+LINK_PROPERTY root/R2 Model/Links/base_footprint/Orientation/Z value=-0.15178099274635315
+LINK_PROPERTY root/R2 Model/Links/base_footprint/Orientation/W value=0.9884141683578491
+LINK_PROPERTY root/R2 Model/Links/base_link value=true
+LINK_PROPERTY root/R2 Model/Links/base_link/Alpha value=1
+LINK_PROPERTY root/R2 Model/Links/base_link/Show Trail value=false
+LINK_PROPERTY root/R2 Model/Links/base_link/Show Axes value=false
+LINK_PROPERTY root/R2 Model/Links/base_link/Position value=8.344; 6.0755; 0.06
+LINK_PROPERTY root/R2 Model/Links/base_link/Position/X value=8.344021797180176
+LINK_PROPERTY root/R2 Model/Links/base_link/Position/Y value=6.075495719909668
+LINK_PROPERTY root/R2 Model/Links/base_link/Position/Z value=0.05999983102083206
+LINK_PROPERTY root/R2 Model/Links/base_link/Orientation value=1.7817e-06; -9.7915e-07; -0.15178; 0.98841
+LINK_PROPERTY root/R2 Model/Links/base_link/Orientation/X value=1.7817147863752325e-06
+LINK_PROPERTY root/R2 Model/Links/base_link/Orientation/Y value=-9.791549473447958e-07
+LINK_PROPERTY root/R2 Model/Links/base_link/Orientation/Z value=-0.15178099274635315
+LINK_PROPERTY root/R2 Model/Links/base_link/Orientation/W value=0.9884141683578491
+LINK_PROPERTY root/R2 Model/Links/caster_wheel value=true
+LINK_PROPERTY root/R2 Model/Links/caster_wheel/Alpha value=1
+LINK_PROPERTY root/R2 Model/Links/caster_wheel/Show Trail value=false
+LINK_PROPERTY root/R2 Model/Links/caster_wheel/Show Axes value=false
+LINK_PROPERTY root/R2 Model/Links/caster_wheel/Position value=8.4585; 6.0395; 0.03
+LINK_PROPERTY root/R2 Model/Links/caster_wheel/Position/X value=8.45849323272705
+LINK_PROPERTY root/R2 Model/Links/caster_wheel/Position/Y value=6.039490699768066
+LINK_PROPERTY root/R2 Model/Links/caster_wheel/Position/Z value=0.029999999329447746
+LINK_PROPERTY root/R2 Model/Links/caster_wheel/Orientation value=1.7817e-06; -9.7915e-07; -0.15178; 0.98841
+LINK_PROPERTY root/R2 Model/Links/caster_wheel/Orientation/X value=1.7817147863752325e-06
+LINK_PROPERTY root/R2 Model/Links/caster_wheel/Orientation/Y value=-9.791549473447958e-07
+LINK_PROPERTY root/R2 Model/Links/caster_wheel/Orientation/Z value=-0.15178099274635315
+LINK_PROPERTY root/R2 Model/Links/caster_wheel/Orientation/W value=0.9884141683578491
+LINK_PROPERTY root/R2 Model/Links/left_wheel value=true
+LINK_PROPERTY root/R2 Model/Links/left_wheel/Alpha value=1
+LINK_PROPERTY root/R2 Model/Links/left_wheel/Show Trail value=false
+LINK_PROPERTY root/R2 Model/Links/left_wheel/Show Axes value=false
+LINK_PROPERTY root/R2 Model/Links/left_wheel/Position value=8.3589; 6.2228; 0.06
+LINK_PROPERTY root/R2 Model/Links/left_wheel/Position/X value=8.35891056060791
+LINK_PROPERTY root/R2 Model/Links/left_wheel/Position/Y value=6.2228169441223145
+LINK_PROPERTY root/R2 Model/Links/left_wheel/Position/Z value=0.06000026687979698
+LINK_PROPERTY root/R2 Model/Links/left_wheel/Orientation value=0.15059; 0.98064; 0.019001; -0.12373
+LINK_PROPERTY root/R2 Model/Links/left_wheel/Orientation/X value=0.15058733522891998
+LINK_PROPERTY root/R2 Model/Links/left_wheel/Orientation/Y value=0.9806397557258606
+LINK_PROPERTY root/R2 Model/Links/left_wheel/Orientation/Z value=0.019001154229044914
+LINK_PROPERTY root/R2 Model/Links/left_wheel/Orientation/W value=-0.12372569739818573
+LINK_PROPERTY root/R2 Model/Links/lidar_link value=true
+LINK_PROPERTY root/R2 Model/Links/lidar_link/Alpha value=1
+LINK_PROPERTY root/R2 Model/Links/lidar_link/Show Trail value=false
+LINK_PROPERTY root/R2 Model/Links/lidar_link/Show Axes value=false
+LINK_PROPERTY root/R2 Model/Links/lidar_link/Position value=8.3726; 6.0665; 0.206
+LINK_PROPERTY root/R2 Model/Links/lidar_link/Position/X value=8.372639656066895
+LINK_PROPERTY root/R2 Model/Links/lidar_link/Position/Y value=6.066493988037109
+LINK_PROPERTY root/R2 Model/Links/lidar_link/Position/Z value=0.20599988102912903
+LINK_PROPERTY root/R2 Model/Links/lidar_link/Orientation value=1.7817e-06; -9.7915e-07; -0.15178; 0.98841
+LINK_PROPERTY root/R2 Model/Links/lidar_link/Orientation/X value=1.7817147863752325e-06
+LINK_PROPERTY root/R2 Model/Links/lidar_link/Orientation/Y value=-9.791549473447958e-07
+LINK_PROPERTY root/R2 Model/Links/lidar_link/Orientation/Z value=-0.15178099274635315
+LINK_PROPERTY root/R2 Model/Links/lidar_link/Orientation/W value=0.9884141683578491
+LINK_PROPERTY root/R2 Model/Links/right_wheel value=true
+LINK_PROPERTY root/R2 Model/Links/right_wheel/Alpha value=1
+LINK_PROPERTY root/R2 Model/Links/right_wheel/Show Trail value=false
+LINK_PROPERTY root/R2 Model/Links/right_wheel/Show Axes value=false
+LINK_PROPERTY root/R2 Model/Links/right_wheel/Position value=8.2719; 5.9462; 0.059999
+LINK_PROPERTY root/R2 Model/Links/right_wheel/Position/X value=8.271897315979004
+LINK_PROPERTY root/R2 Model/Links/right_wheel/Position/Y value=5.946178436279297
+LINK_PROPERTY root/R2 Model/Links/right_wheel/Position/Z value=0.059999242424964905
+LINK_PROPERTY root/R2 Model/Links/right_wheel/Orientation value=-0.12045; -0.78438; -0.092357; 0.60143
+LINK_PROPERTY root/R2 Model/Links/right_wheel/Orientation/X value=-0.12044838815927505
+LINK_PROPERTY root/R2 Model/Links/right_wheel/Orientation/Y value=-0.7843778729438782
+LINK_PROPERTY root/R2 Model/Links/right_wheel/Orientation/Z value=-0.09235677868127823
+LINK_PROPERTY root/R2 Model/Links/right_wheel/Orientation/W value=0.6014264225959778
+DISPLAY root/Arena Zones & Labels enabled=1
+STATUS root/Arena Zones & Labels/Status: Ok level=Ok value=
+STATUS root/Arena Zones & Labels/Status: Ok/Topic level=Ok value=14 messages received at -0.0 hz.
+DISPLAY root/R1 Planned Path enabled=1
+STATUS root/R1 Planned Path/Status: Ok level=Ok value=
+DISPLAY root/R2 Planned Path enabled=1
+STATUS root/R2 Planned Path/Status: Ok level=Ok value=
+DISPLAY root/R1 Scan enabled=1
+STATUS root/R1 Scan/Status: Ok level=Ok value=
+STATUS root/R1 Scan/Status: Ok/Points level=Ok value=Showing [83] points from [1] messages
+STATUS root/R1 Scan/Status: Ok/Topic level=Ok value=136 messages received at -0.0 hz.
+STATUS root/R1 Scan/Status: Ok/Transform level=Ok value=Ok
+DISPLAY root/R2 Scan enabled=1
+STATUS root/R2 Scan/Status: Ok level=Ok value=
+STATUS root/R2 Scan/Status: Ok/Points level=Ok value=Showing [78] points from [1] messages
+STATUS root/R2 Scan/Status: Ok/Topic level=Ok value=136 messages received at -0.0 hz.
+STATUS root/R2 Scan/Status: Ok/Transform level=Ok value=Ok
+MODEL_RESULT name="R1 Model" enabled=1 statuses=7 non_ok=0 links=6 result=PASS
+MODEL_RESULT name="R2 Model" enabled=1 statuses=7 non_ok=0 links=6 result=PASS
+RENDER png=/tmp/astra-rviz-evidence.7K7IvC/render.png width=765 height=755 sampled_colors=164 result=PASS
+RESULT PASS display_errors=0
+HARNESS_EXIT=0 EVIDENCE_DIR=/tmp/astra-rviz-evidence.7K7IvC

@@ -1,0 +1,35 @@
+py (unittest.loader._FailedTest) ... ERROR
+py (unittest.loader._FailedTest) ... ERROR
+py (unittest.loader._FailedTest) ... ERROR
+py (unittest.loader._FailedTest) ... ERROR
+py (unittest.loader._FailedTest) ... ERROR
+
+======================================================================
+ERROR: py (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+AttributeError: module 'test_sarvam' has no attribute 'py'
+
+======================================================================
+ERROR: py (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+AttributeError: module 'test_connect' has no attribute 'py'
+
+======================================================================
+ERROR: py (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+AttributeError: module 'test_mission' has no attribute 'py'
+
+======================================================================
+ERROR: py (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+AttributeError: module 'test_ros_navigator' has no attribute 'py'
+
+======================================================================
+ERROR: py (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+AttributeError: module 'test_ros_config' has no attribute 'py'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+FAILED (errors=5)

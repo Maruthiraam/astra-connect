@@ -1,0 +1,2708 @@
+{
+  "id": "S07_nearest_to_north",
+  "title": "Nearest robot selection to north zone while other stays put",
+  "command": "Send the nearest available robot to the north",
+  "provenance": "offline_presets (deterministic distance selection + live Gazebo execution)",
+  "started_utc": "2026-12-30T17:58:26Z",
+  "plan": {
+    "mission": "survey",
+    "mission_type": "survey",
+    "zone": "north",
+    "robot_count": 1,
+    "robot_selection": "nearest",
+    "selected_robots": [
+      "R1"
+    ],
+    "return_to_origin": false,
+    "objective": "Send nearest available robot (R1) to north",
+    "summary": "R1 (nearest) assigned to north.",
+    "explanation": "Selected R1 at (1, 1) (shortest reachable A* distance: 15 steps to (10, 1)).",
+    "selection_rationale": "Selected R1 at (1, 1) (shortest reachable A* distance: 15 steps to (10, 1)).",
+    "resolved_references": {},
+    "tasks": [
+      {
+        "task_id": "go_r1_north",
+        "robot_id": "R1",
+        "action": "navigate",
+        "target": [
+          10.0,
+          1.0
+        ],
+        "target_label": "north",
+        "depends_on": [],
+        "condition": null,
+        "return_after": false
+      }
+    ],
+    "source": "offline_presets",
+    "execution_source": "ros2_gazebo",
+    "detected_language": "en-IN",
+    "language_label": "English",
+    "mission_id": "m_1798653506716_9fbd17",
+    "assignment": "Selected R1 at (1, 1) (shortest reachable A* distance: 15 steps to (10, 1))."
+  },
+  "world_state_before": {
+    "timestamp": "2026-12-30T17:58:26Z",
+    "authoritative_source": "ros2_gazebo",
+    "fleet_status": "Ready",
+    "robots": {
+      "R1": {
+        "position": [
+          0.99,
+          1.208
+        ],
+        "yaw": -1.523,
+        "phase": "idle",
+        "status": "Standby",
+        "goal": null,
+        "origin": [
+          0.99,
+          1.21
+        ],
+        "paused": false,
+        "stalled": false,
+        "lidar_min": 1.462,
+        "front_blocked": false
+      },
+      "R2": {
+        "position": [
+          1.02,
+          6.209
+        ],
+        "yaw": -1.674,
+        "phase": "idle",
+        "status": "Standby",
+        "goal": null,
+        "origin": [
+          1.02,
+          6.21
+        ],
+        "paused": false,
+        "stalled": false,
+        "lidar_min": 1.291,
+        "front_blocked": false
+      }
+    },
+    "obstacles": [],
+    "replans": 0,
+    "active_robots": [],
+    "last_event": "Gazebo navigator reset; dynamic obstacles cleared.",
+    "mission_memory": {
+      "active_mission_id": null,
+      "robots": {
+        "R1": {
+          "current_destination": null,
+          "previous_destination": {
+            "x": 1.0,
+            "y": 1.0,
+            "label": null
+          },
+          "original_position": null
+        },
+        "R2": {
+          "current_destination": null,
+          "previous_destination": {
+            "x": 1.0,
+            "y": 6.0,
+            "label": null
+          },
+          "original_position": null
+        }
+      }
+    }
+  },
+  "passed": true,
+  "failure_reasons": [],
+  "setup": {
+    "command": "Return both robots to base.",
+    "source": "offline_presets",
+    "plan": {
+      "mission": "return",
+      "mission_type": "return",
+      "zone": "all",
+      "robot_count": 2,
+      "robot_selection": "both",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "return_to_origin": false,
+      "objective": "Offline preset (not AI): Return both robots to base.",
+      "summary": "Offline preset (not AI): Return both robots to base.",
+      "explanation": "Compiled from offline preset.",
+      "selection_rationale": "Policy: both",
+      "resolved_references": {},
+      "tasks": [],
+      "source": "offline_presets",
+      "execution_source": "ros2_gazebo",
+      "detected_language": "en-IN",
+      "language_label": "English",
+      "mission_id": "m_1798653488409_94c0ad",
+      "assignment": "Compiled from offline preset."
+    },
+    "final_errors_m": {
+      "R1": 0.208,
+      "R2": 0.21
+    },
+    "final_status": "Completed",
+    "duration_s": 17.28
+  },
+  "duration_s": 30.24,
+  "trajectory_sample_count": 120,
+  "trajectory": [
+    {
+      "t": 0.01,
+      "status": "Ready",
+      "R1": [
+        0.99,
+        1.208,
+        "idle",
+        "Standby"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 5.001
+    },
+    {
+      "t": 0.26,
+      "status": "Ready",
+      "R1": [
+        0.99,
+        1.208,
+        "idle",
+        "Standby"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 5.001
+    },
+    {
+      "t": 0.52,
+      "status": "Running",
+      "R1": [
+        0.999,
+        1.21,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 4.999
+    },
+    {
+      "t": 0.77,
+      "status": "Running",
+      "R1": [
+        1.006,
+        1.214,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 4.995
+    },
+    {
+      "t": 1.02,
+      "status": "Running",
+      "R1": [
+        1.011,
+        1.218,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 4.991
+    },
+    {
+      "t": 1.28,
+      "status": "Running",
+      "R1": [
+        1.014,
+        1.223,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 4.986
+    },
+    {
+      "t": 1.53,
+      "status": "Running",
+      "R1": [
+        1.23,
+        1.134,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 5.079
+    },
+    {
+      "t": 1.79,
+      "status": "Running",
+      "R1": [
+        1.361,
+        1.094,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 5.126
+    },
+    {
+      "t": 2.04,
+      "status": "Running",
+      "R1": [
+        1.509,
+        1.056,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 5.176
+    },
+    {
+      "t": 2.29,
+      "status": "Running",
+      "R1": [
+        1.774,
+        1.007,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 5.256
+    },
+    {
+      "t": 2.55,
+      "status": "Running",
+      "R1": [
+        1.909,
+        0.991,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 5.293
+    },
+    {
+      "t": 2.8,
+      "status": "Running",
+      "R1": [
+        2.043,
+        0.981,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 5.327
+    },
+    {
+      "t": 3.06,
+      "status": "Running",
+      "R1": [
+        2.179,
+        0.975,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 5.361
+    },
+    {
+      "t": 3.31,
+      "status": "Running",
+      "R1": [
+        2.45,
+        0.972,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 5.429
+    },
+    {
+      "t": 3.56,
+      "status": "Running",
+      "R1": [
+        2.586,
+        0.975,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 5.463
+    },
+    {
+      "t": 3.82,
+      "status": "Running",
+      "R1": [
+        2.722,
+        0.979,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 5.5
+    },
+    {
+      "t": 4.07,
+      "status": "Running",
+      "R1": [
+        2.787,
+        0.982,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 5.518
+    },
+    {
+      "t": 4.33,
+      "status": "Running",
+      "R1": [
+        2.781,
+        0.996,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 5.502
+    },
+    {
+      "t": 4.58,
+      "status": "Running",
+      "R1": [
+        2.776,
+        1.001,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 5.496
+    },
+    {
+      "t": 4.83,
+      "status": "Running",
+      "R1": [
+        2.772,
+        1.004,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 5.492
+    },
+    {
+      "t": 5.09,
+      "status": "Running",
+      "R1": [
+        2.861,
+        1.217,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 5.321
+    },
+    {
+      "t": 5.34,
+      "status": "Running",
+      "R1": [
+        2.903,
+        1.347,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 5.214
+    },
+    {
+      "t": 5.6,
+      "status": "Running",
+      "R1": [
+        2.942,
+        1.491,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 5.094
+    },
+    {
+      "t": 5.85,
+      "status": "Running",
+      "R1": [
+        2.972,
+        1.629,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 4.979
+    },
+    {
+      "t": 6.1,
+      "status": "Running",
+      "R1": [
+        3.011,
+        1.896,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 4.75
+    },
+    {
+      "t": 6.36,
+      "status": "Running",
+      "R1": [
+        3.021,
+        2.031,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 4.632
+    },
+    {
+      "t": 6.61,
+      "status": "Running",
+      "R1": [
+        3.027,
+        2.166,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 4.514
+    },
+    {
+      "t": 6.86,
+      "status": "Running",
+      "R1": [
+        3.029,
+        2.302,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 4.393
+    },
+    {
+      "t": 7.12,
+      "status": "Running",
+      "R1": [
+        3.026,
+        2.573,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 4.153
+    },
+    {
+      "t": 7.37,
+      "status": "Running",
+      "R1": [
+        3.021,
+        2.709,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 4.032
+    },
+    {
+      "t": 7.63,
+      "status": "Running",
+      "R1": [
+        3.017,
+        2.83,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 3.925
+    },
+    {
+      "t": 7.88,
+      "status": "Running",
+      "R1": [
+        3.024,
+        2.835,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 3.924
+    },
+    {
+      "t": 8.14,
+      "status": "Running",
+      "R1": [
+        3.037,
+        2.829,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 3.936
+    },
+    {
+      "t": 8.39,
+      "status": "Running",
+      "R1": [
+        3.042,
+        2.824,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 3.943
+    },
+    {
+      "t": 8.65,
+      "status": "Running",
+      "R1": [
+        3.045,
+        2.82,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 3.948
+    },
+    {
+      "t": 8.9,
+      "status": "Running",
+      "R1": [
+        3.253,
+        2.899,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 3.993
+    },
+    {
+      "t": 9.15,
+      "status": "Running",
+      "R1": [
+        3.385,
+        2.936,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 4.038
+    },
+    {
+      "t": 9.41,
+      "status": "Running",
+      "R1": [
+        3.527,
+        2.969,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 4.097
+    },
+    {
+      "t": 9.66,
+      "status": "Running",
+      "R1": [
+        3.674,
+        2.995,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 4.168
+    },
+    {
+      "t": 9.92,
+      "status": "Running",
+      "R1": [
+        3.942,
+        3.022,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 4.324
+    },
+    {
+      "t": 10.17,
+      "status": "Running",
+      "R1": [
+        4.077,
+        3.028,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 4.412
+    },
+    {
+      "t": 10.42,
+      "status": "Running",
+      "R1": [
+        4.213,
+        3.031,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 4.505
+    },
+    {
+      "t": 10.68,
+      "status": "Running",
+      "R1": [
+        4.349,
+        3.031,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 4.602
+    },
+    {
+      "t": 10.93,
+      "status": "Running",
+      "R1": [
+        4.621,
+        3.025,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 4.807
+    },
+    {
+      "t": 11.19,
+      "status": "Running",
+      "R1": [
+        4.757,
+        3.02,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 4.913
+    },
+    {
+      "t": 11.44,
+      "status": "Running",
+      "R1": [
+        4.812,
+        3.014,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 4.959
+    },
+    {
+      "t": 11.69,
+      "status": "Running",
+      "R1": [
+        4.806,
+        3.001,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 4.962
+    },
+    {
+      "t": 11.95,
+      "status": "Running",
+      "R1": [
+        4.801,
+        2.996,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 4.962
+    },
+    {
+      "t": 12.2,
+      "status": "Running",
+      "R1": [
+        4.797,
+        2.993,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 4.961
+    },
+    {
+      "t": 12.46,
+      "status": "Running",
+      "R1": [
+        4.839,
+        2.896,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 5.056
+    },
+    {
+      "t": 12.71,
+      "status": "Running",
+      "R1": [
+        4.922,
+        2.65,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 5.281
+    },
+    {
+      "t": 12.96,
+      "status": "Running",
+      "R1": [
+        4.957,
+        2.506,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 5.405
+    },
+    {
+      "t": 13.22,
+      "status": "Running",
+      "R1": [
+        4.983,
+        2.372,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 5.516
+    },
+    {
+      "t": 13.47,
+      "status": "Running",
+      "R1": [
+        5.003,
+        2.238,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 5.624
+    },
+    {
+      "t": 13.73,
+      "status": "Running",
+      "R1": [
+        5.024,
+        1.969,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 5.832
+    },
+    {
+      "t": 13.98,
+      "status": "Running",
+      "R1": [
+        5.028,
+        1.833,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 5.934
+    },
+    {
+      "t": 14.24,
+      "status": "Running",
+      "R1": [
+        5.029,
+        1.697,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 6.036
+    },
+    {
+      "t": 14.49,
+      "status": "Running",
+      "R1": [
+        5.025,
+        1.425,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 6.239
+    },
+    {
+      "t": 14.74,
+      "status": "Running",
+      "R1": [
+        5.02,
+        1.289,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 6.341
+    },
+    {
+      "t": 15.0,
+      "status": "Running",
+      "R1": [
+        5.016,
+        1.169,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 6.432
+    },
+    {
+      "t": 15.25,
+      "status": "Running",
+      "R1": [
+        5.022,
+        1.161,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 6.442
+    },
+    {
+      "t": 15.51,
+      "status": "Running",
+      "R1": [
+        5.036,
+        1.166,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 6.447
+    },
+    {
+      "t": 15.76,
+      "status": "Running",
+      "R1": [
+        5.041,
+        1.171,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 6.446
+    },
+    {
+      "t": 16.01,
+      "status": "Running",
+      "R1": [
+        5.044,
+        1.176,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 6.444
+    },
+    {
+      "t": 16.27,
+      "status": "Running",
+      "R1": [
+        5.083,
+        1.163,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 6.478
+    },
+    {
+      "t": 16.52,
+      "status": "Running",
+      "R1": [
+        5.333,
+        1.088,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 6.695
+    },
+    {
+      "t": 16.78,
+      "status": "Running",
+      "R1": [
+        5.467,
+        1.057,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 6.806
+    },
+    {
+      "t": 17.03,
+      "status": "Running",
+      "R1": [
+        5.619,
+        1.028,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 6.928
+    },
+    {
+      "t": 17.29,
+      "status": "Running",
+      "R1": [
+        5.753,
+        1.007,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 7.033
+    },
+    {
+      "t": 17.54,
+      "status": "Running",
+      "R1": [
+        5.809,
+        0.993,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 7.081
+    },
+    {
+      "t": 17.79,
+      "status": "Running",
+      "R1": [
+        5.805,
+        0.986,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 7.083
+    },
+    {
+      "t": 18.05,
+      "status": "Running",
+      "R1": [
+        5.8,
+        0.982,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 7.083
+    },
+    {
+      "t": 18.3,
+      "status": "Running",
+      "R1": [
+        5.836,
+        0.882,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 7.181
+    },
+    {
+      "t": 18.55,
+      "status": "Running",
+      "R1": [
+        5.877,
+        0.768,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 7.293
+    },
+    {
+      "t": 18.81,
+      "status": "Running",
+      "R1": [
+        5.917,
+        0.637,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 7.418
+    },
+    {
+      "t": 19.06,
+      "status": "Running",
+      "R1": [
+        5.953,
+        0.492,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 7.551
+    },
+    {
+      "t": 19.32,
+      "status": "Running",
+      "R1": [
+        6.0,
+        0.22,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 7.789
+    },
+    {
+      "t": 19.57,
+      "status": "Running",
+      "R1": [
+        6.008,
+        0.162,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 7.839
+    },
+    {
+      "t": 19.82,
+      "status": "Running",
+      "R1": [
+        6.015,
+        0.165,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 7.841
+    },
+    {
+      "t": 20.08,
+      "status": "Running",
+      "R1": [
+        6.021,
+        0.169,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 7.842
+    },
+    {
+      "t": 20.33,
+      "status": "Running",
+      "R1": [
+        6.028,
+        0.178,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 7.839
+    },
+    {
+      "t": 20.59,
+      "status": "Running",
+      "R1": [
+        6.128,
+        0.14,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 7.932
+    },
+    {
+      "t": 20.84,
+      "status": "Running",
+      "R1": [
+        6.247,
+        0.102,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 8.038
+    },
+    {
+      "t": 21.09,
+      "status": "Running",
+      "R1": [
+        6.533,
+        0.036,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 8.276
+    },
+    {
+      "t": 21.35,
+      "status": "Running",
+      "R1": [
+        6.67,
+        0.012,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 8.386
+    },
+    {
+      "t": 21.6,
+      "status": "Running",
+      "R1": [
+        6.804,
+        -0.005,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 8.489
+    },
+    {
+      "t": 21.86,
+      "status": "Running",
+      "R1": [
+        6.939,
+        -0.016,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 8.59
+    },
+    {
+      "t": 22.11,
+      "status": "Running",
+      "R1": [
+        7.21,
+        -0.026,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 8.786
+    },
+    {
+      "t": 22.36,
+      "status": "Running",
+      "R1": [
+        7.346,
+        -0.027,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 8.883
+    },
+    {
+      "t": 22.62,
+      "status": "Running",
+      "R1": [
+        7.482,
+        -0.026,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 8.98
+    },
+    {
+      "t": 22.87,
+      "status": "Running",
+      "R1": [
+        7.618,
+        -0.023,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 9.076
+    },
+    {
+      "t": 23.13,
+      "status": "Running",
+      "R1": [
+        7.815,
+        -0.013,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 9.213
+    },
+    {
+      "t": 23.38,
+      "status": "Running",
+      "R1": [
+        7.813,
+        -0.006,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 9.207
+    },
+    {
+      "t": 23.63,
+      "status": "Running",
+      "R1": [
+        7.81,
+        0.0,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 9.201
+    },
+    {
+      "t": 23.89,
+      "status": "Running",
+      "R1": [
+        7.805,
+        0.006,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 9.193
+    },
+    {
+      "t": 24.14,
+      "status": "Running",
+      "R1": [
+        7.843,
+        0.106,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 9.154
+    },
+    {
+      "t": 24.4,
+      "status": "Running",
+      "R1": [
+        7.886,
+        0.218,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 9.112
+    },
+    {
+      "t": 24.65,
+      "status": "Running",
+      "R1": [
+        7.927,
+        0.348,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 9.059
+    },
+    {
+      "t": 24.9,
+      "status": "Running",
+      "R1": [
+        7.988,
+        0.626,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 8.929
+    },
+    {
+      "t": 25.16,
+      "status": "Running",
+      "R1": [
+        8.007,
+        0.759,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 8.861
+    },
+    {
+      "t": 25.41,
+      "status": "Running",
+      "R1": [
+        8.012,
+        0.822,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 8.827
+    },
+    {
+      "t": 25.67,
+      "status": "Running",
+      "R1": [
+        8.019,
+        0.82,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 8.833
+    },
+    {
+      "t": 25.92,
+      "status": "Running",
+      "R1": [
+        8.031,
+        0.811,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 8.848
+    },
+    {
+      "t": 26.17,
+      "status": "Running",
+      "R1": [
+        8.033,
+        0.807,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 8.852
+    },
+    {
+      "t": 26.43,
+      "status": "Running",
+      "R1": [
+        8.131,
+        0.848,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 8.905
+    },
+    {
+      "t": 26.68,
+      "status": "Running",
+      "R1": [
+        8.242,
+        0.891,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 8.969
+    },
+    {
+      "t": 26.94,
+      "status": "Running",
+      "R1": [
+        8.513,
+        0.966,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 9.145
+    },
+    {
+      "t": 27.19,
+      "status": "Running",
+      "R1": [
+        8.65,
+        0.993,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 9.242
+    },
+    {
+      "t": 27.44,
+      "status": "Running",
+      "R1": [
+        8.784,
+        1.011,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 9.343
+    },
+    {
+      "t": 27.7,
+      "status": "Running",
+      "R1": [
+        9.054,
+        1.029,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 9.559
+    },
+    {
+      "t": 27.95,
+      "status": "Running",
+      "R1": [
+        9.177,
+        1.032,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 9.661
+    },
+    {
+      "t": 28.21,
+      "status": "Running",
+      "R1": [
+        9.267,
+        1.032,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 9.737
+    },
+    {
+      "t": 28.46,
+      "status": "Running",
+      "R1": [
+        9.357,
+        1.031,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 9.814
+    },
+    {
+      "t": 28.72,
+      "status": "Running",
+      "R1": [
+        9.511,
+        1.026,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 9.948
+    },
+    {
+      "t": 28.97,
+      "status": "Running",
+      "R1": [
+        9.574,
+        1.024,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 10.003
+    },
+    {
+      "t": 29.22,
+      "status": "Running",
+      "R1": [
+        9.629,
+        1.021,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 10.051
+    },
+    {
+      "t": 29.48,
+      "status": "Running",
+      "R1": [
+        9.676,
+        1.019,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 10.093
+    },
+    {
+      "t": 29.73,
+      "status": "Running",
+      "R1": [
+        9.754,
+        1.015,
+        "outbound",
+        "Moving"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 10.162
+    },
+    {
+      "t": 29.99,
+      "status": "Running",
+      "R1": [
+        9.785,
+        1.013,
+        "done",
+        "Arrived"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 10.189
+    },
+    {
+      "t": 30.24,
+      "status": "Completed",
+      "R1": [
+        9.791,
+        1.013,
+        "done",
+        "Arrived"
+      ],
+      "R2": [
+        1.02,
+        6.209,
+        "idle",
+        "Standby"
+      ],
+      "min_dist": 10.195
+    }
+  ],
+  "safety": {
+    "min_inter_robot_m": 3.924,
+    "min_lidar_min_m": 0.185,
+    "wall_cell_intrusions": 0,
+    "max_observer_linear_vel_mps": 1.102
+  },
+  "final_status": "Completed",
+  "final_poses": {
+    "R1": [
+      9.791,
+      1.013
+    ],
+    "R2": [
+      1.02,
+      6.209
+    ]
+  },
+  "final_state": {
+    "fleet_status": "Completed",
+    "last_event": "Gazebo mission completed.",
+    "replans": 0,
+    "obstacles": [],
+    "robots": {
+      "R1": {
+        "x": 9.791,
+        "y": 1.013,
+        "phase": "done",
+        "status": "Arrived",
+        "goal": [
+          10.0,
+          1.0
+        ],
+        "origin": [
+          0.99,
+          1.21
+        ],
+        "stalled": false,
+        "trail": [
+          [
+            0.99,
+            1.208
+          ],
+          [
+            1.138,
+            1.168
+          ],
+          [
+            1.278,
+            1.119
+          ],
+          [
+            1.427,
+            1.077
+          ],
+          [
+            1.575,
+            1.042
+          ],
+          [
+            1.724,
+            1.014
+          ],
+          [
+            1.875,
+            0.994
+          ],
+          [
+            2.027,
+            0.982
+          ],
+          [
+            2.179,
+            0.975
+          ],
+          [
+            2.331,
+            0.972
+          ],
+          [
+            2.484,
+            0.973
+          ],
+          [
+            2.637,
+            0.976
+          ],
+          [
+            2.783,
+            0.981
+          ],
+          [
+            2.828,
+            1.13
+          ],
+          [
+            2.878,
+            1.265
+          ],
+          [
+            2.922,
+            1.413
+          ],
+          [
+            2.959,
+            1.563
+          ],
+          [
+            2.987,
+            1.712
+          ],
+          [
+            3.007,
+            1.862
+          ],
+          [
+            3.02,
+            2.014
+          ],
+          [
+            3.027,
+            2.166
+          ],
+          [
+            3.029,
+            2.319
+          ],
+          [
+            3.028,
+            2.472
+          ],
+          [
+            3.024,
+            2.624
+          ],
+          [
+            3.018,
+            2.777
+          ],
+          [
+            3.142,
+            2.861
+          ],
+          [
+            3.286,
+            2.909
+          ],
+          [
+            3.435,
+            2.949
+          ],
+          [
+            3.589,
+            2.981
+          ],
+          [
+            3.74,
+            3.004
+          ],
+          [
+            3.892,
+            3.019
+          ],
+          [
+            4.044,
+            3.027
+          ],
+          [
+            4.196,
+            3.031
+          ],
+          [
+            4.349,
+            3.031
+          ],
+          [
+            4.502,
+            3.029
+          ],
+          [
+            4.655,
+            3.024
+          ],
+          [
+            4.802,
+            3.018
+          ],
+          [
+            4.845,
+            2.881
+          ],
+          [
+            4.893,
+            2.749
+          ],
+          [
+            4.935,
+            2.601
+          ],
+          [
+            4.968,
+            2.455
+          ],
+          [
+            4.994,
+            2.305
+          ],
+          [
+            5.011,
+            2.154
+          ],
+          [
+            5.022,
+            2.002
+          ],
+          [
+            5.028,
+            1.85
+          ],
+          [
+            5.029,
+            1.697
+          ],
+          [
+            5.028,
+            1.544
+          ],
+          [
+            5.024,
+            1.391
+          ],
+          [
+            5.018,
+            1.239
+          ],
+          [
+            5.129,
+            1.148
+          ],
+          [
+            5.267,
+            1.105
+          ],
+          [
+            5.417,
+            1.068
+          ],
+          [
+            5.569,
+            1.037
+          ],
+          [
+            5.72,
+            1.012
+          ],
+          [
+            5.825,
+            0.912
+          ],
+          [
+            5.877,
+            0.768
+          ],
+          [
+            5.921,
+            0.62
+          ],
+          [
+            5.957,
+            0.472
+          ],
+          [
+            5.986,
+            0.32
+          ],
+          [
+            6.004,
+            0.176
+          ],
+          [
+            6.143,
+            0.135
+          ],
+          [
+            6.28,
+            0.093
+          ],
+          [
+            6.43,
+            0.057
+          ],
+          [
+            6.57,
+            0.029
+          ],
+          [
+            6.72,
+            0.005
+          ],
+          [
+            6.871,
+            -0.011
+          ],
+          [
+            7.024,
+            -0.021
+          ],
+          [
+            7.176,
+            -0.026
+          ],
+          [
+            7.329,
+            -0.027
+          ],
+          [
+            7.482,
+            -0.026
+          ],
+          [
+            7.635,
+            -0.022
+          ],
+          [
+            7.786,
+            -0.017
+          ],
+          [
+            7.849,
+            0.121
+          ],
+          [
+            7.903,
+            0.266
+          ],
+          [
+            7.944,
+            0.414
+          ],
+          [
+            7.976,
+            0.559
+          ],
+          [
+            8.001,
+            0.709
+          ],
+          [
+            8.085,
+            0.83
+          ],
+          [
+            8.226,
+            0.885
+          ],
+          [
+            8.372,
+            0.931
+          ],
+          [
+            8.513,
+            0.966
+          ],
+          [
+            8.65,
+            0.993
+          ],
+          [
+            8.801,
+            1.013
+          ],
+          [
+            8.953,
+            1.025
+          ],
+          [
+            9.105,
+            1.031
+          ],
+          [
+            9.256,
+            1.032
+          ],
+          [
+            9.4,
+            1.03
+          ],
+          [
+            9.544,
+            1.025
+          ],
+          [
+            9.687,
+            1.018
+          ]
+        ]
+      },
+      "R2": {
+        "x": 1.02,
+        "y": 6.209,
+        "phase": "idle",
+        "status": "Standby",
+        "goal": null,
+        "origin": [
+          1.02,
+          6.21
+        ],
+        "stalled": false,
+        "trail": [
+          [
+            1.02,
+            6.209
+          ]
+        ]
+      }
+    }
+  },
+  "world_state_after": {
+    "timestamp": "2026-12-30T17:58:56Z",
+    "authoritative_source": "ros2_gazebo",
+    "fleet_status": "Completed",
+    "robots": {
+      "R1": {
+        "position": [
+          9.791,
+          1.013
+        ],
+        "yaw": -0.058,
+        "phase": "done",
+        "status": "Arrived",
+        "goal": [
+          10.0,
+          1.0
+        ],
+        "origin": [
+          0.99,
+          1.21
+        ],
+        "paused": false,
+        "stalled": false,
+        "lidar_min": 1.481,
+        "front_blocked": false
+      },
+      "R2": {
+        "position": [
+          1.02,
+          6.209
+        ],
+        "yaw": -1.674,
+        "phase": "idle",
+        "status": "Standby",
+        "goal": null,
+        "origin": [
+          1.02,
+          6.21
+        ],
+        "paused": false,
+        "stalled": false,
+        "lidar_min": 1.291,
+        "front_blocked": false
+      }
+    },
+    "obstacles": [],
+    "replans": 0,
+    "active_robots": [
+      "R1"
+    ],
+    "last_event": "Gazebo mission completed.",
+    "mission_memory": {
+      "active_mission_id": null,
+      "robots": {
+        "R1": {
+          "current_destination": {
+            "x": 10.0,
+            "y": 1.0,
+            "label": null
+          },
+          "previous_destination": {
+            "x": 1.0,
+            "y": 1.0,
+            "label": null
+          },
+          "original_position": {
+            "x": 0.99,
+            "y": 1.208,
+            "label": null
+          }
+        },
+        "R2": {
+          "current_destination": null,
+          "previous_destination": {
+            "x": 1.0,
+            "y": 6.0,
+            "label": null
+          },
+          "original_position": {
+            "x": 1.02,
+            "y": 6.209,
+            "label": null
+          }
+        }
+      }
+    }
+  },
+  "errors_m": {
+    "R1": 0.209
+  },
+  "selected_robot": "R1",
+  "unselected_robot": "R2",
+  "unselected_robot_drift_m": 0.0,
+  "unselected_robot_max_excursion_m": 0.0,
+  "screenshots": {
+    "gazebo": "/home/shri/Projects/astra-connect/evidence/live_gazebo_20261230/S07_nearest_to_north_final_gazebo.png",
+    "rviz": "/home/shri/Projects/astra-connect/evidence/live_gazebo_20261230/S07_nearest_to_north_final_rviz.png"
+  }
+}

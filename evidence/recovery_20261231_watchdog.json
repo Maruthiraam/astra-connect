@@ -1,0 +1,28 @@
+{
+  "passed": false,
+  "planning_source": "offline_presets",
+  "sarvam_paid_calls": 0,
+  "ros_domain_id": 66,
+  "dashboard_port": 8787,
+  "gazebo_master_uri": "http://127.0.0.1:11366",
+  "started_utc": "2026-12-31T08:14:15Z",
+  "commands": [],
+  "failures": [
+    {
+      "stage": "setup_or_run",
+      "error": "KeyError: '/r1/odom'"
+    },
+    {
+      "stage": "final_restoration",
+      "error": "KeyError: '/r1/odom'"
+    }
+  ],
+  "assumptions": [
+    "Exclusive simulated-robot control was granted by parent.",
+    "Local dashboard HTTP is allowed; no external APIs are called.",
+    "Ready means stopped at current measured pose, not teleported to base."
+  ],
+  "initial_status": "Ready",
+  "dashboard_demo_mode": true,
+  "finished_utc": "2026-12-31T08:14:22Z"
+}

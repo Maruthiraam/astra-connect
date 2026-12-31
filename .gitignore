@@ -1,5 +1,7 @@
 .env
 .env.*
+!.env.example
+log/
 *.wav
 *.mp3
 *.webm
@@ -10,6 +12,7 @@
 __pycache__/
 *.py[cod]
 *.tmp
+.astra_memory.json
 .venv/
 .tirion/
 .agents/

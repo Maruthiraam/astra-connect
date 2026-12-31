@@ -1,0 +1,2005 @@
+{
+  "active_mission_id": null,
+  "last_instruction": {
+    "request": "ஆர் 1, ஆர் 2-வோட டெஸ்டினேஷனுக்கு போகணும். ஆர் 2, ஆர் 1-ஓட டெஸ்டினேஷனுக்கு போகணும்.",
+    "detected_language": "ta-IN",
+    "mission_id": "m_1798654909433_e5a416",
+    "timestamp": 1798654909.4339588
+  },
+  "robots": {
+    "R1": {
+      "current_destination": {
+        "x": 10.0,
+        "y": 6.0,
+        "label": null
+      },
+      "previous_destination": {
+        "x": 10.0,
+        "y": 1.0,
+        "label": null
+      },
+      "original_position": {
+        "x": 9.789,
+        "y": 1.01,
+        "label": null
+      },
+      "completed_missions": [
+        "m_1798653894792_1e9f7d",
+        "m_1798653925341_e109e4",
+        "m_1798654197275_3e5d89",
+        "m_1798654226323_9a6552",
+        "m_1798654256172_45e54d",
+        "m_1798654299289_138003",
+        "m_1798654330670_f44499",
+        "m_1798654360748_348185",
+        "m_1798654412927_34b367",
+        "m_1798654442002_d236bf",
+        "m_1798654476218_8149a2",
+        "m_1798654512247_2b3ef0",
+        "m_1798654542856_d6d8c7",
+        "m_1798654573790_6289f0",
+        "m_1798654642063_902efe",
+        "m_1798654672070_d1118d",
+        "m_1798654697981_3da9c9",
+        "m_1798654737030_4b82d8",
+        "m_1798654879468_cea2e9",
+        "m_1798654909433_e5a416"
+      ]
+    },
+    "R2": {
+      "current_destination": {
+        "x": 10.0,
+        "y": 1.0,
+        "label": null
+      },
+      "previous_destination": {
+        "x": 10.0,
+        "y": 6.0,
+        "label": null
+      },
+      "original_position": {
+        "x": 9.793,
+        "y": 5.991,
+        "label": null
+      },
+      "completed_missions": [
+        "m_1798653894792_1e9f7d",
+        "m_1798653925341_e109e4",
+        "m_1798654197275_3e5d89",
+        "m_1798654226323_9a6552",
+        "m_1798654256172_45e54d",
+        "m_1798654299289_138003",
+        "m_1798654330670_f44499",
+        "m_1798654360748_348185",
+        "m_1798654412927_34b367",
+        "m_1798654442002_d236bf",
+        "m_1798654476218_8149a2",
+        "m_1798654512247_2b3ef0",
+        "m_1798654542856_d6d8c7",
+        "m_1798654573790_6289f0",
+        "m_1798654642063_902efe",
+        "m_1798654672070_d1118d",
+        "m_1798654697981_3da9c9",
+        "m_1798654737030_4b82d8",
+        "m_1798654879468_cea2e9",
+        "m_1798654909433_e5a416"
+      ]
+    }
+  },
+  "mission_history": [
+    {
+      "id": "m_1798653244321_7ddfb4",
+      "timestamp": 1798653244.3219419,
+      "request": "ஆர் 1, ஆர் 2-வோட டெஸ்டினேஷனுக்கு போகணும். ஆர் 2, ஆர் 1-ஓட டெஸ்டினேஷனுக்கு போகணும்.",
+      "detected_language": "ta-IN",
+      "objective": "Simultaneous destination exchange between R1 and R2",
+      "mission_type": "exchange_destinations",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {
+        "R1_new_target_from_R2": {
+          "x": 10.0,
+          "y": 6.0,
+          "label": "south"
+        },
+        "R2_new_target_from_R1": {
+          "x": 10.0,
+          "y": 1.0,
+          "label": "north"
+        }
+      },
+      "tasks": [
+        {
+          "task_id": "swap_r1",
+          "robot_id": "R1",
+          "action": "navigate",
+          "target": [
+            10.0,
+            6.0
+          ],
+          "target_label": "south",
+          "depends_on": [],
+          "condition": null,
+          "return_after": false
+        },
+        {
+          "task_id": "swap_r2",
+          "robot_id": "R2",
+          "action": "navigate",
+          "target": [
+            10.0,
+            1.0
+          ],
+          "target_label": "north",
+          "depends_on": [],
+          "condition": null,
+          "return_after": false
+        }
+      ],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798653265486_8329d2",
+      "timestamp": 1798653265.4868486,
+      "request": "Undo the previous destination assignment",
+      "detected_language": "en-IN",
+      "objective": "Undo previous destination assignment via safe compensating mission",
+      "mission_type": "undo",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {
+        "previous_destinations": {
+          "R1": {
+            "x": 10.0,
+            "y": 1.0,
+            "label": "north"
+          },
+          "R2": {
+            "x": 10.0,
+            "y": 6.0,
+            "label": "south"
+          }
+        }
+      },
+      "tasks": [
+        {
+          "task_id": "undo_r1",
+          "robot_id": "R1",
+          "action": "navigate",
+          "target": [
+            10.0,
+            1.0
+          ],
+          "target_label": "north",
+          "depends_on": [],
+          "condition": null,
+          "return_after": false
+        },
+        {
+          "task_id": "undo_r2",
+          "robot_id": "R2",
+          "action": "navigate",
+          "target": [
+            10.0,
+            6.0
+          ],
+          "target_label": "south",
+          "depends_on": [],
+          "condition": null,
+          "return_after": false
+        }
+      ],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798653284145_fb7c5a",
+      "timestamp": 1798653284.1459873,
+      "request": "ஆர் 1, ஆர் 2-வோட டெஸ்டினேஷனுக்கு போகணும். ஆர் 2, ஆர் 1-ஓட டெஸ்டினேஷனுக்கு போகணும்.",
+      "detected_language": "ta-IN",
+      "objective": "Exchange destinations between R1 and R2",
+      "mission_type": "exchange_destinations",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {
+        "R1_new_target_from_R2": {
+          "x": 10.0,
+          "y": 6.0,
+          "label": "south"
+        },
+        "R2_new_target_from_R1": {
+          "x": 10.0,
+          "y": 1.0,
+          "label": "north"
+        }
+      },
+      "tasks": [
+        {
+          "task_id": "swap_r1",
+          "robot_id": "R1",
+          "action": "navigate",
+          "target": [
+            10.0,
+            6.0
+          ],
+          "target_label": "south",
+          "depends_on": [],
+          "condition": null,
+          "return_after": false
+        },
+        {
+          "task_id": "swap_r2",
+          "robot_id": "R2",
+          "action": "navigate",
+          "target": [
+            10.0,
+            1.0
+          ],
+          "target_label": "north",
+          "depends_on": [],
+          "condition": null,
+          "return_after": false
+        }
+      ],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798653303536_e8cd03",
+      "timestamp": 1798653303.5368412,
+      "request": "Send both robots back to where they originally started.",
+      "detected_language": "en-IN",
+      "objective": "Return both robots to where they originally started",
+      "mission_type": "return_origin",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {},
+      "tasks": [],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798653341665_6215d5",
+      "timestamp": 1798653341.6659963,
+      "request": "Return both robots to base.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Return both robots to base.",
+      "mission_type": "return",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {},
+      "tasks": [],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798653371122_7cf1c1",
+      "timestamp": 1798653371.1223025,
+      "request": "Survey the northern and southern zones.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Survey the northern and southern zones.",
+      "mission_type": "survey",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {},
+      "tasks": [],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798653402422_2843b7",
+      "timestamp": 1798653402.4226527,
+      "request": "ஆர் 1, ஆர் 2-வோட டெஸ்டினேஷனுக்கு போகணும். ஆர் 2, ஆர் 1-ஓட டெஸ்டினேஷனுக்கு போகணும்.",
+      "detected_language": "ta-IN",
+      "objective": "Exchange destinations between R1 and R2",
+      "mission_type": "exchange_destinations",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {
+        "R1_new_target_from_R2": {
+          "x": 10.0,
+          "y": 6.0,
+          "label": "south"
+        },
+        "R2_new_target_from_R1": {
+          "x": 10.0,
+          "y": 1.0,
+          "label": "north"
+        }
+      },
+      "tasks": [
+        {
+          "task_id": "swap_r1",
+          "robot_id": "R1",
+          "action": "navigate",
+          "target": [
+            10.0,
+            6.0
+          ],
+          "target_label": "south",
+          "depends_on": [],
+          "condition": null,
+          "return_after": false
+        },
+        {
+          "task_id": "swap_r2",
+          "robot_id": "R2",
+          "action": "navigate",
+          "target": [
+            10.0,
+            1.0
+          ],
+          "target_label": "north",
+          "depends_on": [],
+          "condition": null,
+          "return_after": false
+        }
+      ],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798653417766_5319a2",
+      "timestamp": 1798653417.7667196,
+      "request": "Send both robots back to where they originally started.",
+      "detected_language": "en-IN",
+      "objective": "Return both robots to where they originally started",
+      "mission_type": "return_origin",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {},
+      "tasks": [],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798653437671_803cca",
+      "timestamp": 1798653437.6712976,
+      "request": "Return both robots to base.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Return both robots to base.",
+      "mission_type": "return",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {},
+      "tasks": [],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798653467166_9d19d0",
+      "timestamp": 1798653467.1669176,
+      "request": "Send whichever robot is closer to the centre, and keep the other one stationary.",
+      "detected_language": "en-IN",
+      "objective": "Send the robot closer to center and keep the other stationary",
+      "mission_type": "custom_goals",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {},
+      "tasks": [
+        {
+          "task_id": "task_1",
+          "robot_id": "R1",
+          "action": "navigate",
+          "target": [
+            6.0,
+            4.0
+          ],
+          "target_label": "center",
+          "depends_on": [],
+          "condition": null,
+          "return_after": false
+        },
+        {
+          "task_id": "task_2",
+          "robot_id": "R2",
+          "action": "hold",
+          "target": [
+            1.02,
+            6.209
+          ],
+          "target_label": "stationary",
+          "depends_on": [],
+          "condition": null,
+          "return_after": false
+        }
+      ],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798653488409_94c0ad",
+      "timestamp": 1798653488.4095876,
+      "request": "Return both robots to base.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Return both robots to base.",
+      "mission_type": "return",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {},
+      "tasks": [],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798653506716_9fbd17",
+      "timestamp": 1798653506.716108,
+      "request": "Send the nearest available robot to the north",
+      "detected_language": "en-IN",
+      "objective": "Send nearest available robot (R1) to north",
+      "mission_type": "survey",
+      "selected_robots": [
+        "R1"
+      ],
+      "resolved_references": {},
+      "tasks": [
+        {
+          "task_id": "go_r1_north",
+          "robot_id": "R1",
+          "action": "navigate",
+          "target": [
+            10.0,
+            1.0
+          ],
+          "target_label": "north",
+          "depends_on": [],
+          "condition": null,
+          "return_after": false
+        }
+      ],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798653540262_3e64b4",
+      "timestamp": 1798653540.262249,
+      "request": "Return both robots to base.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Return both robots to base.",
+      "mission_type": "return",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {},
+      "tasks": [],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798653570012_cf8ea4",
+      "timestamp": 1798653570.0124822,
+      "request": "Survey the northern and southern zones.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Survey the northern and southern zones.",
+      "mission_type": "survey",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {},
+      "tasks": [],
+      "status": "executing",
+      "outcome": null,
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798653572058_f7f088",
+      "timestamp": 1798653572.058847,
+      "request": "Pause R1 while R2 continues",
+      "detected_language": "en-IN",
+      "objective": "Pause R1 while other robot continues",
+      "mission_type": "pause",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {
+        "pause_target": "R1"
+      },
+      "tasks": [
+        {
+          "task_id": "pause_r1",
+          "robot_id": "R1",
+          "action": "pause",
+          "target": null,
+          "target_label": null,
+          "depends_on": [],
+          "condition": null,
+          "return_after": false
+        }
+      ],
+      "status": "executing",
+      "outcome": null,
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798653577091_d814cb",
+      "timestamp": 1798653577.0915456,
+      "request": "Resume the paused mission.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Resume the paused mission.",
+      "mission_type": "resume",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {},
+      "tasks": [],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798653608277_774fa5",
+      "timestamp": 1798653608.2772474,
+      "request": "Return both robots to base.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Return both robots to base.",
+      "mission_type": "return",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {},
+      "tasks": [],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798653638040_aa2564",
+      "timestamp": 1798653638.0400784,
+      "request": "Survey the northern and southern zones.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Survey the northern and southern zones.",
+      "mission_type": "survey",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {},
+      "tasks": [],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798653698707_145b7b",
+      "timestamp": 1798653698.7076612,
+      "request": "Return both robots to base.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Return both robots to base.",
+      "mission_type": "return",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {},
+      "tasks": [],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798653739413_cb65fa",
+      "timestamp": 1798653739.413996,
+      "request": "Survey the northern and southern zones.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Survey the northern and southern zones.",
+      "mission_type": "survey",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {},
+      "tasks": [],
+      "status": "cancelled",
+      "outcome": "Emergency stop activated.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798653747418_8465fc",
+      "timestamp": 1798653747.4184897,
+      "request": "Return both robots to base.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Return both robots to base.",
+      "mission_type": "return",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {},
+      "tasks": [],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798653757357_153dc9",
+      "timestamp": 1798653757.3578815,
+      "request": "Survey the northern and southern zones.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Survey the northern and southern zones.",
+      "mission_type": "survey",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {},
+      "tasks": [],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798653788393_795d0a",
+      "timestamp": 1798653788.3934884,
+      "request": "Send both robots back to where they originally started.",
+      "detected_language": "en-IN",
+      "objective": "Return both robots to where they originally started",
+      "mission_type": "return_origin",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {},
+      "tasks": [],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798653818165_9f2094",
+      "timestamp": 1798653818.1658676,
+      "request": "If the first robot cannot reach its goal, assign the remaining task to the other robot.",
+      "detected_language": "en-IN",
+      "objective": "R1 attempts its task; R2 takes over if R1 cannot reach the goal",
+      "mission_type": "conditional",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {},
+      "tasks": [
+        {
+          "task_id": "task_primary",
+          "robot_id": "R1",
+          "action": "navigate",
+          "target": [
+            10.0,
+            1.0
+          ],
+          "target_label": "assigned_goal",
+          "depends_on": [],
+          "condition": null,
+          "return_after": false
+        },
+        {
+          "task_id": "task_failover",
+          "robot_id": "R2",
+          "action": "navigate",
+          "target": [
+            10.0,
+            1.0
+          ],
+          "target_label": "failover_target",
+          "depends_on": [],
+          "condition": "if_r1_blocked",
+          "return_after": false
+        }
+      ],
+      "status": "proposed",
+      "outcome": null,
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798653823736_63ca49",
+      "timestamp": 1798653823.7366123,
+      "request": "Return both robots to base.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Return both robots to base.",
+      "mission_type": "return",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {},
+      "tasks": [],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798653826047_4c1dcd",
+      "timestamp": 1798653826.0472667,
+      "request": "Survey the northern and southern zones.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Survey the northern and southern zones.",
+      "mission_type": "survey",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {},
+      "tasks": [],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798653856331_1bd44a",
+      "timestamp": 1798653856.331093,
+      "request": "Send both robots back to where they originally started.",
+      "detected_language": "en-IN",
+      "objective": "Return both robots to where they originally started",
+      "mission_type": "return_origin",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {},
+      "tasks": [],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798653892485_fd261d",
+      "timestamp": 1798653892.4855509,
+      "request": "Return both robots to base.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Return both robots to base.",
+      "mission_type": "return",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {},
+      "tasks": [],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798653894792_1e9f7d",
+      "timestamp": 1798653894.792459,
+      "request": "Survey the northern and southern zones.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Survey the northern and southern zones.",
+      "mission_type": "survey",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {},
+      "tasks": [],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798653925341_e109e4",
+      "timestamp": 1798653925.3413947,
+      "request": "Send both robots back to where they originally started.",
+      "detected_language": "en-IN",
+      "objective": "Return both robots to where they originally started",
+      "mission_type": "return_origin",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {},
+      "tasks": [],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798653955144_6d4821",
+      "timestamp": 1798653955.1443992,
+      "request": "If the first robot cannot reach its goal, assign the remaining task to the other robot.",
+      "detected_language": "en-IN",
+      "objective": "R1 attempts its task; R2 takes over if R1 cannot reach the goal",
+      "mission_type": "conditional",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {},
+      "tasks": [
+        {
+          "task_id": "task_primary",
+          "robot_id": "R1",
+          "action": "navigate",
+          "target": [
+            10.0,
+            1.0
+          ],
+          "target_label": "assigned_goal",
+          "depends_on": [],
+          "condition": null,
+          "return_after": false
+        },
+        {
+          "task_id": "task_failover",
+          "robot_id": "R2",
+          "action": "navigate",
+          "target": [
+            10.0,
+            1.0
+          ],
+          "target_label": "failover_target",
+          "depends_on": [],
+          "condition": "if_r1_blocked",
+          "return_after": false
+        }
+      ],
+      "status": "cancelled",
+      "outcome": "Reconciled with ROS state: Ready",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798654197275_3e5d89",
+      "timestamp": 1798654197.2757301,
+      "request": "Survey the northern and southern zones.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Survey the northern and southern zones.",
+      "mission_type": "survey",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {},
+      "tasks": [],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798654226323_9a6552",
+      "timestamp": 1798654226.3230944,
+      "request": "Send both robots back to where they originally started.",
+      "detected_language": "en-IN",
+      "objective": "Return both robots to where they originally started",
+      "mission_type": "return_origin",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {},
+      "tasks": [],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798654256172_45e54d",
+      "timestamp": 1798654256.1725004,
+      "request": "If the first robot cannot reach its goal, assign the remaining task to the other robot.",
+      "detected_language": "en-IN",
+      "objective": "R1 attempts its task; R2 takes over if R1 cannot reach the goal",
+      "mission_type": "conditional",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {},
+      "tasks": [
+        {
+          "task_id": "task_primary",
+          "robot_id": "R1",
+          "action": "navigate",
+          "target": [
+            10.0,
+            1.0
+          ],
+          "target_label": "assigned_goal",
+          "depends_on": [],
+          "condition": null,
+          "return_after": false
+        },
+        {
+          "task_id": "task_failover",
+          "robot_id": "R2",
+          "action": "navigate",
+          "target": [
+            10.0,
+            1.0
+          ],
+          "target_label": "failover_target",
+          "depends_on": [],
+          "condition": "if_r1_blocked",
+          "return_after": false
+        }
+      ],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798654299289_138003",
+      "timestamp": 1798654299.2898717,
+      "request": "Return both robots to base.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Return both robots to base.",
+      "mission_type": "return",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {},
+      "tasks": [],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798654330670_f44499",
+      "timestamp": 1798654330.6707532,
+      "request": "Survey the northern and southern zones.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Survey the northern and southern zones.",
+      "mission_type": "survey",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {},
+      "tasks": [],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798654360748_348185",
+      "timestamp": 1798654360.7487957,
+      "request": "Exchange their destinations, but let R1 finish first.",
+      "detected_language": "en-IN",
+      "objective": "Exchange destinations with R1 completing first",
+      "mission_type": "sequential",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {
+        "R1_new_target_from_R2": {
+          "x": 10.0,
+          "y": 6.0,
+          "label": "south"
+        },
+        "R2_new_target_from_R1": {
+          "x": 10.0,
+          "y": 1.0,
+          "label": "north"
+        }
+      },
+      "tasks": [
+        {
+          "task_id": "swap_r1",
+          "robot_id": "R1",
+          "action": "navigate",
+          "target": [
+            10.0,
+            6.0
+          ],
+          "target_label": "south",
+          "depends_on": [],
+          "condition": null,
+          "return_after": false
+        },
+        {
+          "task_id": "swap_r2",
+          "robot_id": "R2",
+          "action": "navigate",
+          "target": [
+            10.0,
+            1.0
+          ],
+          "target_label": "north",
+          "depends_on": [
+            "swap_r1"
+          ],
+          "condition": null,
+          "return_after": false
+        }
+      ],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798654412927_34b367",
+      "timestamp": 1798654412.9273658,
+      "request": "Survey the northern and southern zones.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Survey the northern and southern zones.",
+      "mission_type": "survey",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {},
+      "tasks": [],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798654442002_d236bf",
+      "timestamp": 1798654442.0029614,
+      "request": "Exchange their destinations, but let R1 finish first.",
+      "detected_language": "en-IN",
+      "objective": "Exchange destinations with R1 completing first",
+      "mission_type": "sequential",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {
+        "R1_new_target_from_R2": {
+          "x": 10.0,
+          "y": 6.0,
+          "label": "south"
+        },
+        "R2_new_target_from_R1": {
+          "x": 10.0,
+          "y": 1.0,
+          "label": "north"
+        }
+      },
+      "tasks": [
+        {
+          "task_id": "swap_r1",
+          "robot_id": "R1",
+          "action": "navigate",
+          "target": [
+            10.0,
+            6.0
+          ],
+          "target_label": "south",
+          "depends_on": [],
+          "condition": null,
+          "return_after": false
+        },
+        {
+          "task_id": "swap_r2",
+          "robot_id": "R2",
+          "action": "navigate",
+          "target": [
+            10.0,
+            1.0
+          ],
+          "target_label": "north",
+          "depends_on": [
+            "swap_r1"
+          ],
+          "condition": null,
+          "return_after": false
+        }
+      ],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798654476218_8149a2",
+      "timestamp": 1798654476.2188537,
+      "request": "Return both robots to base.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Return both robots to base.",
+      "mission_type": "return",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {},
+      "tasks": [],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798654512247_2b3ef0",
+      "timestamp": 1798654512.2471123,
+      "request": "Survey the northern and southern zones.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Survey the northern and southern zones.",
+      "mission_type": "survey",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {},
+      "tasks": [],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798654542856_d6d8c7",
+      "timestamp": 1798654542.8561292,
+      "request": "Exchange their destinations, but let R1 finish first.",
+      "detected_language": "en-IN",
+      "objective": "Exchange destinations with R1 completing first",
+      "mission_type": "sequential",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {
+        "R1_new_target_from_R2": {
+          "x": 10.0,
+          "y": 6.0,
+          "label": "south"
+        },
+        "R2_new_target_from_R1": {
+          "x": 10.0,
+          "y": 1.0,
+          "label": "north"
+        }
+      },
+      "tasks": [
+        {
+          "task_id": "swap_r1",
+          "robot_id": "R1",
+          "action": "navigate",
+          "target": [
+            10.0,
+            6.0
+          ],
+          "target_label": "south",
+          "depends_on": [],
+          "condition": null,
+          "return_after": false
+        },
+        {
+          "task_id": "swap_r2",
+          "robot_id": "R2",
+          "action": "navigate",
+          "target": [
+            10.0,
+            1.0
+          ],
+          "target_label": "north",
+          "depends_on": [
+            "swap_r1"
+          ],
+          "condition": null,
+          "return_after": false
+        }
+      ],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798654573790_6289f0",
+      "timestamp": 1798654573.7907028,
+      "request": "Return both robots to base.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Return both robots to base.",
+      "mission_type": "return",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {},
+      "tasks": [],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798654609510_0fd7ef",
+      "timestamp": 1798654609.5101624,
+      "request": "Survey the northern and southern zones.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Survey the northern and southern zones.",
+      "mission_type": "survey",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {},
+      "tasks": [],
+      "status": "cancelled",
+      "outcome": "Reconciled with ROS state: Ready",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798654642063_902efe",
+      "timestamp": 1798654642.0635777,
+      "request": "Survey the northern and southern zones.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Survey the northern and southern zones.",
+      "mission_type": "survey",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {},
+      "tasks": [],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798654672070_d1118d",
+      "timestamp": 1798654672.0709543,
+      "request": "ஆர் 1, ஆர் 2-வோட டெஸ்டினேஷனுக்கு போகணும். ஆர் 2, ஆர் 1-ஓட டெஸ்டினேஷனுக்கு போகணும்.",
+      "detected_language": "ta-IN",
+      "objective": "Exchange destinations between R1 and R2",
+      "mission_type": "exchange_destinations",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {
+        "R1_new_target_from_R2": {
+          "x": 10.0,
+          "y": 6.0,
+          "label": "south"
+        },
+        "R2_new_target_from_R1": {
+          "x": 10.0,
+          "y": 1.0,
+          "label": "north"
+        }
+      },
+      "tasks": [
+        {
+          "task_id": "swap_r1",
+          "robot_id": "R1",
+          "action": "navigate",
+          "target": [
+            10.0,
+            6.0
+          ],
+          "target_label": "south",
+          "depends_on": [],
+          "condition": null,
+          "return_after": false
+        },
+        {
+          "task_id": "swap_r2",
+          "robot_id": "R2",
+          "action": "navigate",
+          "target": [
+            10.0,
+            1.0
+          ],
+          "target_label": "north",
+          "depends_on": [],
+          "condition": null,
+          "return_after": false
+        }
+      ],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798654697981_3da9c9",
+      "timestamp": 1798654697.9818082,
+      "request": "Return both robots to base.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Return both robots to base.",
+      "mission_type": "return",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {},
+      "tasks": [],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798654737030_4b82d8",
+      "timestamp": 1798654737.0305893,
+      "request": "Divide the exploration area between the two robots.",
+      "detected_language": "en-IN",
+      "objective": "Cooperative area exploration divided between R1 and R2",
+      "mission_type": "explore",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {
+        "R1_sector": [
+          [
+            2,
+            1
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            10,
+            1
+          ]
+        ],
+        "R2_sector": [
+          [
+            2,
+            6
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            10,
+            6
+          ]
+        ]
+      },
+      "tasks": [
+        {
+          "task_id": "exp_r1_1",
+          "robot_id": "R1",
+          "action": "explore",
+          "target": [
+            2.0,
+            1.0
+          ],
+          "target_label": "sector_north_1",
+          "depends_on": [],
+          "condition": null,
+          "return_after": false
+        },
+        {
+          "task_id": "exp_r1_2",
+          "robot_id": "R1",
+          "action": "explore",
+          "target": [
+            6.0,
+            1.0
+          ],
+          "target_label": "sector_north_2",
+          "depends_on": [
+            "exp_r1_1"
+          ],
+          "condition": null,
+          "return_after": false
+        },
+        {
+          "task_id": "exp_r1_3",
+          "robot_id": "R1",
+          "action": "explore",
+          "target": [
+            10.0,
+            1.0
+          ],
+          "target_label": "sector_north_3",
+          "depends_on": [
+            "exp_r1_2"
+          ],
+          "condition": null,
+          "return_after": false
+        },
+        {
+          "task_id": "exp_r2_1",
+          "robot_id": "R2",
+          "action": "explore",
+          "target": [
+            2.0,
+            6.0
+          ],
+          "target_label": "sector_south_1",
+          "depends_on": [],
+          "condition": null,
+          "return_after": false
+        },
+        {
+          "task_id": "exp_r2_2",
+          "robot_id": "R2",
+          "action": "explore",
+          "target": [
+            6.0,
+            4.0
+          ],
+          "target_label": "sector_south_2",
+          "depends_on": [
+            "exp_r2_1"
+          ],
+          "condition": null,
+          "return_after": false
+        },
+        {
+          "task_id": "exp_r2_3",
+          "robot_id": "R2",
+          "action": "explore",
+          "target": [
+            10.0,
+            6.0
+          ],
+          "target_label": "sector_south_3",
+          "depends_on": [
+            "exp_r2_2"
+          ],
+          "condition": null,
+          "return_after": false
+        }
+      ],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798654879468_cea2e9",
+      "timestamp": 1798654879.4686995,
+      "request": "Survey the northern and southern zones.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Survey the northern and southern zones.",
+      "mission_type": "survey",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {},
+      "tasks": [],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798654909433_e5a416",
+      "timestamp": 1798654909.4339588,
+      "request": "ஆர் 1, ஆர் 2-வோட டெஸ்டினேஷனுக்கு போகணும். ஆர் 2, ஆர் 1-ஓட டெஸ்டினேஷனுக்கு போகணும்.",
+      "detected_language": "ta-IN",
+      "objective": "Exchange destinations between R1 and R2",
+      "mission_type": "exchange_destinations",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {
+        "R1_new_target_from_R2": {
+          "x": 10.0,
+          "y": 6.0,
+          "label": "south"
+        },
+        "R2_new_target_from_R1": {
+          "x": 10.0,
+          "y": 1.0,
+          "label": "north"
+        }
+      },
+      "tasks": [
+        {
+          "task_id": "swap_r1",
+          "robot_id": "R1",
+          "action": "navigate",
+          "target": [
+            10.0,
+            6.0
+          ],
+          "target_label": "south",
+          "depends_on": [],
+          "condition": null,
+          "return_after": false
+        },
+        {
+          "task_id": "swap_r2",
+          "robot_id": "R2",
+          "action": "navigate",
+          "target": [
+            10.0,
+            1.0
+          ],
+          "target_label": "north",
+          "depends_on": [],
+          "condition": null,
+          "return_after": false
+        }
+      ],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    }
+  ],
+  "conversation_history": [
+    {
+      "request": "If the first robot cannot reach its goal, assign the remaining task to the other robot.",
+      "detected_language": "en-IN",
+      "objective": "R1 attempts its task; R2 takes over if R1 cannot reach the goal",
+      "mission_id": "m_1798653955144_6d4821",
+      "status": "proposed"
+    },
+    {
+      "request": "Survey the northern and southern zones.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Survey the northern and southern zones.",
+      "mission_id": "m_1798654197275_3e5d89",
+      "status": "proposed"
+    },
+    {
+      "request": "Send both robots back to where they originally started.",
+      "detected_language": "en-IN",
+      "objective": "Return both robots to where they originally started",
+      "mission_id": "m_1798654226323_9a6552",
+      "status": "proposed"
+    },
+    {
+      "request": "If the first robot cannot reach its goal, assign the remaining task to the other robot.",
+      "detected_language": "en-IN",
+      "objective": "R1 attempts its task; R2 takes over if R1 cannot reach the goal",
+      "mission_id": "m_1798654256172_45e54d",
+      "status": "proposed"
+    },
+    {
+      "request": "Return both robots to base.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Return both robots to base.",
+      "mission_id": "m_1798654299289_138003",
+      "status": "proposed"
+    },
+    {
+      "request": "Survey the northern and southern zones.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Survey the northern and southern zones.",
+      "mission_id": "m_1798654330670_f44499",
+      "status": "proposed"
+    },
+    {
+      "request": "Exchange their destinations, but let R1 finish first.",
+      "detected_language": "en-IN",
+      "objective": "Exchange destinations with R1 completing first",
+      "mission_id": "m_1798654360748_348185",
+      "status": "proposed"
+    },
+    {
+      "request": "Survey the northern and southern zones.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Survey the northern and southern zones.",
+      "mission_id": "m_1798654412927_34b367",
+      "status": "proposed"
+    },
+    {
+      "request": "Exchange their destinations, but let R1 finish first.",
+      "detected_language": "en-IN",
+      "objective": "Exchange destinations with R1 completing first",
+      "mission_id": "m_1798654442002_d236bf",
+      "status": "proposed"
+    },
+    {
+      "request": "Return both robots to base.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Return both robots to base.",
+      "mission_id": "m_1798654476218_8149a2",
+      "status": "proposed"
+    },
+    {
+      "request": "Survey the northern and southern zones.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Survey the northern and southern zones.",
+      "mission_id": "m_1798654512247_2b3ef0",
+      "status": "proposed"
+    },
+    {
+      "request": "Exchange their destinations, but let R1 finish first.",
+      "detected_language": "en-IN",
+      "objective": "Exchange destinations with R1 completing first",
+      "mission_id": "m_1798654542856_d6d8c7",
+      "status": "proposed"
+    },
+    {
+      "request": "Return both robots to base.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Return both robots to base.",
+      "mission_id": "m_1798654573790_6289f0",
+      "status": "proposed"
+    },
+    {
+      "request": "Survey the northern and southern zones.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Survey the northern and southern zones.",
+      "mission_id": "m_1798654609510_0fd7ef",
+      "status": "proposed"
+    },
+    {
+      "request": "Survey the northern and southern zones.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Survey the northern and southern zones.",
+      "mission_id": "m_1798654642063_902efe",
+      "status": "proposed"
+    },
+    {
+      "request": "ஆர் 1, ஆர் 2-வோட டெஸ்டினேஷனுக்கு போகணும். ஆர் 2, ஆர் 1-ஓட டெஸ்டினேஷனுக்கு போகணும்.",
+      "detected_language": "ta-IN",
+      "objective": "Exchange destinations between R1 and R2",
+      "mission_id": "m_1798654672070_d1118d",
+      "status": "proposed"
+    },
+    {
+      "request": "Return both robots to base.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Return both robots to base.",
+      "mission_id": "m_1798654697981_3da9c9",
+      "status": "proposed"
+    },
+    {
+      "request": "Divide the exploration area between the two robots.",
+      "detected_language": "en-IN",
+      "objective": "Cooperative area exploration divided between R1 and R2",
+      "mission_id": "m_1798654737030_4b82d8",
+      "status": "proposed"
+    },
+    {
+      "request": "Survey the northern and southern zones.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Survey the northern and southern zones.",
+      "mission_id": "m_1798654879468_cea2e9",
+      "status": "proposed"
+    },
+    {
+      "request": "ஆர் 1, ஆர் 2-வோட டெஸ்டினேஷனுக்கு போகணும். ஆர் 2, ஆர் 1-ஓட டெஸ்டினேஷனுக்கு போகணும்.",
+      "detected_language": "ta-IN",
+      "objective": "Exchange destinations between R1 and R2",
+      "mission_id": "m_1798654909433_e5a416",
+      "status": "proposed"
+    }
+  ],
+  "undo_stack": [
+    {
+      "mission_id": "m_1798653955144_6d4821",
+      "timestamp": 1798653956.7300134,
+      "previous_destinations": {
+        "R1": {
+          "x": 10.0,
+          "y": 1.0,
+          "label": null
+        },
+        "R2": {
+          "x": 10.0,
+          "y": 6.0,
+          "label": null
+        }
+      }
+    },
+    {
+      "mission_id": "m_1798654197275_3e5d89",
+      "timestamp": 1798654197.284758,
+      "previous_destinations": {
+        "R1": {
+          "x": 10.0,
+          "y": 1.0,
+          "label": null
+        },
+        "R2": {
+          "x": 10.0,
+          "y": 6.0,
+          "label": null
+        }
+      }
+    },
+    {
+      "mission_id": "m_1798654226323_9a6552",
+      "timestamp": 1798654226.329667,
+      "previous_destinations": {
+        "R1": {
+          "x": 10.0,
+          "y": 1.0,
+          "label": "north"
+        },
+        "R2": {
+          "x": 10.0,
+          "y": 6.0,
+          "label": "south"
+        }
+      }
+    },
+    {
+      "mission_id": "m_1798654256172_45e54d",
+      "timestamp": 1798654257.7558737,
+      "previous_destinations": {
+        "R1": {
+          "x": 10.0,
+          "y": 1.0,
+          "label": null
+        },
+        "R2": {
+          "x": 10.0,
+          "y": 6.0,
+          "label": null
+        }
+      }
+    },
+    {
+      "mission_id": "m_1798654299289_138003",
+      "timestamp": 1798654299.2951193,
+      "previous_destinations": {
+        "R1": {
+          "x": 10.0,
+          "y": 1.0,
+          "label": "north"
+        },
+        "R2": {
+          "x": 10.0,
+          "y": 1.0,
+          "label": "north"
+        }
+      }
+    },
+    {
+      "mission_id": "m_1798654330670_f44499",
+      "timestamp": 1798654330.6780245,
+      "previous_destinations": {
+        "R1": {
+          "x": 1.0,
+          "y": 1.0,
+          "label": null
+        },
+        "R2": {
+          "x": 1.0,
+          "y": 6.0,
+          "label": null
+        }
+      }
+    },
+    {
+      "mission_id": "m_1798654360748_348185",
+      "timestamp": 1798654360.7532809,
+      "previous_destinations": {
+        "R1": {
+          "x": 10.0,
+          "y": 1.0,
+          "label": "north"
+        },
+        "R2": {
+          "x": 10.0,
+          "y": 6.0,
+          "label": "south"
+        }
+      }
+    },
+    {
+      "mission_id": "m_1798654412927_34b367",
+      "timestamp": 1798654412.937579,
+      "previous_destinations": {
+        "R1": {
+          "x": 10.0,
+          "y": 6.0,
+          "label": null
+        },
+        "R2": {
+          "x": 10.0,
+          "y": 1.0,
+          "label": null
+        }
+      }
+    },
+    {
+      "mission_id": "m_1798654442002_d236bf",
+      "timestamp": 1798654442.0067716,
+      "previous_destinations": {
+        "R1": {
+          "x": 10.0,
+          "y": 1.0,
+          "label": "north"
+        },
+        "R2": {
+          "x": 10.0,
+          "y": 6.0,
+          "label": "south"
+        }
+      }
+    },
+    {
+      "mission_id": "m_1798654476218_8149a2",
+      "timestamp": 1798654476.2233136,
+      "previous_destinations": {
+        "R1": {
+          "x": 10.0,
+          "y": 6.0,
+          "label": null
+        },
+        "R2": {
+          "x": 10.0,
+          "y": 1.0,
+          "label": "north"
+        }
+      }
+    },
+    {
+      "mission_id": "m_1798654512247_2b3ef0",
+      "timestamp": 1798654512.2542648,
+      "previous_destinations": {
+        "R1": {
+          "x": 1.0,
+          "y": 1.0,
+          "label": null
+        },
+        "R2": {
+          "x": 1.0,
+          "y": 6.0,
+          "label": null
+        }
+      }
+    },
+    {
+      "mission_id": "m_1798654542856_d6d8c7",
+      "timestamp": 1798654542.8601942,
+      "previous_destinations": {
+        "R1": {
+          "x": 10.0,
+          "y": 1.0,
+          "label": "north"
+        },
+        "R2": {
+          "x": 10.0,
+          "y": 6.0,
+          "label": "south"
+        }
+      }
+    },
+    {
+      "mission_id": "m_1798654573790_6289f0",
+      "timestamp": 1798654573.7950249,
+      "previous_destinations": {
+        "R1": {
+          "x": 10.0,
+          "y": 6.0,
+          "label": null
+        },
+        "R2": {
+          "x": 10.0,
+          "y": 1.0,
+          "label": "north"
+        }
+      }
+    },
+    {
+      "mission_id": "m_1798654609510_0fd7ef",
+      "timestamp": 1798654609.5168588,
+      "previous_destinations": {
+        "R1": {
+          "x": 1.0,
+          "y": 1.0,
+          "label": null
+        },
+        "R2": {
+          "x": 1.0,
+          "y": 6.0,
+          "label": null
+        }
+      }
+    },
+    {
+      "mission_id": "m_1798654642063_902efe",
+      "timestamp": 1798654642.0717402,
+      "previous_destinations": {
+        "R1": {
+          "x": 10.0,
+          "y": 1.0,
+          "label": null
+        },
+        "R2": {
+          "x": 10.0,
+          "y": 6.0,
+          "label": null
+        }
+      }
+    },
+    {
+      "mission_id": "m_1798654672070_d1118d",
+      "timestamp": 1798654672.0744293,
+      "previous_destinations": {
+        "R1": {
+          "x": 10.0,
+          "y": 1.0,
+          "label": "north"
+        },
+        "R2": {
+          "x": 10.0,
+          "y": 6.0,
+          "label": "south"
+        }
+      }
+    },
+    {
+      "mission_id": "m_1798654697981_3da9c9",
+      "timestamp": 1798654697.9857576,
+      "previous_destinations": {
+        "R1": {
+          "x": 10.0,
+          "y": 6.0,
+          "label": "south"
+        },
+        "R2": {
+          "x": 10.0,
+          "y": 1.0,
+          "label": "north"
+        }
+      }
+    },
+    {
+      "mission_id": "m_1798654737030_4b82d8",
+      "timestamp": 1798654737.0342405,
+      "previous_destinations": {
+        "R1": {
+          "x": 1.0,
+          "y": 1.0,
+          "label": null
+        },
+        "R2": {
+          "x": 1.0,
+          "y": 6.0,
+          "label": null
+        }
+      }
+    },
+    {
+      "mission_id": "m_1798654879468_cea2e9",
+      "timestamp": 1798654879.4761696,
+      "previous_destinations": {
+        "R1": {
+          "x": 10.0,
+          "y": 1.0,
+          "label": null
+        },
+        "R2": {
+          "x": 10.0,
+          "y": 6.0,
+          "label": null
+        }
+      }
+    },
+    {
+      "mission_id": "m_1798654909433_e5a416",
+      "timestamp": 1798654909.4373682,
+      "previous_destinations": {
+        "R1": {
+          "x": 10.0,
+          "y": 1.0,
+          "label": "north"
+        },
+        "R2": {
+          "x": 10.0,
+          "y": 6.0,
+          "label": "south"
+        }
+      }
+    }
+  ]
+}

@@ -3,6 +3,11 @@
 # Does not save credentials or call Sarvam until an operator compiles a command.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
+if [[ -z "${SARVAM_API_KEY:-}" && -f .env ]]; then
+  set -a
+  source .env
+  set +a
+fi
 if [[ -z "${SARVAM_API_KEY:-}" ]]; then
   read -rsp "Sarvam API key (hidden; not saved): " SARVAM_API_KEY
   printf '\n'

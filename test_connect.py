@@ -211,6 +211,101 @@ class TestHTTP(unittest.TestCase):
         self.assertEqual(st['status'],'Running')
         self.assertEqual(st['replans'],2)
         self.assertEqual(st['dynamic_obstacles'],[[3,3]])
+    def heartbeat(self,status='Ready'):
+        return self.request('/api/ros/heartbeat',{
+            'simulator':'gazebo_classic','status':status,'replans':0,'active_robots':[],
+            'robots':{'R1':{'odom_received':True,'x':2.0,'y':1.0,'yaw':0.0},
+                      'R2':{'odom_received':True,'x':1.0,'y':6.0,'yaw':0.0}},'obstacles':[]})
+    def drain_commands(self):
+        return self.request('/api/ros/commands',headers={'X-Connect-Token':self.token})[1]['commands']
+    def test_first_ros_connection_invalidates_standalone_approval(self):
+        plan=self.compile()
+        self.assertEqual(plan['execution_source'],'standalone')
+        self.heartbeat()
+        self.assertEqual(self.request('/api/approve',{'id':plan['id']})[0],400)
+        self.assertEqual(self.drain_commands(),[])
+        self.assertEqual(self.fleet.status,'Ready')
+    def test_ros_loss_never_falls_back_or_replays_queued_motion(self):
+        with patch('connect.time.monotonic',return_value=100):
+            self.heartbeat('Running')
+            queued=self.compile()
+            self.assertEqual(queued['execution_source'],'ros2_gazebo')
+            self.assertEqual(self.request('/api/approve',{'id':queued['id']})[0],200)
+            pending=self.compile()
+        with patch('connect.time.monotonic',return_value=104):
+            _,state=self.request('/api/state')
+            self.assertEqual((state['authoritative_source'],state['status']),('ros2_disconnected','Blocked'))
+            self.assertFalse(state['ros']['connected'])
+            self.assertTrue(state['ros']['safety_latched'])
+            self.assertEqual(state['robots'],[])
+            self.assertEqual(state['ros']['robots']['R1']['x'],2.0)
+            self.assertEqual(self.request('/api/approve',{'id':pending['id']})[0],400)
+            for route in ('resume','replan','obstacle','reset'):
+                self.assertEqual(self.request('/api/'+route,{})[0],400,route)
+            self.assertEqual(self.request('/api/plan',{'text':'demo survey'})[0],400)
+            self.assertEqual([c['type'] for c in self.drain_commands()],['estop'])
+            self.assertEqual(self.drain_commands(),[])
+            before=self.fleet.snapshot()
+            with patch.object(self.halted,'wait',side_effect=[False,True]):
+                self.clock.run()
+            self.assertEqual(self.fleet.snapshot(),before)
+    def test_ros_reconnect_requires_reset_and_clears_unobserved_stale_queue(self):
+        with patch('connect.time.monotonic',return_value=100):
+            self.heartbeat()
+            plan=self.compile()
+            self.request('/api/approve',{'id':plan['id']})
+        # No state poll observes the gap: the reconnect heartbeat must detect it itself.
+        with patch('connect.time.monotonic',return_value=104):
+            _,state=self.heartbeat('Completed')
+            self.assertTrue(state['ros']['connected'])
+            self.assertTrue(state['ros']['safety_latched'])
+            self.assertEqual(state['status'],'Blocked')
+            self.assertEqual([c['type'] for c in self.drain_commands()],['estop'])
+            self.assertEqual(self.request('/api/resume',{})[0],400)
+            self.assertEqual(self.request('/api/reset',{})[0],200)
+            self.assertEqual([c['type'] for c in self.drain_commands()],['reset'])
+            replacement=self.compile()
+            self.assertEqual(self.request('/api/approve',{'id':replacement['id']})[0],200)
+            self.assertEqual([c['type'] for c in self.drain_commands()],['mission'])
+            self.assertEqual(self.fleet.status,'Ready')
+    def test_delayed_command_delivery_expires_even_with_fresh_telemetry(self):
+        with patch('connect.time.monotonic',return_value=100):
+            self.heartbeat()
+            plan=self.compile()
+            self.request('/api/approve',{'id':plan['id']})
+        with patch('connect.time.monotonic',return_value=102):
+            self.heartbeat()
+        with patch('connect.time.monotonic',return_value=104):
+            self.assertEqual([c['type'] for c in self.drain_commands()],['estop'])
+            _,state=self.request('/api/state')
+            self.assertTrue(state['ros']['connected'])
+            self.assertTrue(state['ros']['safety_latched'])
+            self.assertEqual(state['status'],'Blocked')
+    def test_ros_transition_cancels_inflight_standalone_compile(self):
+        entered=threading.Event();release=threading.Event();results=[]
+        def delayed(text,lang):
+            entered.set()
+            if not release.wait(3):raise RuntimeError('Test timed out')
+            return demo_plan_auto(text,lang)
+        with patch('connect.demo_plan_auto',side_effect=delayed):
+            worker=threading.Thread(target=lambda:results.append(self.request('/api/plan',{'text':'demo survey'})))
+            worker.start()
+            try:
+                self.assertTrue(entered.wait(2))
+                self.heartbeat()
+            finally:
+                release.set();worker.join(3)
+        self.assertFalse(worker.is_alive())
+        self.assertEqual(results[0][0],400)
+        self.assertIn('cancelled',results[0][1]['error'])
+        self.assertEqual(self.drain_commands(),[])
+    def test_standalone_clock_still_ticks_before_any_ros_connection(self):
+        plan=self.compile()
+        self.request('/api/approve',{'id':plan['id']})
+        with patch.object(self.halted,'wait',side_effect=[False,True]),patch.object(self.fleet,'tick',wraps=self.fleet.tick) as tick:
+            self.clock.run()
+        tick.assert_called_once()
+        self.assertEqual(self.request('/api/state')[1]['authoritative_source'],'standalone')
     def test_ros_authoritative_command_queue_and_estop(self):
         # Activate ROS/Gazebo mode with a live heartbeat
         self.request('/api/ros/heartbeat',{'simulator':'gazebo_classic','status':'Ready','replans':0,'robots':{'R1':{'odom_received':True,'x':1.0,'y':1.0,'yaw':0.0},'R2':{'odom_received':True,'x':1.0,'y':6.0,'yaw':0.0}},'obstacles':[]})
@@ -280,6 +375,30 @@ class TestLiveServerOfflineSource(unittest.TestCase):
                 self.assertEqual(resp.headers.get('X-Spoken-Language'),'en-IN')
                 self.assertEqual(resp.headers.get('X-Language-Fallback'),'true')
             self.assertEqual(sp.call_args[0][1],'en-IN')
+    def test_disconnected_or_latched_ros_never_speaks_completed_status(self):
+        with patch('connect.time.monotonic',return_value=100):
+            self.request('/api/ros/heartbeat',{'status':'Completed','robots':{},'obstacles':[]})
+            with patch('connect.Sarvam.speak',return_value=b'RIFFwav') as speak:
+                self.assertEqual(self.request('/api/speak',{'lang':'en-IN'})[0],200)
+                self.assertEqual(speak.call_args.args[0],'All assigned waypoints reached')
+        with patch('connect.time.monotonic',return_value=104),patch('connect.Sarvam.speak') as speak:
+            code,result=self.request('/api/speak',{'lang':'en-IN'})
+            self.assertEqual(code,400)
+            self.assertIn('cannot be confirmed',result['error'])
+            self.request('/api/ros/heartbeat',{'status':'Completed','robots':{},'obstacles':[]})
+            self.assertEqual(self.request('/api/speak',{'lang':'en-IN'})[0],400)
+            speak.assert_not_called()
+    def test_speech_is_discarded_if_ros_disconnects_during_generation(self):
+        with patch('connect.time.monotonic',return_value=100) as now:
+            self.request('/api/ros/heartbeat',{'status':'Completed','robots':{},'obstacles':[]})
+            def expire(text,lang):
+                now.return_value=104
+                return b'RIFFwav'
+            with patch('connect.Sarvam.speak',side_effect=expire) as speak:
+                code,result=self.request('/api/speak',{'lang':'en-IN'})
+            self.assertEqual(code,400)
+            self.assertIn('cannot be confirmed',result['error'])
+            speak.assert_called_once()
     def test_ros_nearest_selection_pinned_to_preview_and_dispatch(self):
         # Place R2 right next to north (10,1) while R1 is far at (1,1).
         self.request('/api/ros/heartbeat',{

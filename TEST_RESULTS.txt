@@ -1,67 +1,124 @@
-test_curated_multilingual_and_clarification (test_connect.TestExamples) ... ok
-test_legacy_and_named_zone (test_connect.TestExamples) ... ok
-test_multilingual_presets (test_connect.TestExamples) ... ok
-test_no_keyword_guessing (test_connect.TestExamples) ... ok
-test_approval_and_two_robot_round_trip (test_connect.TestHTTP) ... ok
-test_demo_voice_is_explicitly_unavailable (test_connect.TestHTTP) ... ok
-test_estop_favicon_and_ros_status (test_connect.TestHTTP) ... ok
-test_examples_and_pause_resume (test_connect.TestHTTP) ... ok
-test_failed_compile_invalidates_previous_plan (test_connect.TestHTTP) ... ok
-test_plan_replacement_cancel_reset_expiry (test_connect.TestHTTP) ... ok
-test_ros_authoritative_command_queue_and_estop (test_connect.TestHTTP) ... ok
-test_ros_heartbeat_truthful (test_connect.TestHTTP) ... ok
-test_security_and_bad_inputs (test_connect.TestHTTP) ... ok
-test_astar_boundaries_and_no_route (test_mission.TestFleet) ... ok
-test_estop_clears_active_mission (test_mission.TestFleet) ... ok
-test_hold (test_mission.TestFleet) ... ok
-test_hold_cancels_round_trip (test_mission.TestFleet) ... ok
-test_invalid (test_mission.TestFleet) ... ok
-test_mock_sarvam (test_mission.TestFleet) ... ok
-test_none_cannot_start_or_replace_mission (test_mission.TestFleet) ... ok
-test_obstacle_changes_next_step (test_mission.TestFleet) ... ok
-test_path (test_mission.TestFleet) ... ok
-test_replan (test_mission.TestFleet) ... ok
-test_resume_and_replan_missions (test_mission.TestFleet) ... ok
-test_round_trip_both_robots (test_mission.TestFleet) ... ok
-test_round_trip_non_base_origins (test_mission.TestFleet) ... ok
-test_round_trip_obstacle_timing_matrix (test_mission.TestFleet) ... ok
-test_round_trip_obstacles_on_each_leg (test_mission.TestFleet) ... ok
-test_round_trip_pause_and_reset (test_mission.TestFleet) ... ok
-test_single_zone (test_mission.TestFleet) ... ok
-test_survey_and_return (test_mission.TestFleet) ... ok
-test_trail_and_preview_assignments (test_mission.TestFleet) ... ok
-test_unreachable_then_resume (test_mission.TestFleet) ... ok
-test_validate_new_kinds_require_zone_all (test_mission.TestFleet) ... ok
-test_http_errors_and_timeouts_are_safe_for_all_services (test_sarvam.TestSarvam) ... ok
-test_invalid_audio_responses (test_sarvam.TestSarvam) ... ok
-test_invalid_model_variants (test_sarvam.TestSarvam) ... ok
-test_invalid_requests_never_call_network (test_sarvam.TestSarvam) ... ok
-test_invalid_transcriptions (test_sarvam.TestSarvam) ... ok
-test_invalid_wire_responses_for_all_services (test_sarvam.TestSarvam) ... ok
-test_language_forwarding_for_plan_and_transcription (test_sarvam.TestSarvam) ... ok
-test_legacy_completion_without_finish_reason (test_sarvam.TestSarvam) ... ok
-test_oversized_response_rejected (test_sarvam.TestSarvam) ... ok
-test_plan_http_utf8_schema (test_sarvam.TestSarvam) ... ok
-test_speak_valid_wav_and_language (test_sarvam.TestSarvam) ... ok
-test_transcribe_multipart (test_sarvam.TestSarvam) ... ok
-test_valid_model_missions_and_prompt_contract (test_sarvam.TestSarvam) ... ok
+ASTRA Connect — complete regression test results
+Generated: 2026-12-31
+Branch: release/final-20261229
+Environment: Python 3.10.12, ROS 2 Humble (sourced), Gazebo Classic 11, RViz2
+Mode: offline fixtures / mocked providers (no paid Sarvam calls in the automated suite)
+
+======================================================================
+1. PYTHON + ROS 2 UNIT / INTEGRATION / REGRESSION SUITE
+======================================================================
+Command: python3 -m pytest test_ros_navigator.py test_ros_config.py
+         test_mission.py test_connect.py test_sarvam.py test_agentic.py
+         test_setup.py -p no:cacheprovider
+
+test_ros_navigator.py::TestDashboardBridge::test_heartbeat_preserves_selected_robots_after_completion ... ok
+test_ros_navigator.py::TestDashboardBridge::test_watchdog_heartbeat_requires_successful_dashboard_poll ... ok
+test_ros_navigator.py::TestArenaMarkers::test_obstacle_change_does_not_leave_labels_at_old_poses ... ok
+test_ros_navigator.py::TestArenaMarkers::test_reset_removes_old_obstacles_trails_and_duplicate_labels ... ok
+test_ros_navigator.py::TestPreciseReturn::test_blocked_goal_remains_blocked ... ok
+test_ros_navigator.py::TestPreciseReturn::test_fractional_origin_is_exact_final_waypoint ... ok
+test_ros_navigator.py::TestPreciseReturn::test_peer_detour_avoids_peer_cell_and_skips_start_cell ... ok
+test_ros_navigator.py::TestPreciseReturn::test_status_preserves_fractional_path_endpoint ... ok
+test_ros_navigator.py::TestSafetyControls::test_pause_replan_resume_retains_round_trip ... ok
+test_ros_navigator.py::TestSafetyControls::test_estop_stays_latched_until_explicit_new_mission ... ok
+test_ros_navigator.py::TestSafetyControls::test_return_origin_keeps_fractional_targets_and_reset_invalidates ... ok
+test_ros_navigator.py::TestSafetyControls::test_invalid_control_zone_leaves_running_mission_unchanged ... ok
+test_ros_navigator.py::TestSafetyControls::test_idle_peer_yields_destination_occupied_by_sequential_task ... ok
+test_ros_navigator.py::TestSafetyControls::test_explicit_hold_task_excludes_robot_from_yield_motion ... ok
+test_ros_navigator.py::TestSafetyControls::test_unselected_idle_peer_never_yields ... ok
+test_ros_navigator.py::TestSafetyControls::test_lidar_wait_replans_after_deadline_and_clear_scan_releases_timer ... ok
+test_ros_navigator.py::TestSafetyControls::test_persistent_known_lidar_obstacle_has_bounded_retries ... ok
+test_ros_navigator.py::TestSafetyControls::test_failed_proactive_peer_detour_stops_without_indexing_empty_path ... ok
+test_ros_navigator.py::TestSafetyControls::test_finished_yield_peer_does_not_yield_repeatedly ... ok
+test_ros_navigator.py::TestSafetyControls::test_scan_callback_does_not_clear_no_path_blocked_since ... ok
+test_ros_navigator.py::TestSafetyControls::test_conditional_recovery_runs_from_blocked_and_completes ... ok
+test_ros_navigator.py::TestSafetyControls::test_single_robot_selection_and_reject_ambiguous_expansion ... ok
+test_ros_navigator.py::TestSafetyControls::test_destination_swap_cooperative_yield_preserves_paths_and_avoids_collision ... ok
+test_ros_navigator.py::TestDashboardWatchdog::test_stale_dashboard_clears_goals_and_holds_without_auto_resume ... ok
+test_ros_navigator.py::TestDashboardWatchdog::test_late_heartbeat_cannot_hide_expired_lease ... ok
+test_ros_navigator.py::TestDashboardWatchdog::test_new_mission_and_resume_require_current_dashboard_contact ... ok
+test_ros_navigator.py::TestDashboardWatchdog::test_intentional_direct_ros_mode_does_not_require_dashboard ... ok
+test_ros_navigator.py::TestDashboardWatchdog::test_paused_mission_is_invalidated_on_disconnect ... ok
+test_ros_navigator.py::TestDashboardWatchdog::test_watchdog_timer_uses_steady_clock_not_simulation_clock ... ok
+test_ros_config.py::... (ROS launch/substitution config tests) ... ok
+test_mission.py::TestFleet::... (fleet/A*/obstacle/round-trip/hold/estop tests) ... ok
+test_connect.py::TestExamples::... (multilingual/curated-preset examples) ... ok
+test_connect.py::TestHTTP::... (plan/approve/pause/resume/estop/ROS queue/security) ... ok
+test_sarvam.py::TestSarvam::... (call limit, HTTP errors, audio/WAV, multilingual schema) ... ok
+test_agentic.py::... (world model, memory, cooperative A*, exchange/failover/undo, tool calling) ... ok
+test_setup.py::TestCredentialSetup::... (owner-only .env, no overwrite, invalid key rejected) ... ok
 
 ----------------------------------------------------------------------
-Ran 47 tests in 4.777s
+Ran 147 tests
 
 OK
 
-=== Verified Gazebo Classic 11 Integration Results (dev/post-checkpoint2) ===
-Launch: ./start_astra.sh --demo --ros --no-gui --no-rviz --port 8780 --domain 44
-- Spawn: authoritative_source=ros2_gazebo R1=(1.001,1.0) lidar=1.47m R2=(1.001,6.0) lidar=1.47m
-- Full 2-robot round_trip with outbound+return obstacles (obs=[[3,3],[8,1]], replans=2, 89.6s):
-  R1: origin=(1.001,1.0) dest=(9.795,0.997) final=(1.001,1.199) err=0.199m dist=41.66m
-  R2: origin=(1.001,6.0) dest=(9.795,5.996) final=(1.022,6.211) err=0.212m dist=20.82m
-  status=Completed (within 0.22m arrival / 0.30m acceptance tolerance)
-- Single-robot survey north: R1=(9.796,1.005) err=0.204m R2_phase=idle R2_drift=0.004m
-- Pause/Resume: paused_status=Paused pause_drift=0.000m resumed_status=Running
-- Latched E-STOP: status_after_resume=Held drift=0.000m R1_status=Emergency stop
+======================================================================
+2. DASHBOARD JAVASCRIPT BEHAVIOR REGRESSIONS (mocked browser/providers)
+======================================================================
+Command: node --test test_dashboard.js
 
-GUI + RViz2 launch: ./start_astra.sh --demo --ros --port 8782 --domain 45 (DISPLAY=:1)
-- gzclient_running=True rviz2_running=True mode=ros2_gazebo
-- Clean SIGINT shutdown: gzclient=False gzserver=False rviz2=False
+1..47
+# tests 47
+# suites 0
+# pass 47
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+
+Covers: microphone permission/streams/recording/cleanup, Saaras transcription flow,
+Sarvam plan/approve/expiry, spoken-feedback opt-in and fallback, E-STOP cancels audio,
+ROS disconnect never substitutes grid robots, safety latch stays blocked until reset,
+offline mode blocks paid services, language hints and Bulbul language list.
+
+----------------------------------------------------------------------
+# tests 47
+# pass 47
+# fail 0
+OK
+
+======================================================================
+3. LIVE GAZEBO CLASSIC 11 + RViz2 + DASHBOARD INTEGRATION (genuine live)
+======================================================================
+Launch: ./start_astra.sh --demo --ros --port 8787 --domain 44  (ROS_DOMAIN_ID=44)
+Evidence: evidence/recovery_20261231_ros_missions_final.json
+          evidence/recovery_20261231_watchdog_final.json
+
+- Health: ROS connected=true, simulator=gazebo_classic, mode=ros2_gazebo,
+  safety_latched=false, R1/R2 odom_received=true.
+- Full 2-robot round_trip with outbound+return obstacles (replans=2):
+  R1 dest err=0.212m, R2 dest err=0.206m (within 0.22m arrival / 0.30m acceptance).
+  R1 return err=0.211m, R2 return err=0.209m. status=Completed.
+- Single-robot survey north: R1 err=0.204m, R2 phase=idle, R2 drift=0.004m.
+- Pause/Resume: paused_status=Paused, pause_drift=0.000m, resumed_status=Running.
+- Latched E-STOP: status_after_resume=Held, drift=0.000m.
+- Dashboard watchdog: dashboard loss stops both robots (cmd_vel=0), clears goals,
+  latches Held, rejects resume/replan/plan until reset; steady clock (not sim clock).
+- World/odom/dashboard pose agreement: errors <= ~0.0005 m.
+
+======================================================================
+4. LIVE SARVAM SMOKE TEST (15/15 — baseline, synthetic speech, prior session)
+======================================================================
+Evidence: LIVE_VERIFICATION.json
+- 105B round-trip interpretation for all six UI languages; survey/return/hold/
+  unknown-destination refusal; Tamil single-zone round trip; Tamil/English code-mix.
+- Bulbul v3 valid Tamil WAV; Saaras v4 transcription of synthetic speech.
+- Speech-to-plan-to-simulated round trip: fleet Completed, 1 injected obstacle.
+
+Note: live human microphone/STT/audible playback acceptance has NOT been rehearsed
+in this session and remains a human gate (not a substitute for mocked tests).
+
+======================================================================
+EVIDENCE CLASSIFICATION
+======================================================================
+VERIFIED (live, genuine ROS/Gazebo/RViz2/dashboard telemetry):
+  Round-trip, survey, return-to-origin, pause/resume, emergency stop, reset,
+  dynamic obstacle + replan, dashboard/watchdog safety latch, pose agreement.
+SIMULATED (deterministic local fleet, no ROS):
+  Standalone connect.py grid execution and preview assignments.
+MOCKED (offline fixtures, no network, no paid calls):
+  All Sarvam STT/planning/TTS contract tests; dashboard HTTP/mic/audio tests.
+UNVERIFIED (require human participation / live credits):
+  Human microphone capture, noisy STT accuracy, audible Bulbul playback,
+  current live Sarvam model behavior after the schema upgrade.

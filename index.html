@@ -92,7 +92,7 @@ footer{max-width:1480px;margin:auto;padding:0 3vw 24px;color:var(--muted);font-s
     <div><div class="brand">ASTRA CONNECT</div><div class="subtitle">Multilingual Human-Robot Mission Coordinator</div></div>
   </div>
   <div class="chips">
-    <span class="chip" id="simModeChip"><span class="dot"></span><span id="simModeText">Standalone 2-D grid</span></span>
+    <span class="chip" id="simModeChip"><span class="dot"></span><span id="simModeText">Waiting for telemetry</span></span>
     <span class="chip" id="modeChip"><span class="dot"></span><span id="mode">Connecting…</span></span>
     <span class="chip" id="missionChip"><span class="dot"></span><span id="missionStatus">Ready</span></span>
   </div>
@@ -147,14 +147,31 @@ footer{max-width:1480px;margin:auto;padding:0 3vw 24px;color:var(--muted);font-s
         <span class="chip small" id="detectedLang" aria-live="polite">Detected language: Auto</span>
         <label class="field" for="offline"><span>Use offline presets (no API calls)</span><input id="offline" type="checkbox" disabled></label>
       </div>
+      <label class="field" for="lang"><span>Speech / command language</span><select id="lang">
+        <option value="auto">Automatic detection</option>
+        <option value="en-IN">English</option><option value="hi-IN">Hindi</option>
+        <option value="te-IN">Telugu</option><option value="ta-IN">Tamil</option>
+        <option value="kn-IN">Kannada</option><option value="ml-IN">Malayalam</option>
+        <option value="bn-IN">Bengali</option><option value="mr-IN">Marathi</option>
+        <option value="gu-IN">Gujarati</option><option value="pa-IN">Punjabi</option>
+        <option value="od-IN">Odia</option>
+      </select></label>
       <p class="muted small" id="inputSource">Connecting to the local server…</p>
+      <label class="field" for="voiceFeedback"><span>Speak mission status changes (uses Sarvam credits)</span><input id="voiceFeedback" type="checkbox" disabled></label>
+      <label for="request" class="small muted">Mission text — review or edit before compiling</label>
       <textarea id="request" placeholder="Speak or type your mission in any supported language..."></textarea>
       <div class="row">
         <button id="mic" disabled>Record voice</button>
         <button class="primary" id="plan" disabled>Compile mission</button>
       </div>
+      <p id="recordingStatus" class="small muted" role="status">Microphone idle</p>
+      <div id="recordingReview" class="hidden">
+        <label class="small muted" for="recordedAudio">Last recording — local playback, no API call</label>
+        <audio id="recordedAudio" controls preload="metadata" style="width:100%"></audio>
+      </div>
+      <p class="small muted">Recognized speech: <span id="transcript">No recording transcribed yet.</span></p>
       <p id="status" role="status"></p>
-      <div class="preset-label">Mission presets (auto-detected language)</div>
+      <div class="preset-label">Mission presets (selected or detected language)</div>
       <div class="row" id="examples">
         <button class="ghost" data-kind="survey">Survey all</button>
         <button class="ghost" data-kind="round_trip">Round trip</button>
@@ -180,9 +197,14 @@ footer{max-width:1480px;margin:auto;padding:0 3vw 24px;color:var(--muted);font-s
       <p id="assignment" class="muted small" style="margin:0 0 10px"></p>
       <p id="planSource" class="muted small"></p>
       <div class="kv"><span>Mission</span><strong id="kind"></strong></div>
+      <div class="kv"><span>Objective</span><strong id="objective">—</strong></div>
       <div class="kv"><span>Selected robot(s)</span><strong id="selectedRobots"></strong></div>
+      <div class="kv"><span>Rationale</span><strong id="selectionRationale">—</strong></div>
+      <div class="kv"><span>Resolved refs</span><strong id="resolvedRefs">—</strong></div>
+      <div class="kv"><span>Task plan</span><strong id="taskPlan">—</strong></div>
       <div class="kv"><span>Zone</span><strong id="zone"></strong></div>
       <div class="kv"><span>Return to origin</span><strong id="returnToOrigin"></strong></div>
+      <p id="explanation" class="muted small" style="margin:6px 0 0"></p>
       <div class="row" style="margin-top:12px">
         <button id="cancel">Reject / Discard</button>
         <button id="approve" class="primary">Approve &amp; deploy</button>
@@ -190,14 +212,19 @@ footer{max-width:1480px;margin:auto;padding:0 3vw 24px;color:var(--muted);font-s
     </div>
 
     <div class="panel">
-      <div class="heading"><h2>Robot Telemetry</h2><span class="small muted" id="telemetrySource">Standalone grid (1 cell = 1 unit)</span></div>
+      <div class="heading"><h2>Robot Telemetry</h2><span class="small muted" id="telemetrySource">Waiting for telemetry</span></div>
       <div class="robot-grid" id="robots"></div>
+    </div>
+
+    <div class="panel">
+      <div class="heading"><h2>Mission History</h2><span class="chip small" id="execStageChip">Idle</span></div>
+      <div id="missionHistory" class="events" style="max-height:140px"></div>
     </div>
 
     <div class="panel">
       <div class="heading"><h2>ROS 2 / Gazebo Bridge</h2><span class="chip" id="rosChip"><span class="dot"></span><span id="rosText">Disconnected</span></span></div>
       <div class="ros-box" id="rosBox">
-        <div id="rosDetails" class="muted">Running standalone 2-D grid simulation. Launch <code>ros2 launch astra_connect_sim astra_gazebo.launch.py</code> to stream live Gazebo odometry and LiDAR scans.</div>
+        <div id="rosDetails" class="muted">Waiting for server telemetry to determine the execution source.</div>
       </div>
     </div>
   </aside>
@@ -212,23 +239,53 @@ footer{max-width:1480px;margin:auto;padding:0 3vw 24px;color:var(--muted);font-s
 const $=id=>document.getElementById(id), SVG_NS='http://www.w3.org/2000/svg', token="__CSRF__";
 let state=null,pending=null,busy=false,examples=null,detectedLanguage={code:'unknown',label:'Auto',source:'default',probability:null};
 let operationEpoch=0,activeWork=null,recording=null,speech=null,safetyCount=0;
-let refreshSequence=0,lastRenderedSequence=0;
+let refreshSequence=0,lastRenderedSequence=0,recordedUrl=null,queuedVoiceStatus=null;
 const MAX_RECORDING_BYTES=8*1024*1024;
+const VOICE_STATUSES=new Set(['Running','Paused','Completed','Blocked','Held']);
 function offlineMode(){return !!state?.demo||$('offline').checked;}
+function selectedLanguage(){return $('lang').value||'auto';}
+function clearRecordingPreview(){
+  const audio=$('recordedAudio');
+  for(const cleanup of [()=>audio.pause(),()=>audio.removeAttribute('src'),()=>audio.load()]){try{cleanup();}catch(_){}}
+  if(recordedUrl){URL.revokeObjectURL(recordedUrl);recordedUrl=null;}
+  $('recordingReview').classList.toggle('hidden',true);
+}
+function previewRecording(blob){
+  clearRecordingPreview();recordedUrl=URL.createObjectURL(blob);
+  $('recordedAudio').src=recordedUrl;$('recordingReview').classList.toggle('hidden',false);
+}
+function queueVoiceFeedback(previous){
+  const source=s=>s?.authoritative_source||(s?.ros?.connected?'ros2_gazebo':'standalone');
+  if(!previous||previous.status===state.status||source(previous)!==source(state))return;
+  if(!executionAvailable()||!$('voiceFeedback').checked||offlineMode()||!VOICE_STATUSES.has(state.status))return;
+  queuedVoiceStatus=state.status;
+  // A newer observed outcome supersedes speech about an earlier status.
+  speech?.finish();flushVoiceFeedback();
+}
+function flushVoiceFeedback(){
+  if(!queuedVoiceStatus)return;
+  if(!executionAvailable()||!$('voiceFeedback').checked||offlineMode()||queuedVoiceStatus!==state?.status){queuedVoiceStatus=null;return;}
+  if(busy||safetyCount>0||pending||recording)return;
+  queuedVoiceStatus=null;void speakStatus(true);
+}
 function microphoneSupported(){return !!navigator.mediaDevices?.getUserMedia&&typeof MediaRecorder!=='undefined'&&typeof MediaRecorder.isTypeSupported==='function';}
 function isCurrent(work){return activeWork===work&&work.epoch===operationEpoch;}
 function stopTracks(stream){stream?.getTracks().forEach(track=>{try{track.stop();}catch(_){}});}
 function invalidateWork(){
-  operationEpoch++;activeWork=null;busy=false;pending=null;
-  recording?.cancel();speech?.finish();
+  operationEpoch++;activeWork=null;busy=false;pending=null;queuedVoiceStatus=null;
+  recording?.cancel();speech?.finish();clearRecordingPreview();
+  $('recordingStatus').textContent='Microphone idle';
   show();
 }
 function el(tag,t,cl){const n=document.createElement(tag);if(t!==undefined)n.textContent=t;if(cl)n.className=cl;return n;}
 function svgEl(tag,attrs={},parent=null){const n=document.createElementNS(SVG_NS,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(parent)parent.appendChild(n);return n;}
 function status(t){$('status').textContent=t;}
 async function post(route,data,raw=false,headers={}){const r=await fetch('/api/'+route,{method:'POST',headers:{'X-Connect-Token':token,'Content-Type':raw?(data.type||'audio/webm'):'application/json',...headers},body:raw?data:JSON.stringify(data)});if(!r.ok)throw Error((await r.json()).error);return r;}
+function executionAvailable(){
+  return !!state&&!telemetryUnavailable&&telemetrySource()!=='ros2_disconnected'&&!state.ros?.safety_latched&&!(telemetrySource()==='ros2_gazebo'&&!state.ros?.connected);
+}
 function allowed(){
-  const b=busy||!state||safetyCount>0;
+  const b=busy||!executionAvailable()||safetyCount>0;
   // Safety requests never wait behind a paid service or a microphone prompt.
   $('estop').disabled=false;
   $('reset').disabled=safetyCount>0;
@@ -241,6 +298,8 @@ function allowed(){
   $('mic').disabled=recordingNow?false:b||offlineMode()||!!pending||!microphoneSupported();
   $('mic').title=microphoneSupported()?'Record up to 15 seconds; review the transcript before compiling.':'Microphone recording is not supported in this browser; type a command instead.';
   $('speak').disabled=b||offlineMode();
+  $('voiceFeedback').disabled=!state||offlineMode();
+  $('lang').disabled=!state||safetyCount>0;
   $('approve').disabled=b||!pending||pending.mission==='none';
   $('cancel').disabled=b;
   $('offline').disabled=!state||!!state.demo||safetyCount>0;
@@ -248,6 +307,12 @@ function allowed(){
   document.querySelectorAll('[data-kind], [data-phrase]').forEach(button=>button.disabled=b);
 }
 function chipClass(elNode,cls){elNode.className='chip'+(cls?' '+cls:'');}
+let telemetryUnavailable=false;
+function telemetrySource(){
+  if(telemetryUnavailable)return 'unavailable';
+  if(state.authoritative_source)return state.authoritative_source;
+  return state.ros?.connected?'ros2_gazebo':state.ros?.ever_connected?'ros2_disconnected':'standalone';
+}
 function renderMap(){
   const svg=$('fleetSvg'); svg.replaceChildren();
   const defs=svgEl('defs',{},svg);
@@ -292,8 +357,9 @@ function renderMap(){
     svgEl('text',{x:zx,y:sy(zy)+0.08,'font-size':0.25,'font-weight':'800','text-anchor':'middle',fill:'#ffe6a6'},svg).textContent=name[0].toUpperCase();
     svgEl('text',{x:zx,y:sy(zy)-0.31,'font-size':0.17,'font-weight':'600','text-anchor':'middle',fill:'#f7ba6e'},svg).textContent=name;
   }
-  // Build authoritative robot list: Gazebo telemetry when connected, else standalone grid.
-  const rosAlive=!!(state.ros&&state.ros.connected);
+  // Never substitute standalone robots for lost authoritative ROS telemetry.
+  const source=telemetrySource();
+  const rosAlive=source==='ros2_gazebo'&&!!state.ros?.connected;
   const displayRobots=rosAlive
     ? ['R1','R2'].map((rid,i)=>{
         const rr=(state.ros.robots||{})[rid];
@@ -316,7 +382,7 @@ function renderMap(){
           isGazebo:true,
         };
       }).filter(Boolean)
-    : state.robots.map(r=>({...r,isGazebo:false}));
+    : source==='standalone'?state.robots.map(r=>({...r,isGazebo:false})):[];
 
   // Trajectories (actual recorded trails)
   displayRobots.forEach((r,i)=>{
@@ -362,17 +428,20 @@ function render(){
   const offline=offlineMode();
   $('mode').textContent=state.demo?'Offline demo':offline?'Offline presets (live server)':'Sarvam live';
   chipClass($('modeChip'),offline?'warn':'live');
-  $('inputSource').textContent=offline?'Exact preset sentences only — not AI. Language is auto-detected from matching presets. No speech API calls in this mode.':'Automatic language detection via Saaras v4 & Sarvam 105B. Review and approve every proposed mission.';
+  $('inputSource').textContent=offline?'Exact preset sentences only — not AI. No speech API calls in this mode.':'Saaras v4 speech recognition and Sarvam 105B mission planning. Choose a language hint or automatic detection. Review and approve every proposed mission.';
   $('aiChip').textContent=offline?'Local presets · no API calls':'Saaras · 105B · Bulbul';
-  const rosAlive=!!(state.ros&&state.ros.connected);
-  $('simModeText').textContent=rosAlive?`LIVE GAZEBO · ${state.ros.simulator}`:'Standalone 2-D grid';
-  chipClass($('simModeChip'),rosAlive?'ros':'ok');
-  $('telemetrySource').textContent=rosAlive?'Authoritative Gazebo odom (meters)':'Standalone grid (1 cell = 1 unit)';
-  $('missionStatus').textContent=state.status;
-  chipClass($('missionChip'),state.status==='Running'?'live':state.status==='Blocked'||state.status==='Held'?'danger':state.status==='Completed'?'ok':'warn');
+  const source=telemetrySource(),rosAlive=source==='ros2_gazebo'&&!!state.ros?.connected;
+  const disconnected=source==='ros2_disconnected'||(source==='ros2_gazebo'&&!rosAlive);
+  const blocked=disconnected||!!state.ros?.safety_latched;
+  $('simModeText').textContent=telemetryUnavailable?'Telemetry unavailable':disconnected?'ROS 2 disconnected':rosAlive?`${blocked?'GAZEBO · safety stop latched':'LIVE GAZEBO'} · ${state.ros.simulator}`:'Standalone 2-D grid';
+  chipClass($('simModeChip'),telemetryUnavailable?'warn':blocked?'danger':rosAlive?'ros':'ok');
+  $('telemetrySource').textContent=telemetryUnavailable?'Telemetry unavailable — live poses hidden':disconnected?'ROS 2 telemetry lost — live poses unavailable':rosAlive?'Authoritative Gazebo odom (meters)':'Standalone grid (1 cell = 1 unit)';
+  const missionStatus=telemetryUnavailable?'Telemetry unavailable':blocked?'Blocked':state.status;
+  $('missionStatus').textContent=missionStatus;
+  chipClass($('missionChip'),missionStatus==='Running'?'live':missionStatus==='Blocked'||missionStatus==='Held'?'danger':missionStatus==='Completed'?'ok':'warn');
   $('replans').textContent=state.replans;
   const displayRobots=renderMap();
-  $('phaseSummary').textContent=displayRobots.map(r=>`${r.id}: ${r.phase}`).join(' · ')||'Idle';
+  $('phaseSummary').textContent=telemetryUnavailable||disconnected?'Live robot telemetry unavailable':blocked?'Safety stop latched — Reset required':displayRobots.map(r=>`${r.id}: ${r.phase}`).join(' · ')||'Idle';
 
   $('robots').replaceChildren(...displayRobots.map((r,i)=>{
     const c=el('div','','robotcard r'+(i+1));
@@ -390,12 +459,28 @@ function render(){
       const lidarTxt=(r.lidar_min!==null&&r.lidar_min!==undefined)?`${r.lidar_min}m${r.front_blocked?' (BLOCKED)':''}`:'n/a';
       meta.append(el('div','LiDAR min: '+lidarTxt+' · dist='+((r.distance_m??0).toFixed(2))+'m'));
     }
+    const wm=state.world_model?.robots?.[r.id];
+    if(wm){
+      const bat=wm.battery_level?.value!==null&&wm.battery_level?.value!==undefined?`${wm.battery_level.value}% (${wm.battery_level.provenance})`:`Unavailable (${wm.battery_level?.provenance||'unavailable'})`;
+      const vel=wm.velocity?.linear!==null&&wm.velocity?.linear!==undefined?`${wm.velocity.linear} (${wm.velocity.provenance})`:'Unavailable';
+      const prevD=wm.previous_destination?`(${wm.previous_destination.x}, ${wm.previous_destination.y})`:'—';
+      meta.append(
+        el('div','Prev dest: '+prevD),
+        el('div','Velocity: '+vel+' · Battery: '+bat),
+      );
+    }
     c.append(head,meta);return c;
   }));
 
+  if($('execStageChip'))$('execStageChip').textContent=state.execution_stage||missionStatus;
+  if($('missionHistory')){
+    const hist=(state.mission_history||[]).slice().reverse();
+    $('missionHistory').replaceChildren(...(hist.length?hist.map(m=>el('div',`[${m.status}] ${m.objective||m.mission_type} (${(m.selected_robots||[]).join(', ')||'—'})`,'small')): [el('div','No missions recorded yet.','small muted')]));
+  }
+
   // ROS/Gazebo truthful panel
-  $('rosText').textContent=rosAlive?'Connected · '+state.ros.simulator:'Disconnected';
-  chipClass($('rosChip'),rosAlive?'ros':'');
+  $('rosText').textContent=telemetryUnavailable?'Telemetry unavailable':rosAlive?'Connected · '+state.ros.simulator+(blocked?' · safety stop latched':''):'Disconnected';
+  chipClass($('rosChip'),telemetryUnavailable?'warn':blocked?'danger':rosAlive?'ros':'');
   $('rosBox').classList.toggle('connected',rosAlive);
   if(rosAlive){
     const lines=Object.entries(state.ros.robots||{}).map(([rid,rr])=>{
@@ -404,8 +489,11 @@ function render(){
     });
     const wrap=el('div','');
     wrap.append(el('div','Authoritative ROS 2 / Gazebo telemetry active (age '+(state.ros.age_s??0)+'s).','small'));
+    if(blocked)wrap.append(el('div','Execution blocked: safety stop latched. Reset before starting a new mission.','small'));
     lines.forEach(l=>wrap.append(el('div',l,'robotmeta')));
     $('rosDetails').replaceChildren(wrap);
+  }else if(telemetryUnavailable||disconnected){
+    $('rosDetails').textContent=telemetryUnavailable?'Server telemetry unavailable. Live robot poses and mission status cannot be confirmed.':'ROS 2 / Gazebo connection lost. Execution blocked; no standalone fallback. Restore telemetry, then Reset before starting a new mission.';
   }else{
     $('rosDetails').innerHTML='Running standalone 2-D grid simulation (no ROS 2 bridge connected). Optional: <code>./start_astra.sh</code>';
   }
@@ -425,10 +513,22 @@ function render(){
 }
 async function refresh(){
   const epoch=operationEpoch,sequence=++refreshSequence;
-  const r=await fetch('/api/state');if(!r.ok)throw Error('Local server unavailable');
-  const next=await r.json();
+  let next;
+  try{
+    const r=await fetch('/api/state');if(!r.ok)throw Error('Local server unavailable');
+    next=await r.json();
+  }catch(e){
+    if(epoch===operationEpoch&&sequence>=lastRenderedSequence){
+      lastRenderedSequence=sequence;telemetryUnavailable=true;invalidateWork();render();
+    }
+    throw e;
+  }
   if(epoch!==operationEpoch||sequence<lastRenderedSequence)return;
-  lastRenderedSequence=sequence;state=next;render();
+  const previous=state,previousSource=state?telemetrySource():null;
+  lastRenderedSequence=sequence;telemetryUnavailable=false;state=next;
+  if(!executionAvailable()||(previousSource&&previousSource!==telemetrySource()))invalidateWork();
+  if(previous&&previous.status!==state.status)speech?.finish();
+  render();queueVoiceFeedback(previous);
 }
 function show(){
   const rev=$('review');
@@ -438,9 +538,20 @@ function show(){
     rev.classList.toggle('refused',refused);
     $('reviewTitle').textContent=refused?'Clarification Needed':'Review Proposed Mission';
     $('summary').textContent=pending.summary;
-    $('kind').textContent=pending.mission;
-    $('kindPill').textContent=pending.mission;
+    $('kind').textContent=pending.mission_type||pending.mission;
+    $('kindPill').textContent=pending.mission_type||pending.mission;
     $('kindPill').className='pill '+(refused?'outbound':pending.mission==='hold'?'estop-pill':pending.mission==='round_trip'?'returning':'done');
+    if($('objective'))$('objective').textContent=pending.objective||pending.summary||'—';
+    if($('selectionRationale'))$('selectionRationale').textContent=pending.selection_rationale||'—';
+    if($('resolvedRefs')){
+      const refs=pending.resolved_references&&Object.keys(pending.resolved_references).length?JSON.stringify(pending.resolved_references):'—';
+      $('resolvedRefs').textContent=refs;
+    }
+    if($('taskPlan')){
+      const tasks=Array.isArray(pending.tasks)&&pending.tasks.length?pending.tasks.map(t=>`${t.robot_id}:${t.action}→${t.target_label||JSON.stringify(t.target)}${t.depends_on?.length?' (after '+t.depends_on.join(',')+')':''}${t.condition?' ['+t.condition+']':''}`).join(' | '):'—';
+      $('taskPlan').textContent=tasks;
+    }
+    if($('explanation'))$('explanation').textContent=pending.explanation||'';
     $('zone').textContent=pending.zone;
     const selList=Array.isArray(pending.selected_robots)?pending.selected_robots:[];
     const selPolicy=pending.robot_selection?` (${pending.robot_selection})`:'';
@@ -456,12 +567,13 @@ async function run(f){
   if(busy||safetyCount>0)return;
   const work={epoch:operationEpoch};activeWork=work;busy=true;allowed();
   try{await f(work)}catch(e){if(isCurrent(work))status(e.message)}
-  finally{if(isCurrent(work)){activeWork=null;busy=false;allowed();}}
+  finally{if(isCurrent(work)){activeWork=null;busy=false;allowed();flushVoiceFeedback();}}
 }
 $('plan').onclick=()=>run(async work=>{
   if(pending)return;
-  status('Compiling mission (auto-detecting language)…');
-  const result=await (await post('plan',{text:$('request').value,source:offlineMode()?'offline_presets':'sarvam'})).json();
+  const lang=selectedLanguage();
+  status(lang==='auto'?'Compiling mission (auto-detecting language)…':`Compiling mission (${lang})…`);
+  const result=await (await post('plan',{text:$('request').value,lang,source:offlineMode()?'offline_presets':'sarvam'})).json();
   if(!isCurrent(work))return;
   pending=result;
   if(result.detected_language)updateDetectedLang({code:result.detected_language,label:result.language_label||result.detected_language,source:result.source,probability:null});
@@ -485,7 +597,7 @@ async function safetyAction(route){
     await refresh();if(epoch!==operationEpoch)return;
     status(route==='estop'?'EMERGENCY STOP sent. Check fleet telemetry for confirmation.':route==='pause'?'Pause sent. Goals are preserved; Resume continues the mission.':'Simulation reset.');
   }catch(e){if(epoch===operationEpoch)status('Safety request failed: '+e.message)}
-  finally{safetyCount--;allowed();}
+  finally{safetyCount--;allowed();flushVoiceFeedback();}
 }
 for(const route of ['pause','reset','estop'])$(route).onclick=()=>safetyAction(route);
 for(const [id,route] of [['resume','resume'],['replanBtn','replan'],['obstacle','obstacle']]){
@@ -495,12 +607,22 @@ for(const [id,route] of [['resume','resume'],['replanBtn','replan'],['obstacle',
   });
 }
 $('offline').onchange=()=>{
-  invalidateWork();if(state?.demo)$('offline').checked=true;render();
+  invalidateWork();$('voiceFeedback').checked=false;if(state?.demo)$('offline').checked=true;render();
   status(offlineMode()?'Offline presets selected. No speech API calls.':'Live Sarvam selected. Compilation and voice use paid APIs.');
+};
+$('lang').onchange=()=>{
+  invalidateWork();render();updateDetectedLang({code:'unknown',label:'Auto',source:'default',probability:null});
+  status(selectedLanguage()==='auto'?'Automatic language detection selected.':'Language hint selected: '+selectedLanguage()+'. Recompile before approval.');
+};
+$('voiceFeedback').onchange=()=>{
+  if(offlineMode())$('voiceFeedback').checked=false;
+  if(!$('voiceFeedback').checked)invalidateWork();
+  status($('voiceFeedback').checked?'Spoken status feedback enabled for future observed mission changes; Sarvam credits will be used.':'Automatic spoken feedback disabled. Speak fleet status remains an explicit action.');
 };
 document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{
   if(!examples)return;
-  const code=(detectedLanguage?.code&&examples[detectedLanguage.code])?detectedLanguage.code:'en-IN';
+  const hint=selectedLanguage();
+  const code=examples[hint]?hint:(detectedLanguage?.code&&examples[detectedLanguage.code])?detectedLanguage.code:'en-IN';
   if(examples[code]?.[b.dataset.kind])$('request').value=examples[code][b.dataset.kind];
 });
 document.querySelectorAll('[data-phrase]').forEach(b=>b.onclick=()=>{$('request').value=b.dataset.phrase;});
@@ -508,6 +630,8 @@ $('mic').onclick=()=>{
   if(recording?.rec?.state==='recording'){recording.rec.stop();return;}
   if(offlineMode()||!microphoneSupported()||pending)return;
   return run(async work=>{
+    const lang=selectedLanguage();clearRecordingPreview();
+    $('transcript').textContent='Waiting for a new recording.';
     const chunks=[];
     let stream=null,timer=null,finished=false,total=0,settle;
     const done=new Promise(resolve=>{settle=resolve;});
@@ -519,10 +643,10 @@ $('mic').onclick=()=>{
         if(session.rec.state!=='inactive'){try{session.rec.stop();}catch(_){}}
       }
       stopTracks(stream);
-      if(recording===session){recording=null;$('mic').textContent='Record voice';}
+      if(recording===session){recording=null;$('mic').textContent='Record voice';$('recordingStatus').textContent='Recording stopped';}
       settle(result);allowed();
     }
-    recording=session;status('Waiting for microphone permission…');
+    recording=session;$('recordingStatus').textContent='Waiting for microphone permission…';status('Waiting for microphone permission…');
     try{
       stream=await navigator.mediaDevices.getUserMedia({audio:true});
       if(!isCurrent(work)||finished){stopTracks(stream);return;}
@@ -535,30 +659,42 @@ $('mic').onclick=()=>{
       };
       rec.onerror=()=>finish({error:'Microphone recording failed. Please try again.'});
       rec.onstop=()=>finish({blob:new Blob(chunks,{type:rec.mimeType})});
-      rec.start();$('mic').textContent='Stop recording';allowed();status('Recording for up to 15 seconds…');
+      rec.start();$('mic').textContent='Stop recording';$('recordingStatus').textContent='● Recording — press Stop recording (15 seconds maximum)';allowed();status('Recording for up to 15 seconds…');
       timer=setTimeout(()=>{if(rec.state==='recording')rec.stop()},15000);
       const result=await done;if(!isCurrent(work)||!result)return;
       if(result.error)throw Error(result.error);
       if(!result.blob.size)throw Error('No audio recorded. Please try again.');
-      status('Transcribing with Saaras v4 (auto-detecting language)…');
-      const transcript=await(await post('transcribe',result.blob,true,{'X-Language':'unknown'})).json();
+      previewRecording(result.blob);$('recordingStatus').textContent='Recording ready for local playback; transcribing…';
+      status(lang==='auto'?'Transcribing with Saaras v4 (auto-detecting language)…':`Transcribing with Saaras v4 (${lang})…`);
+      const transcript=await(await post('transcribe',result.blob,true,{'X-Language':lang==='auto'?'unknown':lang})).json();
       if(!isCurrent(work))return;
       if(transcript.detected_language)updateDetectedLang({code:transcript.detected_language,label:transcript.language_label||transcript.detected_language,source:'saaras',probability:transcript.language_probability??null});
-      $('request').value=transcript.text;
+      $('request').value=transcript.text;$('transcript').textContent=transcript.text;
+      $('recordingStatus').textContent='Recording complete — playback available locally';
       const dlabel=transcript.detected_language&&transcript.detected_language!=='unknown'?` (${transcript.language_label||transcript.detected_language})`:'';
       status(`Transcript ready${dlabel} — review and compile the mission.`);
+    }catch(e){
+      session.cancel();
+      if(isCurrent(work))$('recordingStatus').textContent='Microphone / transcription failed — see message below';
+      if(e.name==='NotAllowedError'||e.name==='SecurityError')throw Error('Microphone permission denied. Allow microphone access for this localhost page in browser settings, then retry.');
+      if(e.name==='NotFoundError')throw Error('No microphone found. Connect an input device or type your mission.');
+      if(e.name==='NotReadableError')throw Error('Microphone is unavailable or in use by another application. Close it there and retry.');
+      throw e;
     }finally{session.cancel();}
   });
 };
-$('speak').onclick=()=>{
-  if(offlineMode())return;
+function speakStatus(automatic=false){
+  if(!executionAvailable()||offlineMode()||(automatic&&!$('voiceFeedback').checked))return;
   return run(async work=>{
     status('Generating fleet status speech (Bulbul v3)…');
-    const body=detectedLanguage?.code&&detectedLanguage.code!=='unknown'?{lang:detectedLanguage.code}:{};
+    const observedStatus=state?.status;
+    const lang=selectedLanguage();
+    const body=lang!=='auto'?{lang}:detectedLanguage?.code&&detectedLanguage.code!=='unknown'?{lang:detectedLanguage.code}:{};
     const response=await post('speak',body);
     const spokenLang=response.headers?.get?.('X-Spoken-Language')||'';
     const fellBack=response.headers?.get?.('X-Language-Fallback')==='true';
-    const blob=await response.blob();if(!isCurrent(work))return;
+    const blob=await response.blob();
+    if(!isCurrent(work)||!executionAvailable()||state?.status!==observedStatus||(automatic&&!$('voiceFeedback').checked))return;
     const url=URL.createObjectURL(blob);let audio=null,settle,finished=false;
     const done=new Promise(resolve=>{settle=resolve;});
     const playback={finish:()=>{
@@ -579,6 +715,7 @@ $('speak').onclick=()=>{
     }finally{playback.finish();}
   });
 };
+$('speak').onclick=()=>speakStatus();
 window.addEventListener('pagehide',invalidateWork);
 fetch('/api/examples').then(r=>{if(!r.ok)throw Error('Examples unavailable');return r.json()}).then(data=>{examples=data}).catch(e=>status(e.message));
 refresh().then(()=>status(state.demo?'Offline presets mode: click a preset or quick scenario prompt (language auto-detected). Voice requires live Sarvam.':'Live Sarvam mode: speak or type your mission in any supported language — language is detected automatically.')).catch(e=>status(e.message));

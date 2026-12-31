@@ -103,7 +103,10 @@ def generate_launch_description():
             executable="mission_navigator",
             name="astra_mission_navigator",
             output="screen",
-            parameters=[{"use_sim_time": True}],
+            parameters=[{
+                "use_sim_time": True,
+                "require_dashboard_heartbeat": ParameterValue(with_dashboard, value_type=bool),
+            }],
         )
     )
     actions.append(

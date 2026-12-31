@@ -1,0 +1,6 @@
+Observed: ('Ready', (('R1', 'idle'), ('R2', 'idle')))
+Observed: ('Running', (('R1', 'outbound'), ('R2', 'outbound')))
+Observed: ('Running', (('R1', 'outbound'), ('R2', 'returning')))
+Observed: ('Running', (('R1', 'returning'), ('R2', 'returning')))
+Observed: ('Running', (('R1', 'returning'), ('R2', 'done')))
+Observed: ('Completed', (('R1', 'done'), ('R2', 'done')))

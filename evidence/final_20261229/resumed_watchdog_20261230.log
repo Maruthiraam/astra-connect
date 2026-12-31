@@ -1,0 +1,376 @@
+START selected_robot_round_trip
+PASS selected_robot_round_trip
+START pause_and_estop
+PASS pause_and_estop
+START watchdog
+PASS watchdog
+START paused_clock_watchdog
+PASS paused_clock_watchdog
+{
+  "passed": true,
+  "planning_source": "offline_presets",
+  "sarvam_paid_calls": 0,
+  "ros_domain_id": 66,
+  "dashboard_port": 8787,
+  "gazebo_master_uri": "http://127.0.0.1:11366",
+  "started_utc": "2026-12-30T16:35:09Z",
+  "commands": [
+    {
+      "text": "Send one robot to the north zone and return.",
+      "source": "offline_presets",
+      "mission": "round_trip",
+      "assignment": "R1 (nearest) \u2192 north (10, 1); R2 \u2192 standby (stays stationary). Then each assigned robot returns to its position captured at approval."
+    },
+    {
+      "text": "Survey the northern and southern zones.",
+      "source": "offline_presets",
+      "mission": "survey",
+      "assignment": "R1 \u2192 north (10, 1); R2 \u2192 south (10, 6)."
+    },
+    {
+      "text": "Pause the mission.",
+      "source": "offline_presets",
+      "mission": "pause",
+      "assignment": "Pause active robots without dropping goals or captured origins; resume continues the mission."
+    },
+    {
+      "text": "Resume the paused mission.",
+      "source": "offline_presets",
+      "mission": "resume",
+      "assignment": "Continue the paused or blocked Gazebo mission from current poses. No motion is allowed after E-STOP without a new destination mission or reset."
+    },
+    {
+      "text": "Survey the northern and southern zones.",
+      "source": "offline_presets",
+      "mission": "survey",
+      "assignment": "R1 \u2192 north (10, 1); R2 \u2192 south (10, 6)."
+    },
+    {
+      "text": "Survey the northern and southern zones.",
+      "source": "offline_presets",
+      "mission": "survey",
+      "assignment": "R1 \u2192 north (10, 1); R2 \u2192 south (10, 6)."
+    }
+  ],
+  "failures": [],
+  "assumptions": [
+    "Exclusive simulated-robot control was granted by parent.",
+    "Local dashboard HTTP is allowed; no external APIs are called.",
+    "Ready means stopped at current measured pose, not teleported to base."
+  ],
+  "initial_status": "Held",
+  "dashboard_demo_mode": true,
+  "initial_world_dashboard_agreement": {
+    "r1": {
+      "gazebo_world_pose": [
+        2.82581,
+        0.983678,
+        -1e-06,
+        -0.0,
+        -5e-06,
+        0.785136
+      ],
+      "odom_pose": [
+        2.8258133946612185,
+        0.9836776763614541
+      ],
+      "dashboard_pose": [
+        2.826,
+        0.984
+      ],
+      "world_odom_error_m": 3.4100537672868196e-06,
+      "world_dashboard_error_m": 0.0003738769851166609
+    },
+    "r2": {
+      "gazebo_world_pose": [
+        1.69448,
+        6.1887,
+        -1e-06,
+        -1e-06,
+        -5e-06,
+        -1.98607
+      ],
+      "odom_pose": [
+        1.6944822392821501,
+        6.188701536261896
+      ],
+      "dashboard_pose": [
+        1.694,
+        6.189
+      ],
+      "world_odom_error_m": 2.7156003318238136e-06,
+      "world_dashboard_error_m": 0.0005660388679235269
+    }
+  },
+  "round_trip": {
+    "selected_robot": "r1",
+    "origin_odom": [
+      2.82581339466204,
+      0.9836776763620677
+    ],
+    "inactive_robot": "r2",
+    "maximum_inactive_drift_m": 2.333786088137629e-11,
+    "destination_odom": [
+      9.791087908869722,
+      1.009397452906712
+    ],
+    "destination_error_m": 0.20912334623747664,
+    "elapsed_s": 51.03423044500005,
+    "measured_odom_distance_m": 23.520602242360013,
+    "final_odom": [
+      2.8550123976811492,
+      1.185826150304739
+    ],
+    "return_error_m": 0.20424638869429435,
+    "stationary_after_completion": {
+      "seconds": 2,
+      "all_six_cmd_vel_components_zero": true,
+      "fresh_cmd_vel_samples": {
+        "r1": 21,
+        "r2": 21
+      },
+      "maximum_odom_drift_m": {
+        "r1": 3.070725159912542e-13,
+        "r2": 9.252754282329202e-13
+      },
+      "goals_and_paths_cleared": false
+    },
+    "world_dashboard_agreement": {
+      "r1": {
+        "gazebo_world_pose": [
+          2.85501,
+          1.18583,
+          -1e-06,
+          0.0,
+          -5e-06,
+          -1.71423
+        ],
+        "odom_pose": [
+          2.855012397681555,
+          1.1858261503045153
+        ],
+        "dashboard_pose": [
+          2.855,
+          1.186
+        ],
+        "world_odom_error_m": 4.535309489309458e-06,
+        "world_dashboard_error_m": 0.00017029386365927134
+      },
+      "r2": {
+        "gazebo_world_pose": [
+          1.69448,
+          6.1887,
+          -1e-06,
+          -1e-06,
+          -5e-06,
+          -1.98607
+        ],
+        "odom_pose": [
+          1.6944822392709855,
+          6.188701536238789
+        ],
+        "dashboard_pose": [
+          1.694,
+          6.189
+        ],
+        "world_odom_error_m": 2.7155780535688036e-06,
+        "world_dashboard_error_m": 0.0005660388679235269
+      }
+    }
+  },
+  "pause": {
+    "seconds": 2,
+    "all_six_cmd_vel_components_zero": true,
+    "fresh_cmd_vel_samples": {
+      "r1": 21,
+      "r2": 21
+    },
+    "maximum_odom_drift_m": {
+      "r1": 2.3464190002356857e-13,
+      "r2": 2.827045540677694e-13
+    },
+    "goals_and_paths_cleared": false
+  },
+  "estop": {
+    "seconds": 2,
+    "all_six_cmd_vel_components_zero": true,
+    "fresh_cmd_vel_samples": {
+      "r1": 21,
+      "r2": 20
+    },
+    "maximum_odom_drift_m": {
+      "r1": 7.561533983432196e-13,
+      "r2": 1.2151716357896364e-12
+    },
+    "goals_and_paths_cleared": true
+  },
+  "watchdog": {
+    "paused_clock": false,
+    "bridge_pid": 9581,
+    "disconnected_dashboard": {
+      "status": "Blocked",
+      "source": "ros2_disconnected",
+      "connected": false,
+      "safety_latched": true
+    },
+    "fresh_zero_cmd_vel_after_deadline": true,
+    "first_zero_after_stop_s": {
+      "r1": 3.062248653000097,
+      "r2": 3.06229994000023
+    },
+    "clock_before_stop_s": 439.6,
+    "clock_after_deadline_s": 444.1,
+    "raw_ros_fault_status": "Held",
+    "raw_ros_robot_statuses": {
+      "R1": "Dashboard connection lost",
+      "R2": "Dashboard connection lost"
+    },
+    "disconnected_stop": {
+      "seconds": 2,
+      "all_six_cmd_vel_components_zero": true,
+      "fresh_cmd_vel_samples": {
+        "r1": 40,
+        "r2": 40
+      },
+      "maximum_odom_drift_m": {
+        "r1": 9.03619406666407e-13,
+        "r2": 4.951680320639442e-13
+      },
+      "goals_and_paths_cleared": true
+    },
+    "reconnected_dashboard_status": "Blocked",
+    "reconnect_rejections": {
+      "resume": 400,
+      "replan": 400,
+      "plan": 400
+    },
+    "late_reconnect_stop": {
+      "seconds": 2,
+      "all_six_cmd_vel_components_zero": true,
+      "fresh_cmd_vel_samples": {
+        "r1": 21,
+        "r2": 21
+      },
+      "maximum_odom_drift_m": {
+        "r1": 9.155573032910926e-13,
+        "r2": 4.771965351986783e-13
+      },
+      "goals_and_paths_cleared": true
+    },
+    "reset_cleared_latch": true
+  },
+  "paused_clock_watchdog": {
+    "paused_clock": true,
+    "bridge_pid": 9581,
+    "disconnected_dashboard": {
+      "status": "Blocked",
+      "source": "ros2_disconnected",
+      "connected": false,
+      "safety_latched": true
+    },
+    "fresh_zero_cmd_vel_after_deadline": true,
+    "first_zero_after_stop_s": {
+      "r1": 2.930710609000016,
+      "r2": 2.9307848090002153
+    },
+    "clock_before_stop_s": 453.4,
+    "clock_after_deadline_s": 453.4,
+    "raw_ros_fault_status": "Held",
+    "raw_ros_robot_statuses": {
+      "R1": "Dashboard connection lost",
+      "R2": "Dashboard connection lost"
+    },
+    "disconnected_stop": {
+      "seconds": 2,
+      "all_six_cmd_vel_components_zero": true,
+      "fresh_cmd_vel_samples": {
+        "r1": 41,
+        "r2": 41
+      },
+      "maximum_odom_drift_m": {
+        "r1": 0.0,
+        "r2": 0.0006660693739139494
+      },
+      "goals_and_paths_cleared": true
+    },
+    "reconnected_dashboard_status": "Blocked",
+    "reconnect_rejections": {
+      "resume": 400,
+      "replan": 400,
+      "plan": 400
+    },
+    "late_reconnect_stop": {
+      "seconds": 2,
+      "all_six_cmd_vel_components_zero": true,
+      "fresh_cmd_vel_samples": {
+        "r1": 20,
+        "r2": 20
+      },
+      "maximum_odom_drift_m": {
+        "r1": 0.0,
+        "r2": 1.2471233547239932e-11
+      },
+      "goals_and_paths_cleared": true
+    },
+    "reset_cleared_latch": true
+  },
+  "final_restoration": {
+    "seconds": 2,
+    "all_six_cmd_vel_components_zero": true,
+    "fresh_cmd_vel_samples": {
+      "r1": 20,
+      "r2": 20
+    },
+    "maximum_odom_drift_m": {
+      "r1": 0.0,
+      "r2": 1.2783110643968179e-11
+    },
+    "goals_and_paths_cleared": true,
+    "dashboard_status": "Ready",
+    "bridge_resumed": true,
+    "world_unpaused": true
+  },
+  "final_world_dashboard_agreement": {
+    "r1": {
+      "gazebo_world_pose": [
+        4.97431,
+        2.39489,
+        -1e-06,
+        -1e-06,
+        -5e-06,
+        -1.37248
+      ],
+      "odom_pose": [
+        4.974308594519404,
+        2.3948938800293207
+      ],
+      "dashboard_pose": [
+        4.974,
+        2.395
+      ],
+      "world_odom_error_m": 4.1267424481575435e-06,
+      "world_dashboard_error_m": 0.00032893768406773585
+    },
+    "r2": {
+      "gazebo_world_pose": [
+        5.97978,
+        6.99909,
+        -1e-06,
+        -1e-06,
+        -5e-06,
+        -0.003852
+      ],
+      "odom_pose": [
+        5.979783534502104,
+        6.999090482646306
+      ],
+      "dashboard_pose": [
+        5.98,
+        6.999
+      ],
+      "world_odom_error_m": 3.567303264685915e-06,
+      "world_dashboard_error_m": 0.00023769728648066125
+    }
+  },
+  "finished_utc": "2026-12-30T16:36:56Z"
+}

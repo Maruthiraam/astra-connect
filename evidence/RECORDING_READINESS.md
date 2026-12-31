@@ -1,6 +1,51 @@
-# Checkpoint 3 recording verification — 2026-12-27
+# Checkpoint 3 recording readiness — resumed 2026-12-28
 
-## Scope and current verdict
+## Current verdict: NOT READY TO RECORD the requested live speech demonstration
+
+This section supersedes every readiness verdict and running-process claim in the December 27 archive below. **Live human microphone input, the current Sarvam schema/auto-language integration, audible Bulbul output and the actual friend's Stranger Test remain unverified.** No user feedback or successful speech test is inferred from automated checks.
+
+### Checkpoint and environment
+
+- Started from clean commit `b9991291542df4afe0ff4d8970a53c43ca05ea7d` on local `dev/post-checkpoint2`. `git ls-remote` confirmed both GitHub `main` and `dev/post-checkpoint2` pointed to that commit at inspection. The user reports both GitHub Actions runs passed; this resumption has not independently inspected those runs.
+- Disk check: **29 GB available**, 70% used. No project build, package installation or user-file deletion was performed.
+- No demonstration processes were running initially. Started the existing symlink-installed ROS 2 Humble / Gazebo Classic / RViz2 stack on domain `66`, Gazebo master `http://127.0.0.1:11366`, with the offline dashboard at `http://127.0.0.1:8786`.
+- Initial sandbox launch failed to connect the GUI to `DISPLAY=:1`, and the isolated verifier could not discover ROS topics. Those attempts are not passes. Restarting the owned stack with host desktop/DDS access succeeded; both GUI processes remained running, RViz2 reported OpenGL 4.6, and the host ROS graph verifier passed for both robots' models, TF, odometry, joints, LiDAR and arena markers.
+- No existing RViz verification binary was present at its historical `/tmp` location. It was **not rebuilt**. The old render-harness pass below is historical, not a new rendered-view assertion. The operator must still confirm both visible RobotModels/scans and absence of persistent display errors.
+- Live dashboard port `8787` requires the operator's hidden-key entry and a bridge to this stack. No key was read, requested in chat, stored or disclosed by this work.
+
+### Necessary fixes and actual measurements
+
+1. **Selected-robot metadata:** `dashboard_bridge.py` omitted `active_robots` from heartbeat payloads. A new regression reproduced the missing field, and the bridge now forwards it. Live post-fix checks proved an active return-origin preview after completion preserves `R1` only or `R2` only. No human-approval gate, CSRF/Host validation, E-STOP behavior or motion controller was removed or relaxed.
+2. **Demonstration-impacting idle drift:** [baseline report](resume_gazebo_baseline.t7zscu6o/report.json) and adjacent raw telemetry. Both single-robot missions completed, but the subsequent 120-second hold failed: R1 drifted **0.0090 m**, R2 **0.1340 m**, despite zero commands. The aggregate report is correctly `passed: false`.
+3. **Physics correction:** changed the supported ODE solver type from iterative `quick` to direct `world`, preserving 0.001 s timestep, geometry, controller and safety semantics. Restarted the simulator to load the source-linked asset; no build or runtime pose pinning/teleportation was used.
+4. **Post-fix verification:** [direct-solver report](resume_gazebo_direct_solver.cta3nkpb/report.json) and raw telemetry:
+   - R1-only north round trip: **57.97 s**, maximum displacement **8.7900 m**, destination error **0.2073 m**, origin error **0.2112 m**; R2 had no goal, zero commands and **0.000 m measured displacement**.
+   - R2-only south round trip: **41.64 s**, maximum displacement **8.7940 m**, destination error **0.2042 m**, origin error **0.2106 m**; R1 had no goal, zero commands and **0.000 m measured displacement**.
+   - Both showed `outbound → returning → done`. Both completed-mission return-origin previews retained exactly the selected robot.
+   - **180-second Ready hold:** both robots had zero commands and **0.000 m drift / 0.000 rad yaw change at dashboard resolution**. World/dashboard pose disagreement was at most **0.000217 m**; world/odom disagreement at most **0.00000476 m**. This does not assert mathematically zero movement or indefinite stability.
+5. **Obstacle and safety run:** [resume_obstacle_safety.json](resume_obstacle_safety.json) passed with both robots returning to fractional captured origins, two obstacle replans, populated ROS paths, **0.000 m Pause drift**, and **0.000 m E-STOP drift**. Resume remained `Held` after E-STOP. Return errors were **R1 0.211 m / R2 0.208 m**.
+
+### Regression evidence
+
+- [Full Python/ROS run](resume_regression_python_final.txt): **83 passed, no skips**, after the bridge fix.
+- [Affected ROS/config run](resume_physics_regression.txt): **19 passed, no skips**, after the final physics edit.
+- [Dashboard run](resume_regression_dashboard.txt): **21 passed, no failures or skips**.
+- `resume_regression_python.txt` retains a failed test invocation from outside the project: `.py` arguments were interpreted as module attributes. It ran no real test cases and is not counted as a pass; the corrected module-name invocation produced the full passing report above.
+- All Sarvam boundary tests are mocked and establish request/validation behavior, **not live language accuracy**.
+
+### Paid-call ledger and remaining recording gates
+
+- **Live Sarvam 105B planning calls made by this resumption: 0 of 2.** Offline preset calls above do not contact Sarvam. No third live planning call is authorized. Treat a failed/uncertain paid attempt as spent unless billing evidence establishes otherwise.
+- Await secure local key setup, two real spoken tests in the operator's chosen language/code mix, review of the unedited Saaras transcript and automatic language detection, human approval of the exact single-robot round-trip plans, measured live execution, and audible Bulbul playback.
+- Keep the live and offline modes visibly distinct. Do not substitute synthetic speech, mocked API responses, an offline preset or an agent's test for a human microphone test or the stranger's feedback.
+- Use [STRANGER_TEST.md](../STRANGER_TEST.md) for exact demonstration instructions, recording order and the form-field checklist. Ask the friend for consent and let them try without a tutorial. Record any help actually given.
+- The saved Checkpoint 3 PDF lists **December 27, 11:59 PM IST**; the current machine date is December 28. Confirm acceptance with the organizer. No recording upload or form submission has been performed here.
+
+---
+
+# Historical archive — December 27 (not current readiness)
+
+## Historical scope and verdict
 
 **Offline preset + live Gazebo demonstration: READY TO RECORD.**
 **Live Sarvam 105B + Gazebo/RViz2 demonstration (`http://127.0.0.1:8787`): READY TO RECORD.** (Verified with exactly two paid Sarvam planning calls; zero key disclosure.)

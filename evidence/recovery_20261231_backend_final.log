@@ -1,0 +1,143 @@
+{
+  "passed": true,
+  "planning_source": "offline_presets",
+  "sarvam_paid_calls": 0,
+  "started_utc": "2026-12-31T08:22:55Z",
+  "commands": [
+    {
+      "text": "Survey the northern and southern zones.",
+      "source": "offline_presets",
+      "mission": "survey",
+      "assignment": "Compiled from offline preset."
+    },
+    {
+      "text": "Survey the northern and southern zones.",
+      "source": "offline_presets",
+      "mission": "survey",
+      "assignment": "Compiled from offline preset."
+    },
+    {
+      "text": "Hold both robots at their current positions.",
+      "source": "offline_presets",
+      "mission": "hold",
+      "assignment": "Compiled from offline preset."
+    }
+  ],
+  "failures": [],
+  "backend_pid": 30215,
+  "bridge_pid": 30290,
+  "interruption": "SIGSTOP/SIGCONT, not process restart",
+  "disconnected_stop": {
+    "seconds": 2,
+    "all_six_cmd_vel_components_zero": true,
+    "fresh_cmd_vel_samples": {
+      "r1": 40,
+      "r2": 40
+    },
+    "maximum_odom_drift_m": {
+      "r1": 0.0004475280164834128,
+      "r2": 2.2617318711846437e-12
+    },
+    "goals_and_paths_cleared": true
+  },
+  "reconnected_status": "Blocked",
+  "no_automatic_resume": {
+    "seconds": 2,
+    "all_six_cmd_vel_components_zero": true,
+    "fresh_cmd_vel_samples": {
+      "r1": 20,
+      "r2": 20
+    },
+    "maximum_odom_drift_m": {
+      "r1": 0.00036336321547894324,
+      "r2": 4.296434007659337e-14
+    },
+    "goals_and_paths_cleared": true
+  },
+  "fresh_approved_mission_after_reset": true,
+  "explicit_hold": {
+    "seconds": 2,
+    "all_six_cmd_vel_components_zero": true,
+    "fresh_cmd_vel_samples": {
+      "r1": 21,
+      "r2": 20
+    },
+    "maximum_odom_drift_m": {
+      "r1": 9.475727434329458e-13,
+      "r2": 1.8142552541014376e-13
+    },
+    "goals_and_paths_cleared": true
+  },
+  "ready_hold": {
+    "seconds": 120.0,
+    "all_six_cmd_vel_components_zero": true,
+    "fresh_cmd_vel_samples": {
+      "r1": 1200,
+      "r2": 1199
+    },
+    "maximum_odom_drift_m": {
+      "r1": 5.5498579157308074e-11,
+      "r2": 1.0632708391855165e-11
+    },
+    "goals_and_paths_cleared": true
+  },
+  "world_dashboard_agreement": {
+    "r1": {
+      "gazebo_world_pose": [
+        4.78986,
+        3.02547,
+        -1e-06,
+        1e-06,
+        -5e-06,
+        -0.102622
+      ],
+      "odom_pose": [
+        4.7898573523766395,
+        3.0254738670487376
+      ],
+      "dashboard_pose": [
+        4.79,
+        3.025
+      ],
+      "world_odom_error_m": 4.686573951071991e-06,
+      "world_dashboard_error_m": 0.0004904079934095491
+    },
+    "r2": {
+      "gazebo_world_pose": [
+        3.47116,
+        6.91951,
+        -1e-06,
+        -1e-06,
+        -5e-06,
+        0.270111
+      ],
+      "odom_pose": [
+        3.4711570341046403,
+        6.919504595990659
+      ],
+      "dashboard_pose": [
+        3.471,
+        6.92
+      ],
+      "world_odom_error_m": 6.164402017670163e-06,
+      "world_dashboard_error_m": 0.0005154609587544032
+    }
+  },
+  "restoration": {
+    "seconds": 2,
+    "all_six_cmd_vel_components_zero": true,
+    "fresh_cmd_vel_samples": {
+      "r1": 20,
+      "r2": 20
+    },
+    "maximum_odom_drift_m": {
+      "r1": 9.359028115647831e-13,
+      "r2": 1.78857170469966e-13
+    },
+    "goals_and_paths_cleared": true,
+    "dashboard_status": "Ready",
+    "bridge_resumed": true,
+    "world_unpaused": true
+  },
+  "finished_utc": "2026-12-31T08:25:26Z"
+}

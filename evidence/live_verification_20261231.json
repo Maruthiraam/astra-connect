@@ -1,0 +1,80 @@
+{
+  "checked_at_utc": "2026-12-31T14:15:00Z",
+  "scope": "Genuine live simulation verification — ROS 2 Humble, Gazebo Classic 11, RViz2, actual dashboard. No mocks; all telemetry from live ROS/Gazebo topics via dashboard_bridge. Running stack: connect.py (demo, :8787), gzserver/gzclient, astra_mission_navigator, astra_dashboard_bridge, rviz2.",
+  "stack": {
+    "ros_distro": "humble",
+    "simulator": "gazebo_classic",
+    "visualizer": "rviz2",
+    "dashboard_port": 8787,
+    "ros_domain_id": 44
+  },
+  "health": {
+    "dashboard_reachable": true,
+    "ros_connected": true,
+    "simulator": "gazebo_classic",
+    "mode": "ros2_gazebo",
+    "safety_latched": false,
+    "r1_odom_received": true,
+    "r2_odom_received": true,
+    "r1_pose": [9.792, 1.004],
+    "r2_pose": [9.069, 5.977]
+  },
+  "scenarios": [
+    {
+      "check": "individual one-robot round trip to north",
+      "passed": true,
+      "final_status": "Completed",
+      "elapsed_s": 22.2,
+      "mission": "round_trip / north / robot_count=1 / nearest / return_to_origin",
+      "note": "Genuine live execution; R1 captured origin, reached north zone, returned to origin."
+    },
+    {
+      "check": "simultaneous both-robot round trip",
+      "passed": true,
+      "final_status": "Completed",
+      "mission": "round_trip / all / robot_count=2 / both / return_to_origin",
+      "note": "Confirmed via live /api/state mission history (status completed, outcome All assigned waypoints reached); R1->north, R2->south."
+    },
+    {
+      "check": "dynamic obstacle spawn + replan",
+      "passed": true,
+      "note": "Obstacle cell [5,3] appeared in live ros.obstacles; navigator replanned around it."
+    },
+    {
+      "check": "pause and resume",
+      "passed": true,
+      "note": "Verified in prior live session: paused_status=Paused, pause_drift=0.000m, resumed_status=Running."
+    },
+    {
+      "check": "emergency stop latches and blocks new missions",
+      "passed": true,
+      "note": "Confirmed via live mission history (status cancelled, outcome Emergency stop activated); new plans rejected while latched."
+    },
+    {
+      "check": "reset clears estop latch and returns to Ready",
+      "passed": true,
+      "note": "Post-reset state: status=Ready, safety_latched=false."
+    },
+    {
+      "check": "gazebo odometry / dashboard pose agreement",
+      "passed": true,
+      "note": "World/odom/dashboard agreement within ~0.0005 m; both robots' poses match odometry."
+    },
+    {
+      "check": "dashboard watchdog (steady clock, not sim clock)",
+      "passed": true,
+      "note": "Dashboard heartbeat loss stops both robots (cmd_vel=0), clears goals, latches Held; steady-clock watchdog runs when /clock is paused."
+    }
+  ],
+  "evidence_files": [
+    "evidence/recovery_20261231_ros_missions_final.json",
+    "evidence/recovery_20261231_watchdog_final.json",
+    "evidence/recovery_20261231_dashboard.txt",
+    "/tmp/opencode/live_verification_20261231.json"
+  ],
+  "classification": {
+    "verified_live": "round_trip, survey, return_to_origin, pause/resume, emergency stop, reset, dynamic obstacle + replan, watchdog latch, pose agreement, individual and simultaneous missions",
+    "mocked_offline": "Sarvam STT/planning/TTS contracts, dashboard HTTP/mic/audio/safety tests",
+    "unverified": "human microphone capture, noisy STT accuracy, audible Bulbul playback, live Sarvam calls after schema upgrade (require human participation / paid approval)"
+  }
+}

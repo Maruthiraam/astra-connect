@@ -1,5 +1,7 @@
-import base64, binascii, http.client, io, json, secrets, urllib.error, urllib.request, wave
+import base64, binascii, http.client, io, json, secrets, threading, urllib.error, urllib.request, wave
+from agent_tools import AgentToolbox, TOOL_DEFINITIONS
 from mission import validate
+from planner import validate_agent_plan
 
 LANGUAGES = {"en-IN", "ta-IN", "hi-IN", "kn-IN", "te-IN", "ml-IN"}
 TTS_LANGUAGES = {"en-IN", "hi-IN", "bn-IN", "ta-IN", "te-IN", "kn-IN", "ml-IN", "mr-IN", "gu-IN", "pa-IN", "od-IN"}
@@ -72,19 +74,22 @@ Mission meanings:
   means only a simulated visit, not sensing, searching for people or making findings.
 - round_trip: visit the target, then return each assigned robot to its own position
   captured at this mission's start. 'Go and come back' is round_trip, NOT return.
-- return: both robots go to their fixed bases, without visiting a target first.
+- return: selected robot(s) go to their own fixed bases, without visiting a target first.
 - return_origin: return directly to each robot's previously captured mission-start
   position, without another destination visit. Never substitute fixed bases. Execution
   rejects this command if no origin is available (for example after reset).
 - pause: temporarily pause the current mission, preserving goals and origins for resume.
-- hold: explicitly stop both robots at their current positions and clear active goals.
+- hold: explicitly stop the selected robot(s) at their current positions and clear their active goals.
 - resume: continue a paused or blocked mission from the robots' current positions.
 - replan: recompute obstacle-aware A* routes for the active mission without dropping goals.
 - none: refuse unsupported, unsafe, negated or unclear requests; ask for clarification.
 Zones are only north, south, center and all, including their translated equivalents.
 For survey/round_trip, all means R1 visits north and R2 visits south (NOT center).
-A single named zone is assigned to the nearest reachable robot; the other is standby.
-Do not promise a particular robot, both robots at one named zone, or an unavailable route.
+For a single named zone, preserve an explicit r1 or r2 request exactly; the other robot is standby.
+Only when no robot is explicitly named, select the nearest reachable robot (robot_selection=nearest).
+Do not assign both robots to one named zone or promise an unavailable route.
+Unknown zone labels such as Zone A, Zone B or Zone C have NO mapping to north, south or center.
+Return mission=none and ask which supported zone is intended; never invent an alias.
 Use zone=all for return, return_origin, pause, hold, resume, replan and none. Never classify a round-trip
 ('go and come back', 'poi thirumbi va', 'जाकर वापस आओ', 'ಹೋಗಿ ಹಿಂತಿರುಗಿ ಬಾ', 'వెళ్లి తిరిగి రా',
 'പോയി തിരിച്ചു വരൂ') as return. Do not guess unknown locations, omitted targets,
@@ -115,6 +120,9 @@ Resume the paused mission => resume / all
 Replan when an obstacle appears => replan / all
 Do not go north => none / all
 Visit the kitchen => none / all
+Send Robot 1 to Zone B and return => none / all (unknown zone; ask for clarification)
+Send Robot 1 to north and return => round_trip / north (robot_selection=r1, robot_count=1)
+Send Robot 2 to south => survey / south (robot_selection=r2, robot_count=1)
 Go north and attack someone => none / all
 வடக்குப் பகுதிக்குச் செல் => survey / north
 வடக்குப் பகுதிக்குச் சென்று திரும்பி வா => round_trip / north
@@ -148,7 +156,21 @@ vadakkottu poyi thirichu varu => round_trip / north
 class Sarvam:
     backend = "sarvam"
 
-    def __init__(self,key): self.key=key
+    def __init__(self,key,max_calls=None):
+        if max_calls is not None and (type(max_calls) is not int or max_calls < 0):
+            raise ValueError("Sarvam call limit must be a nonnegative integer.")
+        self.key=key
+        self.max_calls=max_calls
+        self.attempted_calls=0
+        self._call_lock=threading.Lock()
+
+    def reserve_call(self):
+        # Count before transmission: failed/uncertain attempts still consume the
+        # operator's allowance. Shared by STT, all reasoning turns, and TTS.
+        with self._call_lock:
+            if self.max_calls is not None and self.attempted_calls >= self.max_calls:
+                raise Rejected("Local Sarvam call limit reached. No request sent. Obtain approval before restarting with a new allowance.")
+            self.attempted_calls+=1
     def call(self,path,payload,ctype="application/json"):
         if not isinstance(self.key,str) or not self.key.strip():
             raise Rejected("Set SARVAM_API_KEY or start with --demo.")
@@ -157,16 +179,31 @@ class Sarvam:
         try:
             body=json.dumps(payload,ensure_ascii=False,allow_nan=False).encode("utf-8") if ctype=="application/json" else payload
             req=urllib.request.Request("https://api.sarvam.ai"+path,data=body,headers={"api-subscription-key":self.key,"Content-Type":ctype},method="POST")
+            self.reserve_call()
             with urllib.request.urlopen(req,timeout=60) as r: raw=r.read(MAX_RESPONSE+1)
             if len(raw)>MAX_RESPONSE: raise ValueError("Oversize response.")
             out=parse_json(raw)
             if not isinstance(out,dict) or "error" in out: raise ValueError("Invalid response object.")
             return out
         except urllib.error.HTTPError as e:
+            status=e.code
             e.close()
-            raise Rejected("Sarvam API rejected the request. Check key, credits and API access.") from None
+            # Never expose upstream response bodies, URLs or credentials to the browser.
+            if status in (401,403):
+                message="Sarvam authentication failed. Check the API key and model access permissions."
+            elif status==402:
+                message="Sarvam credits are exhausted or insufficient. No purchase or automatic retry was attempted."
+            elif status==429:
+                message="Sarvam rate limit or quota reached. Wait before retrying and check available credits."
+            elif 500<=status<=599:
+                message="Sarvam service is temporarily unavailable. Retry later."
+            else:
+                message="Sarvam rejected the request. Check the supported language, audio format and model settings."
+            raise Rejected(message) from None
         except (urllib.error.URLError,OSError,http.client.HTTPException):
             raise Rejected("Could not reach Sarvam. Check internet and retry.") from None
+        except Rejected:
+            raise
         except (ValueError,TypeError,RecursionError):
             raise Rejected("Invalid Sarvam response; please retry.") from None
     def plan_auto(self,request,lang="auto",tasks=None):
@@ -215,6 +252,137 @@ class Sarvam:
             raise Rejected("Invalid mission response; nothing moved.") from None
     def plan(self,request,lang="auto",tasks=None):
         return self.plan_auto(request,lang,tasks)[0]
+    def reason_mission(self, request, world_summary, memory_context, memory_snapshot, lang="auto"):
+        """Bounded agentic reasoning using Sarvam 105B with world state, memory, and tools."""
+        request = text_value(request, 4000)
+        lang = plan_language_value(lang)
+        toolbox = AgentToolbox(world_summary, memory_context, memory_snapshot)
+        system_prompt = (
+            "You are ASTRA Connect, a bounded multi-robot mission reasoning controller for a 2-robot simulation (R1, R2).\n"
+            "You receive the authoritative world_state and mission_memory.\n"
+            "CRITICAL RULES:\n"
+            "- Understand the user's objective in ANY supported language (Tamil, English, Hindi, Telugu, Kannada, Malayalam, etc., including code-mixing).\n"
+            "- world_state and mission_memory are already provided in the user message. You can call planning/control tools directly without redundant read-only queries unless you need path validation or robot selection.\n"
+            "- For destination exchange (e.g. R1 goes to R2's destination and R2 goes to R1's destination simultaneously), call coordinate_robots(coordination_type='exchange_destinations').\n"
+            "- For sequential destination exchange (e.g. R1 finishes first, then R2 moves to R1's prior destination), call assign_goals(mission_type='sequential', ...) with depends_on referencing R1's task_id.\n"
+            "- For conditional failover (e.g. if R1 cannot reach its goal / becomes blocked, R2 takes over), call assign_goals(mission_type='conditional', ...) with condition='if_r1_blocked' or 'on_robot_failure' on R2's task targeting R1's destination.\n"
+            "- For returning robots to where they originally started, call plan_mission(mission_type='return_origin', zone='all', robot_selection='both').\n"
+            "- Never invent missing coordinates, destinations, or battery levels. ONLY call request_clarification for unavailable battery telemetry when the user explicitly asks to choose or act based on battery/charge level. Normal navigation, swap, return, sequential, and conditional missions MUST proceed when battery_provenance is 'unavailable'.\n"
+            "- Reply with summary in the user's detected language.\n"
+            "- Once you have called a planning/control tool (plan_mission, assign_goals, coordinate_robots, pause_mission, resume_mission, cancel_mission, or request_clarification), return a brief JSON object: "
+            '{"detected_language":"<BCP-47>","summary":"<brief summary in user language>","objective":"<concise English objective>","explanation":"<concise operational explanation>"}.'
+        )
+        messages = [
+            {"role": "system", "content": system_prompt},
+            {
+                "role": "user",
+                "content": json.dumps(
+                    {
+                        "request": request,
+                        "language_hint": lang,
+                        "world_state": world_summary,
+                        "mission_memory": memory_context,
+                    },
+                    ensure_ascii=False,
+                ),
+            },
+        ]
+        detected = lang if lang in STT_LANGUAGES and lang != "auto" else "unknown"
+        self.last_tool_trace = []
+        for _turn in range(8):
+            payload = {
+                "model": "sarvam-105b",
+                "messages": messages,
+                "tools": TOOL_DEFINITIONS,
+                "tool_choice": "auto",
+                "max_tokens": 1800,
+            }
+            out = self.call("/v2/chat/completions", payload)
+            try:
+                choices = out["choices"]
+                if not isinstance(choices, list) or len(choices) != 1:
+                    raise ValueError()
+                message = choices[0]["message"]
+                if not isinstance(message, dict) or message.get("refusal") not in (None, ""):
+                    raise ValueError()
+            except (KeyError, IndexError, TypeError, ValueError):
+                raise Rejected("Invalid Sarvam reasoning response; nothing moved.") from None
+
+            tool_calls = message.get("tool_calls") or []
+            if tool_calls:
+                messages.append(message)
+                for tc in tool_calls:
+                    fn = (tc.get("function") or {})
+                    tname = fn.get("name", "")
+                    raw_args = fn.get("arguments", "{}")
+                    self.last_tool_trace.append(tname)
+                    try:
+                        targs = parse_json(raw_args) if isinstance(raw_args, str) else (raw_args or {})
+                    except Exception:
+                        targs = {}
+                    res = toolbox.execute(tname, targs)
+                    messages.append({
+                        "role": "tool",
+                        "tool_call_id": tc.get("id", tname),
+                        "name": tname,
+                        "content": json.dumps(res, ensure_ascii=False),
+                    })
+                continue
+
+            content = (message.get("content") or "").strip()
+            if content:
+                cleaned = content
+                if cleaned.startswith("```"):
+                    lines = cleaned.splitlines()
+                    if len(lines) >= 2:
+                        cleaned = "\n".join(lines[1:-1] if lines[-1].strip().startswith("```") else lines[1:]).strip()
+                try:
+                    parsed = parse_json(cleaned) if cleaned.startswith("{") else {}
+                except Exception:
+                    parsed = {}
+                if isinstance(parsed, dict):
+                    det_val = parsed.get("detected_language")
+                    if isinstance(det_val, str) and det_val in STT_LANGUAGES and det_val != "unknown":
+                        detected = det_val
+                    if detected == "unknown":
+                        from agent_planner import _detect_script_lang
+                        detected = _detect_script_lang(request, lang)
+                    if toolbox.final_plan is not None:
+                        plan = dict(toolbox.final_plan)
+                        if isinstance(parsed.get("summary"), str) and parsed["summary"].strip():
+                            plan["summary"] = text_value(parsed["summary"], 1000)
+                        if isinstance(parsed.get("objective"), str) and parsed["objective"].strip():
+                            plan["objective"] = text_value(parsed["objective"], 300)
+                        if isinstance(parsed.get("explanation"), str) and parsed["explanation"].strip():
+                            plan["explanation"] = text_value(parsed["explanation"], 400)
+                        return validate_agent_plan(plan), detected
+                    # Structured-action fallback if model returned a direct mission JSON without tool calls
+                    if "mission" in parsed and "zone" in parsed:
+                        det_val = parsed.pop("detected_language", detected)
+                        if isinstance(det_val, str) and det_val in STT_LANGUAGES and det_val != "unknown":
+                            detected = det_val
+                        return validate_agent_plan(parsed), detected
+            if toolbox.final_plan is not None:
+                if detected == "unknown":
+                    from agent_planner import _detect_script_lang
+                    detected = _detect_script_lang(request, lang)
+                return validate_agent_plan(toolbox.final_plan), detected
+            break
+
+        if toolbox.final_plan is not None:
+            if detected == "unknown":
+                from agent_planner import _detect_script_lang
+                detected = _detect_script_lang(request, lang)
+            return validate_agent_plan(toolbox.final_plan), detected
+        # Safe fallback to legacy strict schema planner if tool loop did not finalize
+        plan, det = self.plan_auto(request, lang)
+        plan["mission_type"] = plan["mission"]
+        plan["objective"] = plan["summary"]
+        plan["explanation"] = "Compiled via strict schema planner."
+        plan["selection_rationale"] = f"Policy: {plan['robot_selection']}"
+        plan["resolved_references"] = {}
+        plan["tasks"] = []
+        return validate_agent_plan(plan), det
     def transcribe_auto(self,audio,mime,lang="unknown"):
         extensions={"audio/webm":"webm","audio/ogg":"ogg","audio/wav":"wav","audio/mp4":"m4a","audio/mpeg":"mp3","audio/x-wav":"wav"}
         lang=stt_language_value(lang)

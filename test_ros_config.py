@@ -110,6 +110,15 @@ class TestLaunchContracts(unittest.TestCase):
             self.assertEqual(args[args.index("--frame-id") + 1], "map")
             self.assertEqual(args[args.index("--child-frame-id") + 1], ns + "/odom")
 
+    def test_dashboard_watchdog_follows_explicit_launch_mode(self):
+        navigator, = nodes(launch_actions(), "mission_navigator")
+        params, = navigator["parameters"]
+        self.assertIs(params["use_sim_time"], True)
+        value = params["require_dashboard_heartbeat"]
+        self.assertIs(value.kwargs["value_type"], bool)
+        launch_choice, = value.args
+        self.assertEqual(launch_choice.args, ("with_dashboard",))
+
     def test_rviz_launch_and_installed_assets(self):
         rviz, = nodes(launch_actions(), "rviz2")
         self.assertEqual(rviz["arguments"], ["-d", str(PACKAGE / "rviz/astra_connect.rviz")])
@@ -194,7 +203,9 @@ class TestCoordinates(unittest.TestCase):
         physics = world.find('world/physics')
         self.assertEqual(float(physics.findtext('max_step_size')), 0.001)
         self.assertEqual(float(physics.findtext('real_time_update_rate')), 1000)
+        self.assertEqual(physics.findtext('ode/solver/type'), 'world')
         self.assertEqual(int(physics.findtext('ode/solver/iters')), 100)
+        self.assertEqual(float(physics.findtext('ode/constraints/cfm')), 0.00001)
 
     def test_mission_navigator_spawn_and_world_agree(self):
         mission = constants(ROOT / "mission.py")
@@ -233,7 +244,7 @@ class TestROSSubstitution(unittest.TestCase):
     def test_actual_command_and_parameter_value_preserve_colon_xml(self):
         try:
             from launch import LaunchContext
-            from launch.substitutions import Command
+            from launch.substitutions import Command, LaunchConfiguration
             from launch_ros.parameter_descriptions import ParameterValue
             import xacro  # noqa: F401 -- verify the executable's dependency too
         except ImportError as error:
@@ -247,7 +258,17 @@ class TestROSSubstitution(unittest.TestCase):
         logger = patch("launch.logging.get_logger", side_effect=logging.getLogger)
         logger.start()
         self.addCleanup(logger.stop)
-        actions = launch_actions(Command=Command, ParameterValue=ParameterValue)
+        actions = launch_actions(Command=Command, ParameterValue=ParameterValue,
+                                 LaunchConfiguration=LaunchConfiguration)
+        for enabled in ("true", "false"):
+            # ParameterValue caches evaluation within one launch instance.
+            independent = launch_actions(Command=Command, ParameterValue=ParameterValue,
+                                         LaunchConfiguration=LaunchConfiguration)
+            navigator, = nodes(independent, "mission_navigator")
+            context = LaunchContext()
+            context.launch_configurations["with_dashboard"] = enabled
+            self.assertEqual(navigator["parameters"][0]["require_dashboard_heartbeat"].evaluate(context),
+                             enabled == "true")
         publishers = nodes(actions, "robot_state_publisher")
         self.assertEqual(len(publishers), 2)
         for node in publishers:

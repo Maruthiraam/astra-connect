@@ -2,11 +2,15 @@
 <sdf version="1.6">
   <world name="astra_arena">
     <physics type="ode">
-      <!-- Resolve wheel/ground contacts accurately enough for stationary holds. -->
+      <!-- Use the direct ODE solver: iterative quick-step contacts crept during idle holds. -->
       <max_step_size>0.001</max_step_size>
       <real_time_factor>1.0</real_time_factor>
       <real_time_update_rate>1000</real_time_update_rate>
-      <ode><solver><type>quick</type><iters>100</iters></solver></ode>
+      <ode>
+        <solver><type>world</type><iters>100</iters></solver>
+        <!-- Regularize redundant wheel/contact constraints to avoid singular LCPs. -->
+        <constraints><cfm>0.00001</cfm></constraints>
+      </ode>
     </physics>
 
     <include><uri>model://sun</uri></include>

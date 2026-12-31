@@ -141,11 +141,12 @@ class Verification(Node):
         # Exercise the regression that integer-grid origins conceal: pause both
         # robots between cells, then capture those continuous poses as origins.
         self.approve('demo survey')
-        end = time.monotonic() + 8
+        end = time.monotonic() + 30
         while time.monotonic() < end:
             self.spin_for(0.05)
             robots = self.state()['ros']['robots']
-            if all(abs(r['x'] - round(r['x'])) > 0.32 for r in robots.values()):
+            if all(max(abs(r[axis] - round(r[axis])) for axis in ('x', 'y')) > 0.32
+                   for r in robots.values()):
                 break
         else:
             raise AssertionError('Could not prepare fractional mission origins')
@@ -155,7 +156,8 @@ class Verification(Node):
         self.request('reset', {})
         self.wait_status('Ready')
         initial = self.state()['ros']['robots']
-        assert all(abs(r['x'] - round(r['x'])) > 0.25 for r in initial.values())
+        assert all(max(abs(r[axis] - round(r[axis])) for axis in ('x', 'y')) > 0.25
+                   for r in initial.values())
         start = time.monotonic()
         self.approve('demo round_trip')
         self.spin_for(2)

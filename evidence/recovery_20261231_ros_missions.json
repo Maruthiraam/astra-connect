@@ -1,0 +1,145 @@
+{
+  "passed": false,
+  "graph": {
+    "robots": {
+      "r1": {
+        "description_bytes": 9953,
+        "links": [
+          "base_footprint",
+          "base_link",
+          "caster_wheel",
+          "left_wheel",
+          "lidar_link",
+          "right_wheel"
+        ],
+        "map_transforms": {
+          "r1/odom": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r1/base_footprint": [
+            4.0301,
+            3.0189,
+            -0.0
+          ],
+          "r1/base_link": [
+            4.0301,
+            3.0189,
+            0.06
+          ],
+          "r1/caster_wheel": [
+            4.1498,
+            3.0273,
+            0.03
+          ],
+          "r1/left_wheel": [
+            3.9901,
+            3.1614,
+            0.06
+          ],
+          "r1/lidar_link": [
+            4.0601,
+            3.021,
+            0.206
+          ],
+          "r1/right_wheel": [
+            4.0104,
+            2.8721,
+            0.06
+          ]
+        },
+        "joints": [
+          "left_wheel_joint",
+          "right_wheel_joint"
+        ],
+        "scan_samples": 90,
+        "scan_min": 0.619,
+        "dashboard_pose": [
+          4.03,
+          3.019
+        ]
+      },
+      "r2": {
+        "description_bytes": 9948,
+        "links": [
+          "base_footprint",
+          "base_link",
+          "caster_wheel",
+          "left_wheel",
+          "lidar_link",
+          "right_wheel"
+        ],
+        "map_transforms": {
+          "r2/odom": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r2/base_footprint": [
+            5.7,
+            7.0034,
+            -0.0
+          ],
+          "r2/base_link": [
+            5.7,
+            7.0034,
+            0.06
+          ],
+          "r2/caster_wheel": [
+            5.82,
+            7.0018,
+            0.03
+          ],
+          "r2/left_wheel": [
+            5.672,
+            7.1488,
+            0.06
+          ],
+          "r2/lidar_link": [
+            5.73,
+            7.003,
+            0.206
+          ],
+          "r2/right_wheel": [
+            5.6681,
+            6.8588,
+            0.06
+          ]
+        },
+        "joints": [
+          "left_wheel_joint",
+          "right_wheel_joint"
+        ],
+        "scan_samples": 90,
+        "scan_min": 0.467,
+        "dashboard_pose": [
+          5.7,
+          7.003
+        ]
+      }
+    },
+    "topic_samples": {
+      "/r1/joint_states": 236,
+      "/r1/robot_description": 1,
+      "/r2/robot_description": 1,
+      "/r1/odom": 321,
+      "/r2/odom": 320,
+      "/r2/joint_states": 235,
+      "/r1/scan": 80,
+      "/r2/scan": 80,
+      "/astra_connect/zones": 8
+    },
+    "marker_count": 24,
+    "labels": [
+      "BASE R1 (1,1)",
+      "BASE R2 (1,6)",
+      "CENTER (6,4)",
+      "NORTH (10,1)",
+      "R1",
+      "R2",
+      "SOUTH (10,6)"
+    ]
+  },
+  "error": "AssertionError: Could not prepare fractional mission origins"
+}

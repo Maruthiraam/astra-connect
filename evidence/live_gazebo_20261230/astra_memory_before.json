@@ -1,0 +1,469 @@
+{
+  "active_mission_id": null,
+  "last_instruction": {
+    "request": "ஆர் 1, ஆர் 2-வோட டெஸ்டினேஷனுக்கு போகணும். ஆர் 2, ஆர் 1-ஓட டெஸ்டினேஷனுக்கு போகணும்.",
+    "detected_language": "ta-IN",
+    "mission_id": "m_1798652391351_55c345",
+    "timestamp": 1798652391.351489
+  },
+  "robots": {
+    "R1": {
+      "current_destination": {
+        "x": 10.0,
+        "y": 6.0,
+        "label": null
+      },
+      "previous_destination": {
+        "x": 10.0,
+        "y": 6.0,
+        "label": null
+      },
+      "original_position": null,
+      "completed_missions": [
+        "m_1798652001528_a5a4e9",
+        "m_1798652064327_3cd758",
+        "m_1798652265343_251463",
+        "m_1798652294419_efa139",
+        "m_1798652362346_202b15",
+        "m_1798652391351_55c345"
+      ]
+    },
+    "R2": {
+      "current_destination": {
+        "x": 10.0,
+        "y": 1.0,
+        "label": null
+      },
+      "previous_destination": {
+        "x": 10.0,
+        "y": 1.0,
+        "label": null
+      },
+      "original_position": null,
+      "completed_missions": [
+        "m_1798652001528_a5a4e9",
+        "m_1798652064327_3cd758",
+        "m_1798652265343_251463",
+        "m_1798652294419_efa139",
+        "m_1798652362346_202b15",
+        "m_1798652391351_55c345"
+      ]
+    }
+  },
+  "mission_history": [
+    {
+      "id": "m_1798651020581_0d3f79",
+      "timestamp": 1798651020.581734,
+      "request": "Survey the northern and southern zones.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Survey the northern and southern zones.",
+      "mission_type": "survey",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {},
+      "tasks": [],
+      "status": "executing",
+      "outcome": null,
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798652001528_a5a4e9",
+      "timestamp": 1798652001.5288167,
+      "request": "Return both robots to base.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Return both robots to base.",
+      "mission_type": "return",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {},
+      "tasks": [],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798652064327_3cd758",
+      "timestamp": 1798652064.3276901,
+      "request": "Survey the northern and southern zones.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Survey the northern and southern zones.",
+      "mission_type": "survey",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {},
+      "tasks": [],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798652100048_c506fa",
+      "timestamp": 1798652100.0487924,
+      "request": "ஆர் 1, ஆர் 2-வோட டெஸ்டினேஷனுக்கு போகணும். ஆர் 2, ஆர் 1-ஓட டெஸ்டினேஷனுக்கு போகணும்.",
+      "detected_language": "ta-IN",
+      "objective": "Exchange destinations between R1 and R2",
+      "mission_type": "exchange_destinations",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {
+        "R1_new_target_from_R2": {
+          "x": 10.0,
+          "y": 6.0,
+          "label": "south"
+        },
+        "R2_new_target_from_R1": {
+          "x": 10.0,
+          "y": 1.0,
+          "label": "north"
+        }
+      },
+      "tasks": [
+        {
+          "task_id": "swap_r1",
+          "robot_id": "R1",
+          "action": "navigate",
+          "target": [
+            10.0,
+            6.0
+          ],
+          "target_label": "south",
+          "depends_on": [],
+          "condition": null,
+          "return_after": false
+        },
+        {
+          "task_id": "swap_r2",
+          "robot_id": "R2",
+          "action": "navigate",
+          "target": [
+            10.0,
+            1.0
+          ],
+          "target_label": "north",
+          "depends_on": [],
+          "condition": null,
+          "return_after": false
+        }
+      ],
+      "status": "cancelled",
+      "outcome": "Reconciled with ROS state: Ready",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798652265343_251463",
+      "timestamp": 1798652265.3438427,
+      "request": "Survey the northern and southern zones.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Survey the northern and southern zones.",
+      "mission_type": "survey",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {},
+      "tasks": [],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798652294419_efa139",
+      "timestamp": 1798652294.419797,
+      "request": "ஆர் 1, ஆர் 2-வோட டெஸ்டினேஷனுக்கு போகணும். ஆர் 2, ஆர் 1-ஓட டெஸ்டினேஷனுக்கு போகணும்.",
+      "detected_language": "ta-IN",
+      "objective": "Exchange destinations between R1 and R2",
+      "mission_type": "exchange_destinations",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {
+        "R1_new_target_from_R2": {
+          "x": 10.0,
+          "y": 6.0,
+          "label": "south"
+        },
+        "R2_new_target_from_R1": {
+          "x": 10.0,
+          "y": 1.0,
+          "label": "north"
+        }
+      },
+      "tasks": [
+        {
+          "task_id": "swap_r1",
+          "robot_id": "R1",
+          "action": "navigate",
+          "target": [
+            10.0,
+            6.0
+          ],
+          "target_label": "south",
+          "depends_on": [],
+          "condition": null,
+          "return_after": false
+        },
+        {
+          "task_id": "swap_r2",
+          "robot_id": "R2",
+          "action": "navigate",
+          "target": [
+            10.0,
+            1.0
+          ],
+          "target_label": "north",
+          "depends_on": [],
+          "condition": null,
+          "return_after": false
+        }
+      ],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798652362346_202b15",
+      "timestamp": 1798652362.3465614,
+      "request": "Survey the northern and southern zones.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Survey the northern and southern zones.",
+      "mission_type": "survey",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {},
+      "tasks": [],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    },
+    {
+      "id": "m_1798652391351_55c345",
+      "timestamp": 1798652391.351489,
+      "request": "ஆர் 1, ஆர் 2-வோட டெஸ்டினேஷனுக்கு போகணும். ஆர் 2, ஆர் 1-ஓட டெஸ்டினேஷனுக்கு போகணும்.",
+      "detected_language": "ta-IN",
+      "objective": "Exchange destinations between R1 and R2",
+      "mission_type": "exchange_destinations",
+      "selected_robots": [
+        "R1",
+        "R2"
+      ],
+      "resolved_references": {
+        "R1_new_target_from_R2": {
+          "x": 10.0,
+          "y": 6.0,
+          "label": "south"
+        },
+        "R2_new_target_from_R1": {
+          "x": 10.0,
+          "y": 1.0,
+          "label": "north"
+        }
+      },
+      "tasks": [
+        {
+          "task_id": "swap_r1",
+          "robot_id": "R1",
+          "action": "navigate",
+          "target": [
+            10.0,
+            6.0
+          ],
+          "target_label": "south",
+          "depends_on": [],
+          "condition": null,
+          "return_after": false
+        },
+        {
+          "task_id": "swap_r2",
+          "robot_id": "R2",
+          "action": "navigate",
+          "target": [
+            10.0,
+            1.0
+          ],
+          "target_label": "north",
+          "depends_on": [],
+          "condition": null,
+          "return_after": false
+        }
+      ],
+      "status": "completed",
+      "outcome": "All assigned waypoints reached.",
+      "replan_count": 0
+    }
+  ],
+  "conversation_history": [
+    {
+      "request": "Survey the northern and southern zones.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Survey the northern and southern zones.",
+      "mission_id": "m_1798651020581_0d3f79",
+      "status": "proposed"
+    },
+    {
+      "request": "Return both robots to base.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Return both robots to base.",
+      "mission_id": "m_1798652001528_a5a4e9",
+      "status": "proposed"
+    },
+    {
+      "request": "Survey the northern and southern zones.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Survey the northern and southern zones.",
+      "mission_id": "m_1798652064327_3cd758",
+      "status": "proposed"
+    },
+    {
+      "request": "ஆர் 1, ஆர் 2-வோட டெஸ்டினேஷனுக்கு போகணும். ஆர் 2, ஆர் 1-ஓட டெஸ்டினேஷனுக்கு போகணும்.",
+      "detected_language": "ta-IN",
+      "objective": "Exchange destinations between R1 and R2",
+      "mission_id": "m_1798652100048_c506fa",
+      "status": "proposed"
+    },
+    {
+      "request": "Survey the northern and southern zones.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Survey the northern and southern zones.",
+      "mission_id": "m_1798652265343_251463",
+      "status": "proposed"
+    },
+    {
+      "request": "ஆர் 1, ஆர் 2-வோட டெஸ்டினேஷனுக்கு போகணும். ஆர் 2, ஆர் 1-ஓட டெஸ்டினேஷனுக்கு போகணும்.",
+      "detected_language": "ta-IN",
+      "objective": "Exchange destinations between R1 and R2",
+      "mission_id": "m_1798652294419_efa139",
+      "status": "proposed"
+    },
+    {
+      "request": "Survey the northern and southern zones.",
+      "detected_language": "en-IN",
+      "objective": "Offline preset (not AI): Survey the northern and southern zones.",
+      "mission_id": "m_1798652362346_202b15",
+      "status": "proposed"
+    },
+    {
+      "request": "ஆர் 1, ஆர் 2-வோட டெஸ்டினேஷனுக்கு போகணும். ஆர் 2, ஆர் 1-ஓட டெஸ்டினேஷனுக்கு போகணும்.",
+      "detected_language": "ta-IN",
+      "objective": "Exchange destinations between R1 and R2",
+      "mission_id": "m_1798652391351_55c345",
+      "status": "proposed"
+    }
+  ],
+  "undo_stack": [
+    {
+      "mission_id": "m_1798651020581_0d3f79",
+      "timestamp": 1798651020.5837584,
+      "previous_destinations": {
+        "R1": null,
+        "R2": null
+      }
+    },
+    {
+      "mission_id": "m_1798652001528_a5a4e9",
+      "timestamp": 1798652001.5300858,
+      "previous_destinations": {
+        "R1": null,
+        "R2": null
+      }
+    },
+    {
+      "mission_id": "m_1798652064327_3cd758",
+      "timestamp": 1798652064.3303583,
+      "previous_destinations": {
+        "R1": null,
+        "R2": null
+      }
+    },
+    {
+      "mission_id": "m_1798652100048_c506fa",
+      "timestamp": 1798652100.0503001,
+      "previous_destinations": {
+        "R1": {
+          "x": 10.0,
+          "y": 1.0,
+          "label": "north"
+        },
+        "R2": {
+          "x": 10.0,
+          "y": 6.0,
+          "label": "south"
+        }
+      }
+    },
+    {
+      "mission_id": "m_1798652265343_251463",
+      "timestamp": 1798652265.3454633,
+      "previous_destinations": {
+        "R1": {
+          "x": 10.0,
+          "y": 6.0,
+          "label": null
+        },
+        "R2": {
+          "x": 10.0,
+          "y": 1.0,
+          "label": null
+        }
+      }
+    },
+    {
+      "mission_id": "m_1798652294419_efa139",
+      "timestamp": 1798652294.4212415,
+      "previous_destinations": {
+        "R1": {
+          "x": 10.0,
+          "y": 1.0,
+          "label": "north"
+        },
+        "R2": {
+          "x": 10.0,
+          "y": 6.0,
+          "label": "south"
+        }
+      }
+    },
+    {
+      "mission_id": "m_1798652362346_202b15",
+      "timestamp": 1798652362.3489628,
+      "previous_destinations": {
+        "R1": {
+          "x": 10.0,
+          "y": 6.0,
+          "label": null
+        },
+        "R2": {
+          "x": 10.0,
+          "y": 1.0,
+          "label": null
+        }
+      }
+    },
+    {
+      "mission_id": "m_1798652391351_55c345",
+      "timestamp": 1798652391.3535647,
+      "previous_destinations": {
+        "R1": {
+          "x": 10.0,
+          "y": 1.0,
+          "label": "north"
+        },
+        "R2": {
+          "x": 10.0,
+          "y": 6.0,
+          "label": "south"
+        }
+      }
+    }
+  ]
+}

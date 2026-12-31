@@ -5,6 +5,7 @@ import math
 import time
 
 import rclpy
+from rclpy.clock import Clock, ClockType
 from rclpy.node import Node
 from geometry_msgs.msg import PoseStamped, Twist
 from nav_msgs.msg import Odometry, Path
@@ -88,6 +89,11 @@ def obstacle_box_sdf(name):
 class AstraMissionNavigator(Node):
     def __init__(self):
         super().__init__("astra_mission_navigator")
+        self.declare_parameter("require_dashboard_heartbeat", True)
+        self.require_dashboard_heartbeat = bool(self.get_parameter("require_dashboard_heartbeat").value)
+        self.dashboard_timeout_s = 3.0
+        self.last_dashboard_heartbeat = None
+        self.dashboard_fault_latched = False
         self.robots = {}
         for ns in ("r1", "r2"):
             bx, by = float(BASES[ns][0]), float(BASES[ns][1])
@@ -111,7 +117,18 @@ class AstraMissionNavigator(Node):
                 "trail": [[round(bx, 3), round(by, 3)]],
                 "phase": "idle",
                 "status": "Waiting for Gazebo odom",
+                "linear_vel": 0.0,
+                "angular_vel": 0.0,
+                "paused": False,
+                "active_task_id": None,
+                "return_after": False,
+                "replan_attempts": 0,
+                "stalled": False,
             }
+        self.pending_tasks = []
+        self.conditional_tasks = []
+        self.completed_task_ids = set()
+        self.conditional_recovery_used = False
         self.dynamic_obstacles = set()
         self.spawned_names = []
         self.status = "Ready"
@@ -137,14 +154,48 @@ class AstraMissionNavigator(Node):
         self.create_subscription(Bool, "/astra_connect/pause", self.on_pause, 10)
         self.create_subscription(String, "/astra_connect/obstacle_cmd", self.on_obstacle_cmd, 10)
         self.create_subscription(Empty, "/astra_connect/reset_cmd", self.on_reset_cmd, 10)
+        self.create_subscription(Empty, "/astra_connect/dashboard_heartbeat", self.on_dashboard_heartbeat, 1)
 
         self.spawn_cli = self.create_client(SpawnEntity, "/spawn_entity")
         self.delete_cli = self.create_client(DeleteEntity, "/delete_entity")
 
+        # The watchdog must still run when Gazebo's /clock is paused or lost.
+        self.watchdog_clock = Clock(clock_type=ClockType.STEADY_TIME)
+        self.create_timer(0.1, self.check_dashboard_watchdog, clock=self.watchdog_clock)
         self.create_timer(0.1, self.control_loop)
         self.create_timer(0.2, self.publish_status)
         self.create_timer(1.0, self.publish_markers)
         self.get_logger().info("Astra Connect ROS 2 mission navigator ready.")
+
+    def _dashboard_connected(self):
+        if not getattr(self, "require_dashboard_heartbeat", False):
+            return True
+        return (self.last_dashboard_heartbeat is not None
+                and time.monotonic() - self.last_dashboard_heartbeat < self.dashboard_timeout_s)
+
+    def on_dashboard_heartbeat(self, _msg):
+        # A late heartbeat must not erase a missed lease before the timer notices.
+        self.check_dashboard_watchdog()
+        self.last_dashboard_heartbeat = time.monotonic()
+
+    def check_dashboard_watchdog(self):
+        if self._dashboard_connected():
+            return True
+        self._stop_all()
+        pending = any(r["goal"] is not None and r["phase"] != "done" for r in self.robots.values())
+        if pending or self.status == "Running":
+            self.dashboard_fault_latched = True
+            self.active_robots.clear()
+            for ns, r in self.robots.items():
+                r["goal"] = None
+                r["path"] = []
+                r["phase"] = "idle"
+                r["blocked_since"] = None
+                r["status"] = "Dashboard connection lost"
+                self._publish_path(ns, [])
+            self.status = "Held"
+            self._log("Dashboard heartbeat lost: robots stopped and goals cleared. Reconnect and approve a new mission or reset.")
+        return False
 
     def _blocks(self):
         return set(WALLS) | self.dynamic_obstacles
@@ -185,6 +236,8 @@ class AstraMissionNavigator(Node):
         r["x"] = nx
         r["y"] = ny
         r["yaw"] = yaw_from_quat(msg.pose.pose.orientation)
+        r["linear_vel"] = round(float(msg.twist.twist.linear.x), 3)
+        r["angular_vel"] = round(float(msg.twist.twist.angular.z), 3)
 
     def on_scan(self, ns, msg):
         r = self.robots[ns]
@@ -198,8 +251,6 @@ class AstraMissionNavigator(Node):
             angle += msg.angle_increment
         r["front_min"] = round(min(front), 3) if front else None
         r["front_blocked"] = bool(front and min(front) < 0.28)
-        if not r["front_blocked"]:
-            r["blocked_since"] = None
 
     def _choose_closest(self, goal_cell):
         blocks = self._blocks()
@@ -217,22 +268,71 @@ class AstraMissionNavigator(Node):
             key=lambda n: abs(self.robots[n]["x"] - goal_cell[0]) + abs(self.robots[n]["y"] - goal_cell[1]),
         )
 
-    def _plan_robot(self, ns, goal_xy):
+    def _plan_robot(self, ns, goal_xy, extra_blocks=None):
         r = self.robots[ns]
         start_cell = self._cell(r)
         goal_cell = (clamp(int(round(goal_xy[0])), 0, W - 1), clamp(int(round(goal_xy[1])), 0, H - 1))
         other_ns = "r2" if ns == "r1" else "r1"
         other_cell = self._cell(self.robots[other_ns])
-        path = astar(start_cell, goal_cell, self._blocks() | {other_cell})
+        blocks = self._blocks() | set(extra_blocks or ())
+        path = astar(start_cell, goal_cell, blocks | {other_cell})
         if not path:
-            path = astar(start_cell, goal_cell, self._blocks())
+            path = astar(start_cell, goal_cell, blocks)
         if path:
             # A* uses cells, but round trips must finish at the captured continuous
             # pose. A rounded endpoint can lie outside the arrival tolerance.
             path[-1] = tuple(goal_xy)
+            # Never steer backward to the rounded start cell after a mid-cell replan.
+            if len(path) > 1 and path[0] == start_cell:
+                path = path[1:]
         r["path"] = path
         self._publish_path(ns, path)
         return path
+
+    def _peer_detour(self, ns, goal_xy, peer_cell):
+        """Replan around a peer cell without dropping the destination."""
+        path = self._plan_robot(ns, goal_xy, extra_blocks={peer_cell})
+        cells = {(clamp(int(round(float(px))), 0, W - 1), clamp(int(round(float(py))), 0, H - 1))
+                 for px, py in path}
+        return path if path and peer_cell not in cells else []
+
+    def _yield_idle_peer(self, incoming_ns, incoming_goal, incoming_path):
+        """Move an idle peer off an occupied destination so a sequential task can finish."""
+        peer_ns = "r2" if incoming_ns == "r1" else "r1"
+        peer = self.robots[peer_ns]
+        incoming = self.robots[incoming_ns]
+        # Yielding is motion too: never move a robot excluded by approval.
+        if peer_ns not in self.active_robots:
+            return None
+        if peer["goal"] is not None or peer.get("paused") or peer["phase"] in ("failed", "done"):
+            return None
+        if math.hypot(peer["x"] - incoming_goal[0], peer["y"] - incoming_goal[1]) >= 0.85:
+            return None
+        start = self._cell(peer)
+        goal_cell = self._cell({"x": incoming_goal[0], "y": incoming_goal[1]})
+        incoming_cells = {(clamp(int(round(float(px))), 0, W - 1), clamp(int(round(float(py))), 0, H - 1))
+                          for px, py in incoming_path}
+        candidates = []
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            c = (start[0] + dx, start[1] + dy)
+            if not (0 <= c[0] < W and 0 <= c[1] < H):
+                continue
+            if c in self._blocks() or c in (start, goal_cell, self._cell(incoming)):
+                continue
+            candidates.append((c in incoming_cells, c))
+        candidates.sort(key=lambda item: (item[0], item[1]))
+        for _, cell in candidates:
+            target = (float(cell[0]), float(cell[1]))
+            path = self._plan_robot(peer_ns, target)
+            if not path:
+                continue
+            peer.update(goal=target, phase="outbound", status="Yielding destination",
+                        active_task_id=None, return_after=False, blocked_since=None,
+                        replan_attempts=0, stalled=False)
+            self.active_robots.add(peer_ns)
+            self._log(f"{peer['id']} yielding occupied destination to {incoming['id']} by moving to {target}.")
+            return target
+        return None
 
     def _resolve_targets(self, kind, zone, robot_count, robot_selection, selected_robots):
         if selected_robots is not None:
@@ -301,7 +401,22 @@ class AstraMissionNavigator(Node):
             self._log(f"Rejected mission_cmd: {exc}")
             return
 
+        if kind not in {"pause", "hold"} and not self.check_dashboard_watchdog():
+            self._log("Mission rejected: dashboard heartbeat is missing or stale; nothing moved.")
+            return
+        if kind in {"resume", "replan"} and getattr(self, "dashboard_fault_latched", False):
+            self._stop_all()
+            self._log("Cannot resume after dashboard connection loss; approve a new mission or reset.")
+            return
         if kind == "pause":
+            pause_target = (data.get("resolved_references") or {}).get("pause_target")
+            if pause_target in {"R1", "R2"}:
+                ns = pause_target.lower()
+                self._stop_robot(ns)
+                self.robots[ns]["paused"] = True
+                self.robots[ns]["status"] = "Paused"
+                self._log(f"{pause_target} paused while other robot continues.")
+                return
             self.on_pause(Bool(data=True))
             return
         if kind == "return_origin" and not self.has_origin:
@@ -329,7 +444,9 @@ class AstraMissionNavigator(Node):
             if self.estop_latched:
                 self._log("Cannot resume after EMERGENCY STOP; approve a new mission or reset.")
                 return
-            if self.status in {"Paused", "Blocked"} and any(r["goal"] is not None and r["phase"] != "done" for r in self.robots.values()):
+            if (self.status in {"Paused", "Blocked"} or any(r.get("paused") for r in self.robots.values())) and any(r["goal"] is not None and r["phase"] != "done" for r in self.robots.values()):
+                for r in self.robots.values():
+                    r["paused"] = False
                 self.status = "Running"
                 self._log("Resumed paused Gazebo mission.")
             return
@@ -349,8 +466,9 @@ class AstraMissionNavigator(Node):
             self._log("Cannot return: no active robot origin available; start a destination mission first.")
             return
 
-        # Starting a new explicitly approved mission clears E-STOP latch.
+        # Only a fresh explicit mission can clear a safety latch and create goals.
         self.estop_latched = False
+        self.dashboard_fault_latched = False
         self.mission = {
             "mission": kind,
             "zone": zone,
@@ -372,12 +490,34 @@ class AstraMissionNavigator(Node):
             r["last_x"], r["last_y"] = r["x"], r["y"]
             r["trail"] = [[round(r["x"], 3), round(r["y"], 3)]]
             r["status"] = "Standby"
+            r["paused"] = False
+            r["active_task_id"] = None
+            r["return_after"] = False
+            r["replan_attempts"] = 0
+            r["stalled"] = False
             self._stop_robot(ns)
 
         self.has_origin = True
         self.active_robots = set(targets)
         if kind != "return_origin":
             self.origin_robots = set(targets)
+        self.pending_tasks = []
+        self.conditional_tasks = []
+        self.completed_task_ids = set()
+        self.conditional_recovery_used = False
+        raw_tasks = data.get("tasks") if isinstance(data.get("tasks"), list) else []
+        if raw_tasks:
+            for t in raw_tasks:
+                if isinstance(t, dict):
+                    if t.get("condition"):
+                        self.conditional_tasks.append(dict(t))
+                    else:
+                        self.pending_tasks.append(dict(t))
+            self._dispatch_ready_tasks()
+            self.status = "Running"
+            self._log(f"Started Gazebo agentic mission for {', '.join(t.upper() for t in targets)}.")
+            return
+
         goals = {"r1": None, "r2": None}
         if kind == "return_origin":
             for ns in targets:
@@ -400,16 +540,61 @@ class AstraMissionNavigator(Node):
         self.status = "Running"
         self._log(f"Started Gazebo mission: {kind} ({zone}) for {', '.join(t.upper() for t in targets)}.")
 
+    def _dispatch_ready_tasks(self):
+        remaining = []
+        for t in self.pending_tasks:
+            deps = set(t.get("depends_on") or [])
+            if not deps.issubset(self.completed_task_ids):
+                remaining.append(t)
+                continue
+            rid = str(t.get("robot_id", "")).upper()
+            ns = rid.lower()
+            if t.get("action") == "hold":
+                if t.get("task_id"):
+                    self.completed_task_ids.add(t["task_id"])
+                if ns in self.robots:
+                    self._stop_robot(ns)
+                    self.robots[ns]["goal"] = None
+                    self.robots[ns]["path"] = []
+                    self.robots[ns]["phase"] = "idle"
+                    self.robots[ns]["status"] = "Standby"
+                    self.active_robots.discard(ns)
+                continue
+            if ns in self.robots and self.robots[ns]["goal"] is None and t.get("target") is not None:
+                tgt = (float(t["target"][0]), float(t["target"][1]))
+                r = self.robots[ns]
+                r["goal"] = tgt
+                r["phase"] = "outbound"
+                r["status"] = "Assigned"
+                r["active_task_id"] = t.get("task_id")
+                r["return_after"] = bool(t.get("return_after", False))
+                r["replan_attempts"] = 0
+                self.active_robots.add(ns)
+                self._plan_robot(ns, tgt)
+                self._log(f"{rid} assigned task {t.get('task_id')} -> {tgt}.")
+            else:
+                remaining.append(t)
+        self.pending_tasks = remaining
+
     def on_estop(self, msg):
         if not msg.data:
             return
         self.estop_latched = True
         self.active_robots.clear()
+        self.pending_tasks = []
+        self.conditional_tasks = []
+        self.completed_task_ids = set()
+        self.conditional_recovery_used = False
         self._stop_all()
         for r in self.robots.values():
             r["goal"] = None
             r["path"] = []
             r["phase"] = "idle"
+            r["paused"] = False
+            r["active_task_id"] = None
+            r["return_after"] = False
+            r["replan_attempts"] = 0
+            r["stalled"] = False
             r["blocked_since"] = None
             r["status"] = "Emergency stop"
             self._publish_path(r["ns"], [])
@@ -422,11 +607,18 @@ class AstraMissionNavigator(Node):
             self.status = "Paused"
             self._log("Gazebo mission paused.")
         elif not msg.data:
+            if not self.check_dashboard_watchdog() or getattr(self, "dashboard_fault_latched", False):
+                self._stop_all()
+                self._log("Resume blocked: dashboard connection loss requires a fresh mission or reset.")
+                return
             if self.estop_latched:
                 self._stop_all()
                 self._log("Resume blocked: EMERGENCY STOP is latched.")
                 return
-            if self.status in {"Paused", "Blocked"} and any(r["goal"] is not None and r["phase"] != "done" for r in self.robots.values()):
+            if (self.status in {"Paused", "Blocked"} or any(r.get("paused") for r in self.robots.values())) and any(r["goal"] is not None and r["phase"] != "done" for r in self.robots.values()):
+                for r in self.robots.values():
+                    r["paused"] = False
+                    r["blocked_since"] = None
                 self.status = "Running"
                 self._log("Gazebo mission resumed.")
 
@@ -494,14 +686,24 @@ class AstraMissionNavigator(Node):
         self.replans = 0
         self.mission = None
         self.estop_latched = False
+        self.dashboard_fault_latched = False
         self.has_origin = False
         self.active_robots.clear()
         self.origin_robots.clear()
+        self.pending_tasks = []
+        self.conditional_tasks = []
+        self.completed_task_ids = set()
+        self.conditional_recovery_used = False
         for ns in ("r1", "r2"):
             r = self.robots[ns]
             r["goal"] = None
             r["path"] = []
             r["phase"] = "idle"
+            r["paused"] = False
+            r["active_task_id"] = None
+            r["return_after"] = False
+            r["replan_attempts"] = 0
+            r["stalled"] = False
             r["blocked_since"] = None
             r["distance_m"] = 0.0
             r["origin"] = (r["x"], r["y"])
@@ -512,6 +714,9 @@ class AstraMissionNavigator(Node):
         self._log("Gazebo navigator reset; dynamic obstacles cleared.")
 
     def _replan_all(self):
+        if not self.check_dashboard_watchdog() or getattr(self, "dashboard_fault_latched", False):
+            self._stop_all()
+            return
         if self.estop_latched:
             self._stop_all()
             return
@@ -532,7 +737,9 @@ class AstraMissionNavigator(Node):
             self.status = "Paused" if paused else ("Running" if found else "Blocked")
 
     def control_loop(self):
-        if self.status != "Running" or self.estop_latched:
+        if not self.check_dashboard_watchdog():
+            return
+        if self.status not in {"Running", "Blocked"} or self.estop_latched or getattr(self, "dashboard_fault_latched", False):
             self._stop_all()
             return
         any_pending = False
@@ -541,7 +748,12 @@ class AstraMissionNavigator(Node):
         inter_robot_dist = math.hypot(r1["x"] - r2["x"], r1["y"] - r2["y"])
         for ns in ("r1", "r2"):
             r = self.robots[ns]
-            if r["goal"] is None or r["phase"] == "done":
+            if r.get("paused"):
+                self._stop_robot(ns)
+                r["status"] = "Paused"
+                any_pending = True
+                continue
+            if r["goal"] is None or r["phase"] in ("done", "failed"):
                 self._stop_robot(ns)
                 continue
             any_pending = True
@@ -553,18 +765,28 @@ class AstraMissionNavigator(Node):
             goal_dist = math.hypot(gx - r["x"], gy - r["y"])
             if goal_dist <= ARRIVAL_TOLERANCE_M:
                 self._stop_robot(ns)
-                if self.mission and self.mission["mission"] == "round_trip" and r["phase"] == "outbound":
+                if ((self.mission and self.mission["mission"] == "round_trip") or r.get("return_after")) and r["phase"] == "outbound":
                     r["goal"] = r["origin"]
                     r["phase"] = "returning"
                     r["status"] = "Returning to origin"
+                    r["blocked_since"] = None
                     self._plan_robot(ns, r["goal"])
                     self._log(f"{r['id']} reached destination ({gx:.2f}, {gy:.2f}); returning to origin ({r['origin'][0]:.2f}, {r['origin'][1]:.2f}).")
                 else:
+                    tid = r.get("active_task_id")
+                    if tid:
+                        self.completed_task_ids.add(tid)
+                        r["active_task_id"] = None
                     r["phase"] = "done"
                     r["status"] = "Arrived"
+                    r["return_after"] = False
                     r["path"] = []
+                    r["blocked_since"] = None
                     self._publish_path(ns, [])
                     self._log(f"{r['id']} arrived at ({r['x']:.2f}, {r['y']:.2f}) (target {gx:.2f}, {gy:.2f}, err={goal_dist:.2f}m).")
+                    if self.pending_tasks:
+                        r["goal"] = None
+                        self._dispatch_ready_tasks()
                 any_moved = True
                 continue
 
@@ -573,46 +795,115 @@ class AstraMissionNavigator(Node):
             if not r["path"]:
                 self._stop_robot(ns)
                 r["status"] = "Waiting: blocked"
+                now_t = time.monotonic()
+                if r["blocked_since"] is None:
+                    r["blocked_since"] = now_t
+                elif now_t - r["blocked_since"] >= 2.0:
+                    self._mark_failed(ns, "no path to assigned goal")
                 continue
+            # Preserve obstacle wait time until motion is actually safe. A valid
+            # grid path alone does not mean the live LiDAR obstruction cleared.
 
-            # Simple deterministic peer yield if robots get close.
-            if ns == "r2" and inter_robot_dist < 0.68 and r1["goal"] is not None and r1["phase"] != "done":
-                self._stop_robot(ns)
-                r["status"] = "Yielding to R1"
-                any_moved = True
-                continue
+            # A sequential task may target a cell currently occupied by an idle
+            # peer waiting on a dependency. The idle peer moves aside first.
+            if self._yield_idle_peer(ns, r["goal"], r["path"]):
+                r["path"] = self._plan_robot(ns, r["goal"]) or r["path"]
 
-            # Advance past reached intermediate cell waypoints.
+            # Advance past reached intermediate cell waypoints before decisions so
+            # steering targets the next actual waypoint.
             while len(r["path"]) > 1:
                 wx, wy = r["path"][0]
                 if math.hypot(wx - r["x"], wy - r["y"]) < 0.28:
                     r["path"].pop(0)
                 else:
                     break
+
+            other = self.robots["r2" if ns == "r1" else "r1"]
+            other_cell = self._cell(other)
+            r1_moving = r1["goal"] is not None and r1["phase"] not in ("done", "failed") and not r1.get("paused")
+            # Lower-priority R2 yields early to an active R1; stopping before
+            # close approach leaves room for braking/ODE coasting.
+            if ns == "r2" and r1_moving and inter_robot_dist < 1.15 and not r1.get("stalled"):
+                self._stop_robot(ns)
+                r["status"] = "Yielding to R1"
+                any_moved = True
+                continue
+            path_cells = {(clamp(int(round(float(px))), 0, W - 1), clamp(int(round(float(py))), 0, H - 1))
+                          for px, py in r["path"]}
+            # Proactively route around a nearby peer's cell before LiDAR contact,
+            # including a paused or idle robot that blocks the current route.
+            if other_cell in path_cells and inter_robot_dist < 1.35:
+                detour = self._peer_detour(ns, r["goal"], other_cell)
+                if detour:
+                    r["path"] = detour
+                    r["status"] = "Detouring around peer"
+                    self._log(f"{r['id']} proactively detouring around {other['id']} at {other_cell}.")
+                    path_cells = {(clamp(int(round(float(px))), 0, W - 1), clamp(int(round(float(py))), 0, H - 1))
+                                  for px, py in r["path"]}
+                else:
+                    self._stop_robot(ns)
+                    r["status"] = "Yielding to peer robot"
+                    continue
+
             tx, ty = float(r["path"][0][0]), float(r["path"][0][1])
-            dist = math.hypot(tx - r["x"], ty - r["y"])
             err = normalize_angle(math.atan2(ty - r["y"], tx - r["x"]) - r["yaw"])
             twist = Twist()
             if r["front_blocked"]:
-                r["status"] = "Waiting: LiDAR obstacle"
-                self._stop_robot(ns)
-                now_t = time.monotonic()
-                if r["blocked_since"] is None:
-                    r["blocked_since"] = now_t
-                elif now_t - r["blocked_since"] > 1.5:
-                    # Mark cell directly ahead and replan.
-                    d_obs = r["front_min"] or 0.35
-                    ox = clamp(int(round(r["x"] + (d_obs + 0.15) * math.cos(r["yaw"]))), 0, W - 1)
-                    oy = clamp(int(round(r["y"] + (d_obs + 0.15) * math.sin(r["yaw"]))), 0, H - 1)
-                    cell = (ox, oy)
-                    if cell not in self._blocks() and cell != self._cell(r):
-                        self.dynamic_obstacles.add(cell)
+                d_obs = r["front_min"] or 0.35
+                ox_f = r["x"] + (d_obs + 0.15) * math.cos(r["yaw"])
+                oy_f = r["y"] + (d_obs + 0.15) * math.sin(r["yaw"])
+                peer_ahead = math.hypot(ox_f - other["x"], oy_f - other["y"]) < 0.72
+                if peer_ahead:
+                    if ns == "r2" and r1_moving and not r1.get("paused"):
+                        self._stop_robot(ns)
+                        r["status"] = "Yielding to R1"
+                        r["blocked_since"] = None
+                        any_moved = True
+                        continue
+                    path_cells = {(clamp(int(round(float(px))), 0, W - 1), clamp(int(round(float(py))), 0, H - 1))
+                                  for px, py in r["path"]}
+                    if other_cell not in path_cells:
+                        # The current route already goes around the peer; keep steering
+                        # toward the lateral waypoint instead of freezing head-on.
+                        r["blocked_since"] = None
+                    else:
+                        detour = self._peer_detour(ns, r["goal"], other_cell)
+                        if detour:
+                            r["path"] = detour
+                            r["blocked_since"] = None
+                            r["status"] = "Detouring around peer"
+                            tx, ty = float(r["path"][0][0]), float(r["path"][0][1])
+                            err = normalize_angle(math.atan2(ty - r["y"], tx - r["x"]) - r["yaw"])
+                            self._log(f"{r['id']} detouring around {other['id']} at {other_cell}.")
+                        else:
+                            self._stop_robot(ns)
+                            r["status"] = "Yielding to peer robot"
+                            r["blocked_since"] = time.monotonic()
+                            any_moved = True
+                            continue
+                else:
+                    r["status"] = "Waiting: LiDAR obstacle"
+                    self._stop_robot(ns)
+                    now_t = time.monotonic()
+                    if r["blocked_since"] is None:
+                        r["blocked_since"] = now_t
+                    elif now_t - r["blocked_since"] > 1.5:
+                        ox = clamp(int(round(ox_f)), 0, W - 1)
+                        oy = clamp(int(round(oy_f)), 0, H - 1)
+                        cell = (ox, oy)
+                        if r.get("replan_attempts", 0) >= 5:
+                            self._mark_failed(ns, "reached max replan attempts (5)")
+                            continue
+                        if cell not in self._blocks() and cell != self._cell(r):
+                            self.dynamic_obstacles.add(cell)
                         self.replans += 1
-                        self._log(f"LiDAR detected obstacle at {cell}; {r['id']} replanning.")
+                        r["replan_attempts"] = r.get("replan_attempts", 0) + 1
+                        self._log(f"LiDAR detected obstacle at {cell}; {r['id']} replanning (attempt {r['replan_attempts']}/5).")
                         self._replan_all()
-                    r["blocked_since"] = now_t
-                continue
+                        r["blocked_since"] = now_t
+                    continue
 
+            r["blocked_since"] = None
             if abs(err) > 0.32:
                 twist.angular.z = clamp(2.1 * err, -1.4, 1.4)
             else:
@@ -624,20 +915,61 @@ class AstraMissionNavigator(Node):
             r["status"] = "Returning to origin" if r["phase"] == "returning" else "Moving"
             any_moved = True
 
-        if not any_pending:
-            self.status = "Completed"
-            self._stop_all()
-            if self.mission and self.mission["mission"] == "round_trip":
-                errs = []
-                for ns in ("r1", "r2"):
-                    r = self.robots[ns]
-                    if r["goal"] is not None and r["origin"] is not None:
-                        errs.append(f"{r['id']} err={math.hypot(r['x']-r['origin'][0], r['y']-r['origin'][1]):.2f}m")
-                self._log("Gazebo round trip completed. " + ", ".join(errs))
+        if not any_pending and not self.pending_tasks and not self.conditional_tasks:
+            failed = [r for r in self.robots.values() if r["phase"] == "failed"]
+            if failed and not self.conditional_recovery_used:
+                self._stop_all()
+                self.status = "Blocked"
+                self._log(f"Gazebo mission blocked: {', '.join(r['id'] for r in failed)} failed with no recovery task.")
             else:
-                self._log("Gazebo mission completed.")
-        elif not any_moved and all(r["odom_received"] for r in self.robots.values() if r["goal"] is not None):
-            self.status = "Blocked"
+                self.status = "Completed"
+                self._stop_all()
+                if failed and self.conditional_recovery_used:
+                    self._log(f"Conditional reassignment completed task after {', '.join(r['id'] for r in failed)} failed.")
+                elif self.mission and self.mission["mission"] == "round_trip":
+                    errs = []
+                    for ns in ("r1", "r2"):
+                        r = self.robots[ns]
+                        if r["goal"] is not None and r["origin"] is not None:
+                            errs.append(f"{r['id']} err={math.hypot(r['x']-r['origin'][0], r['y']-r['origin'][1]):.2f}m")
+                    self._log("Gazebo round trip completed. " + ", ".join(errs))
+                else:
+                    self._log("Gazebo mission completed.")
+
+    def _mark_failed(self, ns, reason):
+        """Mark a robot as failed/stalled and activate any matching conditional recovery task."""
+        r = self.robots[ns]
+        if r["phase"] == "failed":
+            return
+        r["stalled"] = True
+        r["phase"] = "failed"
+        r["status"] = "Waiting: blocked"
+        self._stop_robot(ns)
+        self._log(f"{r['id']} failed: {reason}; holding safely.")
+        self._activate_conditional_tasks(ns, "if_r1_blocked" if ns == "r1" else "on_robot_failure")
+
+    def _activate_conditional_tasks(self, failed_ns, reason):
+        if not self.conditional_tasks:
+            return
+        activated = []
+        for ct in self.conditional_tasks:
+            cond = ct.get("condition")
+            if cond in (reason, "if_r1_blocked", "on_robot_failure"):
+                if cond == "if_r1_blocked" and failed_ns != "r1":
+                    continue
+                ct_ready = dict(ct, condition=None)
+                self.pending_tasks.append(ct_ready)
+                activated.append(ct)
+                self._log(f"Conditional recovery triggered: {ct.get('task_id')} for {ct.get('robot_id')} ({cond}).")
+        for ct in activated:
+            self.conditional_tasks.remove(ct)
+        if activated:
+            self.conditional_recovery_used = True
+            self._dispatch_ready_tasks()
+            if (any(r["goal"] is not None and r["phase"] not in ("done", "failed", "idle") and not r.get("paused")
+                    for r in self.robots.values())
+                    and not self.estop_latched and not getattr(self, "dashboard_fault_latched", False)):
+                self.status = "Running"
 
     def _publish_path(self, ns, path):
         msg = Path()
@@ -662,6 +994,8 @@ class AstraMissionNavigator(Node):
             "dynamic_obstacles": sorted(self.dynamic_obstacles),
             "last_event": self.last_event,
             "estop_latched": self.estop_latched,
+            "dashboard_connected": self._dashboard_connected(),
+            "dashboard_fault_latched": getattr(self, "dashboard_fault_latched", False),
             "active_robots": sorted(ns.upper() for ns in self.active_robots),
             "timestamp": time.time(),
             "robots": {
@@ -680,6 +1014,10 @@ class AstraMissionNavigator(Node):
                     "status": r["status"],
                     "lidar_min": r["lidar_min"],
                     "front_blocked": r["front_blocked"],
+                    "linear_vel": r.get("linear_vel", 0.0),
+                    "angular_vel": r.get("angular_vel", 0.0),
+                    "paused": r.get("paused", False),
+                    "stalled": r.get("stalled", False),
                 }
                 for r in self.robots.values()
             },

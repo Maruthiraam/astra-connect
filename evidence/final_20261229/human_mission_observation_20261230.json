@@ -1,0 +1,147 @@
+{
+  "passed": true,
+  "scope": "Read-only observed ROS round trip, not speech acceptance",
+  "observer_paid_calls": 0,
+  "human_microphone": "Awaiting operator confirmation",
+  "audible_playback": "Awaiting operator confirmation",
+  "transitions": [
+    {
+      "utc": "2026-12-30T16:41:23Z",
+      "status": "Ready",
+      "phases": {
+        "R1": "idle",
+        "R2": "idle"
+      },
+      "detected_language": {
+        "code": "unknown",
+        "label": "Auto",
+        "source": "default",
+        "probability": null
+      }
+    },
+    {
+      "utc": "2026-12-30T16:42:36Z",
+      "status": "Running",
+      "phases": {
+        "R1": "outbound",
+        "R2": "outbound"
+      },
+      "detected_language": {
+        "code": "ta-IN",
+        "label": "Tamil",
+        "source": "sarvam-105b",
+        "probability": null
+      }
+    },
+    {
+      "utc": "2026-12-30T16:42:56Z",
+      "status": "Running",
+      "phases": {
+        "R1": "outbound",
+        "R2": "returning"
+      },
+      "detected_language": {
+        "code": "ta-IN",
+        "label": "Tamil",
+        "source": "sarvam-105b",
+        "probability": null
+      }
+    },
+    {
+      "utc": "2026-12-30T16:43:05Z",
+      "status": "Running",
+      "phases": {
+        "R1": "returning",
+        "R2": "returning"
+      },
+      "detected_language": {
+        "code": "ta-IN",
+        "label": "Tamil",
+        "source": "sarvam-105b",
+        "probability": null
+      }
+    },
+    {
+      "utc": "2026-12-30T16:43:17Z",
+      "status": "Running",
+      "phases": {
+        "R1": "returning",
+        "R2": "done"
+      },
+      "detected_language": {
+        "code": "ta-IN",
+        "label": "Tamil",
+        "source": "sarvam-105b",
+        "probability": null
+      }
+    },
+    {
+      "utc": "2026-12-30T16:43:34Z",
+      "status": "Completed",
+      "phases": {
+        "R1": "done",
+        "R2": "done"
+      },
+      "detected_language": {
+        "code": "ta-IN",
+        "label": "Tamil",
+        "source": "sarvam-105b",
+        "probability": null
+      }
+    }
+  ],
+  "robots": {
+    "R1": {
+      "maximum_displacement_m": 8.799003636776156,
+      "phases": [
+        "idle",
+        "outbound",
+        "returning",
+        "done"
+      ],
+      "final_pose": [
+        0.993,
+        1.201
+      ],
+      "origin": [
+        1.0,
+        1.0
+      ],
+      "destination_pose": [
+        9.791,
+        1.01
+      ],
+      "return_error_m": 0.20112185361118773
+    },
+    "R2": {
+      "maximum_displacement_m": 8.7900056882803,
+      "phases": [
+        "idle",
+        "outbound",
+        "returning",
+        "done"
+      ],
+      "final_pose": [
+        1.025,
+        6.205
+      ],
+      "origin": [
+        1.0,
+        6.0
+      ],
+      "destination_pose": [
+        9.791,
+        5.99
+      ],
+      "return_error_m": 0.2065187642806339
+    }
+  },
+  "started_utc": "2026-12-30T16:41:23Z",
+  "initial_status": "Ready",
+  "live_provider_mode": true,
+  "active_robots": [
+    "R1",
+    "R2"
+  ],
+  "finished_utc": "2026-12-30T16:43:34Z"
+}

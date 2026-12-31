@@ -1,0 +1,26 @@
+test_mission_navigator_spawn_and_world_agree (test_ros_config.TestCoordinates) ... ok
+test_physics_resolves_stationary_wheel_contacts (test_ros_config.TestCoordinates) ... ok
+test_both_descriptions_are_explicit_strings_and_namespaced (test_ros_config.TestLaunchContracts) ... ok
+test_rviz_launch_and_installed_assets (test_ros_config.TestLaunchContracts) ... ok
+test_actual_command_and_parameter_value_preserve_colon_xml (test_ros_config.TestROSSubstitution) ... /opt/ros/humble/local/lib/python3.10/dist-packages/xacro/__init__.py:115: DeprecationWarning: private variables, such as '_ConstructUnits__ConstructUnitsValue', will be normal attributes in 3.11
+  __ConstructUnitsValue = collections.namedtuple('__ConstructUnitsValue', ['tag', 'conversion_constant'])
+ok
+test_joint_states_and_lidar_tf_chain (test_ros_config.TestURDFAndRViz) ... ok
+test_rviz_description_and_scan_qos (test_ros_config.TestURDFAndRViz) ... ok
+test_zero_velocity_uses_direct_wheel_setpoints (test_ros_config.TestURDFAndRViz) ... ok
+test_obstacle_change_does_not_leave_labels_at_old_poses (test_ros_navigator.TestArenaMarkers) ... ok
+test_reset_removes_old_obstacles_trails_and_duplicate_labels (test_ros_navigator.TestArenaMarkers) ... ok
+test_heartbeat_preserves_selected_robots_after_completion (test_ros_navigator.TestDashboardBridge) ... ok
+test_blocked_goal_remains_blocked (test_ros_navigator.TestPreciseReturn) ... ok
+test_fractional_origin_is_exact_final_waypoint (test_ros_navigator.TestPreciseReturn) ... ok
+test_status_preserves_fractional_path_endpoint (test_ros_navigator.TestPreciseReturn) ... ok
+test_estop_stays_latched_until_explicit_new_mission (test_ros_navigator.TestSafetyControls) ... ok
+test_invalid_control_zone_leaves_running_mission_unchanged (test_ros_navigator.TestSafetyControls) ... ok
+test_pause_replan_resume_retains_round_trip (test_ros_navigator.TestSafetyControls) ... ok
+test_return_origin_keeps_fractional_targets_and_reset_invalidates (test_ros_navigator.TestSafetyControls) ... ok
+test_single_robot_selection_and_reject_ambiguous_expansion (test_ros_navigator.TestSafetyControls) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.266s
+
+OK
